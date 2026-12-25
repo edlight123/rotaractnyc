@@ -10,6 +10,12 @@ import { cookies } from 'next/headers';
 import { FieldValue } from 'firebase-admin/firestore';
 import { incrementTierSoldCount, decrementTierSoldCount } from '@/lib/services/tierTracking';
 
+/** Places one sign-up takes: its ticket count, or 1 if that isn't a sensible number. */
+const places = (rsvp?: { quantity?: unknown }) => {
+  const q = rsvp?.quantity;
+  return typeof q === 'number' && Number.isInteger(q) && q > 0 ? q : 1;
+};
+
 // RSVP to an event
 export async function POST(request: NextRequest) {
   const rateLimitResult = await rateLimit(getRateLimitKey(request, 'portal-rsvp'), { max: 20, windowSec: 60 });
@@ -74,6 +80,9 @@ export async function POST(request: NextRequest) {
       const [existingDoc, eventDoc] = await Promise.all([txn.get(rsvpRef), txn.get(eventRef)]);
       const prevStatus = existingDoc.exists ? existingDoc.data()?.status : null;
       const prevTierId = existingDoc.exists ? existingDoc.data()?.tierId : null;
+      // Someone who bought several tickets keeps them on the reply, so changing
+      // it frees or takes all of those places.
+      const own = places(existingDoc.data());
       const joining = status === 'going' && prevStatus !== 'going';
       const leaving = status !== 'going' && prevStatus === 'going';
 
@@ -85,8 +94,8 @@ export async function POST(request: NextRequest) {
         const going = (name: string) =>
           txn.get(adminDb.collection(name).where('eventId', '==', eventId).where('status', '==', 'going'));
         const [members, guests] = await Promise.all([going('rsvps'), going('guest_rsvps')]);
-        const taken = [...members.docs, ...guests.docs].reduce((n, d) => n + (d.data().quantity || 1), 0);
-        if (taken >= capacity) return null;
+        const taken = [...members.docs, ...guests.docs].reduce((n, d) => n + places(d.data()), 0);
+        if (taken + own > capacity) return null;
       }
 
       txn.set(
@@ -101,7 +110,7 @@ export async function POST(request: NextRequest) {
         { merge: true },
       );
       if (eventDoc.exists && (joining || leaving)) {
-        txn.update(eventRef, { attendeeCount: FieldValue.increment(joining ? 1 : -1) });
+        txn.update(eventRef, { attendeeCount: FieldValue.increment(joining ? own : -own) });
       }
       return { prevStatus, prevTierId };
     });

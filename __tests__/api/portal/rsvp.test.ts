@@ -218,7 +218,9 @@ describe('POST /api/portal/events/rsvp', () => {
   describe('when the event has a limit', () => {
     // attendeeCount is deliberately wrong: free guest sign-ups never update it.
     const limited = { exists: true, data: () => ({ date: futureDate(), capacity: 4, attendeeCount: 1 }) };
-    beforeEach(() => mockEventGet.mockResolvedValueOnce(limited).mockResolvedValueOnce(limited));
+    const normal = mockEventGet.getMockImplementation();
+    beforeEach(() => { mockEventGet.mockResolvedValue(limited); });
+    afterEach(() => { mockEventGet.mockImplementation(normal!); });
 
     it('refuses a new "going" once members and guests fill it', async () => {
       mockGoing = { rsvps: [{}], guest_rsvps: [{ quantity: 2 }, {}] };
@@ -233,6 +235,26 @@ describe('POST /api/portal/events/rsvp', () => {
       const res = await POST(makeRequest({ eventId: 'evt-1', status: 'going' }) as any);
       expect(res.status).toBe(200);
       expect(mockUpdate).toHaveBeenCalledWith({ attendeeCount: { increment: 1 } });
+    });
+
+    it('counts every ticket someone holds when they come back', async () => {
+      mockGoing = { rsvps: [{}, {}] };
+      mockGet.mockResolvedValueOnce({ exists: true, data: () => ({ status: 'maybe', quantity: 3 }) });
+      const res = await POST(makeRequest({ eventId: 'evt-1', status: 'going' }) as any);
+      expect(res.status).toBe(409);
+    });
+
+    it('frees every ticket someone holds when they drop out', async () => {
+      mockGet.mockResolvedValueOnce({ exists: true, data: () => ({ status: 'going', quantity: 3 }) });
+      const res = await POST(makeRequest({ eventId: 'evt-1', status: 'not_going' }) as any);
+      expect(res.status).toBe(200);
+      expect(mockUpdate).toHaveBeenCalledWith({ attendeeCount: { increment: -3 } });
+    });
+
+    it('counts a nonsense ticket number as one place', async () => {
+      mockGoing = { rsvps: [{ quantity: -50 }, {}, {}, {}] };
+      const res = await POST(makeRequest({ eventId: 'evt-1', status: 'going' }) as any);
+      expect(res.status).toBe(409);
     });
 
     it('lets someone already going keep their place', async () => {
