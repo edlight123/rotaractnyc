@@ -42,27 +42,27 @@ describe('EventsFilter host chips', () => {
 
   it('shows every event by default', () => {
     render(<EventsFilter events={events} />);
-    expect(screen.getByText('Our Supper')).toBeInTheDocument();
-    expect(screen.getByText('District Conference')).toBeInTheDocument();
-    expect(screen.getByText('Hunger Project Gala')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Our Supper' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'District Conference' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Hunger Project Gala' })).toBeInTheDocument();
   });
 
   it('seeds the filter from initialHost="community"', () => {
     render(<EventsFilter events={events} initialHost="community" />);
-    expect(screen.getByText('Hunger Project Gala')).toBeInTheDocument();
-    expect(screen.queryByText('Our Supper')).not.toBeInTheDocument();
-    expect(screen.queryByText('District Conference')).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Hunger Project Gala' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Our Supper' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'District Conference' })).not.toBeInTheDocument();
   });
 
   it('shows everything when initialHost is omitted', () => {
     render(<EventsFilter events={events} />);
-    expect(screen.getByText('Our Supper')).toBeInTheDocument();
-    expect(screen.getByText('District Conference')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Our Supper' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'District Conference' })).toBeInTheDocument();
   });
 
   it('treats an event with no host as a Rotaract event', () => {
     render(<EventsFilter events={[evt({ id: 'z', title: 'Legacy Event', slug: 'legacy' })]} initialHost="rotaract" />);
-    expect(screen.getByText('Legacy Event')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Legacy Event' })).toBeInTheDocument();
   });
 
   it('shows a host badge on partner events only', () => {
@@ -83,7 +83,7 @@ describe('the "Free" badge and partner events', () => {
     externalUrl: 'https://thp.org/events/fall-event/',
   });
 
-  /** Scope to the card itself — the type-filter chips also read "✓ Free". */
+  /** Scope to the card itself — the type-filter chips also read "Free". */
   function card(container: HTMLElement, slug: string) {
     const el = container.querySelector(`a[href="/events/${slug}"]`);
     if (!el) throw new Error(`no card for ${slug}`);
@@ -95,7 +95,7 @@ describe('the "Free" badge and partner events', () => {
   // partner event is an outright false claim.
   it('does not claim a ticketed partner event is free', () => {
     const { container } = render(<EventsFilter events={[ticketedPartner]} />);
-    expect(card(container, 'thp-fall').queryByText('✓ Free')).not.toBeInTheDocument();
+    expect(card(container, 'thp-fall').queryByText('Free')).not.toBeInTheDocument();
     expect(card(container, 'thp-fall').getByText('The Hunger Project')).toBeInTheDocument();
   });
 
@@ -103,6 +103,23 @@ describe('the "Free" badge and partner events', () => {
     const { container } = render(
       <EventsFilter events={[evt({ id: 'o', title: 'Our Service Day', slug: 'ours', type: 'service' })]} />,
     );
-    expect(card(container, 'ours').getByText('✓ Free')).toBeInTheDocument();
+    expect(card(container, 'ours').getByText('Free')).toBeInTheDocument();
+  });
+});
+
+describe('quiet and busy calendars', () => {
+  const past = (id: string) =>
+    evt({ id, title: `Past ${id}`, slug: `past-${id}`, date: new Date(Date.now() - 10 * 864e5).toISOString() });
+
+  it('fills a quiet month with recent events', () => {
+    render(<EventsFilter events={[evt({ id: 'n', title: 'Next', slug: 'next' }), past('one')]} />);
+    expect(screen.getByRole('heading', { name: 'Recent events' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Past one' })).toBeInTheDocument();
+  });
+
+  it('keeps past events out of the way when four are coming up', () => {
+    const four = ['a', 'b', 'c', 'd'].map((id) => evt({ id, title: `Up ${id}`, slug: id }));
+    render(<EventsFilter events={[...four, past('one')]} />);
+    expect(screen.queryByRole('heading', { name: 'Past one' })).not.toBeInTheDocument();
   });
 });

@@ -60,7 +60,7 @@ export default function EventDonateSection({
     <>
       <div className={wrapperClass}>
         <div className="flex items-start gap-3">
-          <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cranberry/10 text-cranberry">
+          <div className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-cranberry/10 text-brand">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -93,7 +93,7 @@ export default function EventDonateSection({
                   raised of {formatUSD(goal)} goal
                 </span>
               </p>
-              <p className="text-xs font-semibold text-cranberry">{pct}%</p>
+              <p className="text-xs font-semibold text-brand">{pct}%</p>
             </div>
             <div
               className="h-2 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden"

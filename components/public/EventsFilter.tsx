@@ -1,26 +1,21 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import Badge from '@/components/ui/Badge';
-import { formatDate, formatCurrency, toPlainText } from '@/lib/utils/format';
-import { HOST_LABELS, resolveHost, isExternallyRegistered } from '@/lib/utils/eventAudience';
+import EventPoster from '@/components/public/EventPoster';
+import { cn } from '@/lib/utils/cn';
+import { HOST_LABELS, resolveHost } from '@/lib/utils/eventAudience';
 import type { RotaractEvent, EventType, EventHost } from '@/types';
 
-const typeColors: Record<string, 'cranberry' | 'green' | 'azure' | 'gold'> = {
-  free: 'green',
-  service: 'azure',
-  paid: 'gold',
-  hybrid: 'cranberry',
+const typeLabels: Record<EventType | 'all', string> = {
+  all: 'All',
+  free: 'Free',
+  paid: 'Ticketed',
+  service: 'Service',
+  hybrid: 'Hybrid',
 };
 
-const typeLabels: Record<string, string> = {
-  free: '✓ Free',
-  paid: '🎟️ Ticketed',
-  service: '🤝 Service',
-  hybrid: '⭐ Hybrid',
-};
+const HOSTS = ['rotaract', 'rotary', 'community'] as const;
+const GRID = 'grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6';
 
 interface EventsFilterProps {
   events: RotaractEvent[];
@@ -35,6 +30,24 @@ interface EventsFilterProps {
   initialHost?: EventHost | 'all';
 }
 
+function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        'min-h-[40px] shrink-0 rounded-lg px-3.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500',
+        active
+          ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
+          : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700',
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
 export default function EventsFilter({ events, initialHost = 'all' }: EventsFilterProps) {
   const [search, setSearch] = useState('');
   const [typeFilter, setTypeFilter] = useState<EventType | 'all'>('all');
@@ -43,248 +56,154 @@ export default function EventsFilter({ events, initialHost = 'all' }: EventsFilt
 
   const now = useMemo(() => new Date(), []);
 
-  const filtered = useMemo(() => {
-    const sorted = events
-      .filter((e) => {
-        const q = search.toLowerCase();
-        const matchSearch =
-          !q ||
-          (e.title || '').toLowerCase().includes(q) ||
-          (e.description || '').toLowerCase().includes(q) ||
-          (e.tags || []).some((t) => t.toLowerCase().includes(q));
-        const matchType = typeFilter === 'all' || e.type === typeFilter;
-        // Independent of type: "whose event is it" vs "what does it cost".
-        const matchHost = hostFilter === 'all' || resolveHost(e) === hostFilter;
-        const isFuture = new Date(e.date) >= now;
-        const matchTime = timeTab === 'upcoming' ? isFuture : !isFuture;
-        return matchSearch && matchType && matchHost && matchTime;
-      })
-      .sort((a, b) =>
-        timeTab === 'upcoming'
-          ? new Date(a.date).getTime() - new Date(b.date).getTime()
-          : new Date(b.date).getTime() - new Date(a.date).getTime(),
-      );
-    // Collapse each recurring series to a single representative card. The list is
-    // already sorted for the active tab, so the first occurrence we keep is the
-    // soonest upcoming (or most recent past) — the remaining occurrences are hidden.
-    const seenSeries = new Set<string>();
-    return sorted.filter((e) => {
-      if (!e.isRecurring) return true;
-      const key = e.recurrenceParentId || e.id;
-      if (seenSeries.has(key)) return false;
-      seenSeries.add(key);
-      return true;
-    });
-  }, [events, search, typeFilter, hostFilter, timeTab, now]);
+  // Only offer types that would return something.
+  const types = useMemo(() => {
+    const present = new Set(events.map((e) => e.type));
+    return (['free', 'paid', 'service', 'hybrid'] as const).filter((t) => present.has(t));
+  }, [events]);
 
-  const frequencyLabel = (e: RotaractEvent) => {
-    const f = e.recurrence?.frequency;
-    return f ? f.charAt(0).toUpperCase() + f.slice(1) : 'Recurring';
+  const { upcoming, past } = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const matches = events.filter((e) => {
+      const matchSearch =
+        !q ||
+        (e.title || '').toLowerCase().includes(q) ||
+        (e.description || '').toLowerCase().includes(q) ||
+        (e.tags || []).some((t) => t.toLowerCase().includes(q));
+      // Independent of type: "whose event is it" vs "what does it cost".
+      return (
+        matchSearch &&
+        (typeFilter === 'all' || e.type === typeFilter) &&
+        (hostFilter === 'all' || resolveHost(e) === hostFilter)
+      );
+    });
+    const time = (e: RotaractEvent) => new Date(e.date).getTime();
+    // Collapse each recurring series to one card. Lists are already sorted, so
+    // the one kept is the soonest upcoming (or most recent past).
+    const collapse = (list: RotaractEvent[]) => {
+      const seen = new Set<string>();
+      return list.filter((e) => {
+        if (!e.isRecurring) return true;
+        const key = e.recurrenceParentId || e.id;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    };
+    return {
+      upcoming: collapse(matches.filter((e) => new Date(e.date) >= now).sort((a, b) => time(a) - time(b))),
+      past: collapse(matches.filter((e) => new Date(e.date) < now).sort((a, b) => time(b) - time(a))),
+    };
+  }, [events, search, typeFilter, hostFilter, now]);
+
+  const shown = timeTab === 'upcoming' ? upcoming : past;
+  const filtering = Boolean(search) || typeFilter !== 'all' || hostFilter !== 'all';
+  // A quiet month shouldn't look like an empty club.
+  const recent = timeTab === 'upcoming' && upcoming.length < 4 ? past.slice(0, 4) : [];
+
+  const clear = () => {
+    setSearch('');
+    setTypeFilter('all');
+    setHostFilter('all');
   };
 
   return (
     <>
-      {/* Controls */}
-      <div className="flex flex-col md:flex-row gap-4 mb-8">
-        {/* Search */}
-        <div className="relative flex-1 max-w-md">
-          <svg aria-hidden="true" className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search events..."
-            aria-label="Search events"
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-cranberry/30 focus:border-cranberry"
-          />
-        </div>
-
-        {/* Time tabs */}
-        <div className="flex rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex rounded-xl bg-gray-100 p-1 dark:bg-gray-800 md:w-60" role="group" aria-label="When">
           {(['upcoming', 'past'] as const).map((tab) => (
             <button
               key={tab}
+              type="button"
+              aria-pressed={timeTab === tab}
               onClick={() => setTimeTab(tab)}
-              className={`px-4 py-2 text-sm font-medium capitalize transition-colors ${
+              className={cn(
+                'min-h-[40px] flex-1 rounded-lg px-4 text-sm font-semibold capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500',
                 timeTab === tab
-                  ? 'bg-cranberry text-white'
-                  : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800'
-              }`}
+                  ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-950 dark:text-white'
+                  : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white',
+              )}
             >
               {tab}
             </button>
           ))}
         </div>
+        <div className="relative md:w-80">
+          <svg aria-hidden="true" className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search events"
+            aria-label="Search events"
+            className="min-h-[48px] w-full rounded-xl bg-gray-100 pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-cranberry-500 dark:bg-gray-800 dark:text-white dark:placeholder:text-gray-400"
+          />
+        </div>
       </div>
 
-      {/* Type filter chips */}
-      <div className="flex flex-wrap gap-2 mb-8">
-        {(['all', 'free', 'paid', 'service', 'hybrid'] as const).map((val) => (
-          <button
-            key={val}
-            onClick={() => setTypeFilter(val)}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-              typeFilter === val
-                ? 'bg-cranberry text-white'
-                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
-            }`}
-          >
-            {val === 'all' ? 'All' : typeLabels[val] || val}
-          </button>
-        ))}
+      {/* One row, scrolls sideways on phones */}
+      <div className="-mx-4 mt-4 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0">
+        <div className="flex w-max items-center gap-2 py-1">
+          <div className="flex gap-2" role="group" aria-label="Type of event">
+            <Chip active={typeFilter === 'all'} onClick={() => setTypeFilter('all')}>{typeLabels.all}</Chip>
+            {types.map((t) => (
+              <Chip key={t} active={typeFilter === t} onClick={() => setTypeFilter(t)}>{typeLabels[t]}</Chip>
+            ))}
+          </div>
+          <span aria-hidden="true" className="mx-1 h-5 w-px bg-gray-300 dark:bg-gray-700" />
+          <div className="flex gap-2" role="group" aria-label="Who is hosting">
+            {HOSTS.map((h) => (
+              // Press again to clear, so this axis doesn't need its own "All".
+              <Chip key={h} active={hostFilter === h} onClick={() => setHostFilter(hostFilter === h ? 'all' : h)}>
+                {HOST_LABELS[h]}
+              </Chip>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {/* Host filter chips — a separate axis from type, so "free community
-          service event" stays expressible. */}
-      <div className="flex flex-wrap gap-2 mb-8">
-        {(['all', 'rotaract', 'rotary', 'community'] as const).map((val) => (
-          <button
-            key={val}
-            onClick={() => setHostFilter(val)}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-              hostFilter === val
-                ? 'bg-azure text-white'
-                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
-            }`}
-          >
-            {val === 'all' ? 'All' : HOST_LABELS[val]}
-          </button>
-        ))}
-      </div>
-
-      {/* Results */}
-      <div className="grid md:grid-cols-2 gap-6">
-        {filtered.map((event) => (
-          <Link
-            key={event.id}
-            href={`/events/${event.slug}`}
-            className="group bg-white dark:bg-gray-900 rounded-2xl border border-gray-200/60 dark:border-gray-800 overflow-hidden hover:shadow-lg hover:border-cranberry-200 dark:hover:border-cranberry-800 transition-all duration-200"
-          >
-            {/* Image banner (or gradient fallback) */}
-            <div className="relative h-44 overflow-hidden">
-              {event.imageURL ? (
-                <>
-                  <Image
-                    src={event.imageURL}
-                    alt={event.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-                </>
-              ) : (
-                <div className="absolute inset-0 bg-gradient-to-br from-cranberry to-cranberry-800" />
-              )}
-
-              {/* Date — bottom left */}
-              <div className="absolute bottom-3 left-4 text-white">
-                <p className="text-[11px] font-medium opacity-80">{formatDate(event.date, { weekday: 'long' })}</p>
-                <p className="text-sm font-bold leading-tight">{formatDate(event.date, { month: 'short', day: 'numeric' })}</p>
-              </div>
-
-              {/* Type badge — top right */}
-              <div className="absolute top-3 right-3 flex items-center gap-1.5">
-                {resolveHost(event) !== 'rotaract' && event.hostName && (
-                  <Badge variant="azure">{event.hostName}</Badge>
-                )}
-                {event.isRecurring && (
-                  <Badge variant="cranberry">🔁 {frequencyLabel(event)}</Badge>
-                )}
-                <Badge variant={typeColors[event.type] || 'gray'}>
-                  {event.type === 'service' ? '🤝 Service' : event.type === 'paid' ? '🎟️ Ticketed' : event.type === 'hybrid' ? '⭐ Hybrid' : '✓ Free'}
-                </Badge>
-                {/* We don't know a partner host's pricing — don't claim free. */}
-                {!isExternallyRegistered(event) && event.type !== 'free' && (!event.pricing || event.pricing.guestPrice === 0) && (
-                  <Badge variant="green">✓ Free</Badge>
-                )}
-              </div>
-            </div>
-
-            <div className="p-6">
-              <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white group-hover:text-cranberry transition-colors">
-                {event.title}
-              </h3>
-              {/* Descriptions are authored with light Markdown (**bold**, `- `
-                  bullets) and rendered by <EventDescription> on the detail
-                  page. A card preview is plain text, so strip the syntax —
-                  otherwise the asterisks show up verbatim. */}
-              <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
-                {toPlainText(event.description)}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-4 text-sm text-gray-500 dark:text-gray-400">
-                <span className="flex items-center gap-1.5">
-                  <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  {event.time}{event.endTime ? ` – ${event.endTime}` : ''}
-                </span>
-                {/* Omitted entirely when the venue is gated — a card is no
-                    place for a lock, and the server has already stripped it. */}
-                {event.location && (
-                  <span className="flex items-center gap-1.5">
-                    <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    </svg>
-                    {event.location.split(',')[0]}
-                  </span>
-                )}
-              </div>
-
-              {event.pricing && (event.type === 'paid' || event.type === 'hybrid') && (
-                <div className="mt-3 flex items-center gap-3 text-sm">
-                  <span className="inline-flex items-center gap-1 bg-cranberry-50 dark:bg-cranberry-900/20 text-cranberry-700 dark:text-cranberry-300 px-2.5 py-1 rounded-lg font-semibold">
-                    {(event as { memberPriceHidden?: boolean; memberDiscountAvailable?: boolean }).memberPriceHidden
-                      ? ((event as { memberDiscountAvailable?: boolean }).memberDiscountAvailable
-                          ? 'Members save' : 'Same price')
-                      : event.pricing.memberPrice === 0
-                        ? 'Free for members'
-                        : formatCurrency(event.pricing.memberPrice)}
-                    <span className="font-normal text-cranberry-500 dark:text-cranberry-400 text-xs">member</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-2.5 py-1 rounded-lg font-semibold">
-                    {formatCurrency(event.pricing.guestPrice)}
-                    <span className="font-normal text-gray-500 text-xs">guest</span>
-                  </span>
-                  {event.pricing.earlyBirdPrice != null && event.pricing.earlyBirdDeadline && new Date(event.pricing.earlyBirdDeadline) > new Date() && (
-                    <span className="inline-flex items-center gap-1 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 px-2.5 py-1 rounded-lg text-xs font-medium">
-                      🐦 Early bird {formatCurrency(event.pricing.earlyBirdPrice)}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              {/* Tags are deliberately not rendered. They are an internal
-                  taxonomy — they still drive the search box above (see the
-                  filter predicate) — but a row of #hashtags adds visual noise
-                  to a card without telling a visitor anything the type and
-                  host badges don't already say. */}
-            </div>
-          </Link>
-        ))}
-      </div>
-
-      {filtered.length === 0 && (
-        <div className="text-center py-16">
-          <p className="text-4xl mb-4">📅</p>
-          <p className="text-gray-500 dark:text-gray-400 font-medium">
-            {search || typeFilter !== 'all' || hostFilter !== 'all'
-              ? 'No events match your filters.'
-              : timeTab === 'upcoming'
-                ? 'No upcoming events. Check back soon!'
-                : 'No past events found.'}
+      {timeTab === 'upcoming' && shown.length === 1 ? (
+        <div className="mt-8">
+          <EventPoster event={shown[0]} featured />
+        </div>
+      ) : shown.length > 0 ? (
+        <div className={cn(GRID, 'mt-8')}>
+          {shown.map((event) => (
+            <EventPoster key={event.id} event={event} past={timeTab === 'past'} />
+          ))}
+        </div>
+      ) : (
+        <div className="mt-8 rounded-2xl bg-gray-50 px-6 py-12 text-center dark:bg-gray-900">
+          <p className="font-display text-lg font-bold text-gray-900 dark:text-white">
+            {filtering ? 'No events match your filters.' : timeTab === 'upcoming' ? 'Nothing on the calendar yet.' : 'No past events found.'}
           </p>
-          {(search || typeFilter !== 'all' || hostFilter !== 'all') && (
-            <button
-              onClick={() => { setSearch(''); setTypeFilter('all'); setHostFilter('all'); }}
-              className="mt-2 text-sm text-cranberry hover:underline"
-            >
+          {filtering ? (
+            <button type="button" onClick={clear} className="mt-3 min-h-[40px] text-sm font-semibold text-brand hover:underline">
               Clear filters
             </button>
+          ) : (
+            timeTab === 'upcoming' && (
+              <p className="mt-2 text-gray-600 dark:text-gray-400">New events are added every month.</p>
+            )
           )}
+        </div>
+      )}
+
+      {recent.length > 0 && (
+        <div className="mt-16">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="text-2xl font-display font-bold text-gray-900 dark:text-white">Recent events</h2>
+            <button type="button" onClick={() => { setTimeTab('past'); window.scrollTo({ top: 0 }); }} className="min-h-[40px] text-sm font-semibold text-brand hover:underline">
+              See all past events
+            </button>
+          </div>
+          <div className={cn(GRID, 'mt-6')}>
+            {recent.map((event) => (
+              <EventPoster key={event.id} event={event} past />
+            ))}
+          </div>
         </div>
       )}
     </>

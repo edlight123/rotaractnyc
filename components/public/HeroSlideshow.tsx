@@ -20,6 +20,7 @@ export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % images.length);
     }, 6000);
@@ -63,7 +64,8 @@ export default function HeroSlideshow({ slides }: HeroSlideshowProps) {
         );
       })}
       {/* Dark overlay for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/85" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent" />
     </div>
   );
 }

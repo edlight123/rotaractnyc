@@ -8,7 +8,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = generateMeta({
   title: 'Events',
-  description: 'Browse upcoming Rotaract NYC events — service projects, meetings, networking mixers, and social gatherings.',
+  description: 'Browse upcoming Rotaract NYC events: service projects, meetings, networking mixers, and social gatherings.',
   path: '/events',
 });
 
@@ -26,9 +26,9 @@ export default async function EventsPage({
 
   return (
     <>
-      <HeroSection title="Events" subtitle="Join us for service projects, professional development, networking, and fellowship." size="sm" />
+      <HeroSection title="Events" subtitle="Service days, meetings and socials. Guests are welcome, no membership needed." size="sm" />
 
-      <section className="section-padding bg-white dark:bg-gray-950">
+      <section className="bg-white pb-20 pt-8 dark:bg-gray-950">
         <div className="container-page">
           <EventsFilter events={events} initialHost={initialHost} />
         </div>

@@ -270,7 +270,7 @@ export default function GuestRsvpForm({
                 : 'Members get exclusive events, service opportunities, and a community of driven young professionals.'}
             </strong>
           </p>
-          <Link href="/membership" className="mt-2 inline-block text-sm font-semibold text-cranberry hover:underline">
+          <Link href="/membership" className="mt-2 inline-block text-sm font-semibold text-brand hover:underline">
             Learn about membership →
           </Link>
         </div>
@@ -305,7 +305,7 @@ export default function GuestRsvpForm({
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className={`font-semibold text-sm ${selected ? 'text-cranberry' : 'text-gray-900 dark:text-white'}`}>{tier.label}</span>
+                      <span className={`font-semibold text-sm ${selected ? 'text-brand' : 'text-gray-900 dark:text-white'}`}>{tier.label}</span>
                       {tier.description && <p className="text-xs text-gray-500 mt-0.5">{tier.description}</p>}
                       {tier.deadline && <p className="text-[10px] text-green-600 mt-0.5">Until {formatDate(tier.deadline)}</p>}
                       {spots !== null && <p className={`text-[10px] mt-0.5 ${spots <= 5 ? 'text-red-500 font-medium' : 'text-gray-400'}`}>{spots} left</p>}
@@ -363,7 +363,7 @@ export default function GuestRsvpForm({
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label htmlFor="guest-name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Name <span className="text-cranberry">*</span>
+            Name <span className="text-brand">*</span>
           </label>
           <input
             id="guest-name" type="text" required value={name}
@@ -374,7 +374,7 @@ export default function GuestRsvpForm({
 
         <div>
           <label htmlFor="guest-email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Email <span className="text-cranberry">*</span>
+            Email <span className="text-brand">*</span>
           </label>
           <input
             id="guest-email" type="email" required value={email}
@@ -441,7 +441,7 @@ export default function GuestRsvpForm({
               ? 'Members get discounted tickets and exclusive events.'
               : 'Members get exclusive events, service opportunities, and a community of driven young professionals.'}
           </strong>{' '}
-          <Link href="/membership" className="text-cranberry hover:underline font-medium">Learn more →</Link>
+          <Link href="/membership" className="text-brand hover:underline font-medium">Learn more →</Link>
         </p>
       </div>
 

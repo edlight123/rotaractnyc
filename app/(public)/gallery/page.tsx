@@ -71,7 +71,7 @@ export default async function GalleryPage() {
 
                   {/* Info */}
                   <div className="p-5">
-                    <h3 className="font-display font-bold text-gray-900 dark:text-white group-hover:text-cranberry transition-colors text-lg">
+                    <h3 className="font-display font-bold text-gray-900 dark:text-white group-hover:text-brand transition-colors text-lg">
                       {album.title}
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">

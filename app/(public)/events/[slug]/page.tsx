@@ -191,7 +191,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                     </p>
                     <Link
                       href="/portal/login"
-                      className="inline-flex items-center gap-1 text-xs text-cranberry hover:text-cranberry-700 dark:text-cranberry-400 mt-2 font-medium"
+                      className="inline-flex items-center gap-1 text-xs text-brand hover:text-cranberry-700 dark:text-cranberry-400 mt-2 font-medium"
                     >
                       Sign in to see the location →
                     </Link>
@@ -204,7 +204,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([event.location, event.address].filter(Boolean).join(', '))}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-cranberry hover:text-cranberry-700 dark:text-cranberry-400 mt-2 font-medium"
+                    className="inline-flex items-center gap-1 text-xs text-brand hover:text-cranberry-700 dark:text-cranberry-400 mt-2 font-medium"
                   >
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
@@ -334,10 +334,10 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                             <div className="text-right shrink-0">
                               <div className="flex flex-wrap gap-4">
                                 <div>
-                                  <p className="text-xs font-semibold text-cranberry uppercase mb-1">Member</p>
+                                  <p className="text-xs font-semibold text-brand uppercase mb-1">Member</p>
                                   {(event as any).memberPriceHidden ? (
                                     memberDiscount ? (
-                                      <Link href="/portal/login" className="text-sm font-semibold text-cranberry hover:underline">
+                                      <Link href="/portal/login" className="text-sm font-semibold text-brand hover:underline">
                                         Sign in →
                                       </Link>
                                     ) : (
@@ -367,10 +367,10 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                   <>
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700">
-                        <p className="text-xs font-semibold text-cranberry uppercase mb-1">Member Price</p>
+                        <p className="text-xs font-semibold text-brand uppercase mb-1">Member Price</p>
                         {(event as any).memberPriceHidden ? (
                           memberDiscount ? (
-                            <Link href="/portal/login" className="text-lg font-display font-bold text-cranberry hover:underline">
+                            <Link href="/portal/login" className="text-lg font-display font-bold text-brand hover:underline">
                               Members pay less — sign in →
                             </Link>
                           ) : (
@@ -415,9 +415,9 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                     <p className="font-display font-bold text-gray-900 dark:text-white text-lg">This event has ended</p>
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
                       Ticket sales are closed. Browse our{' '}
-                      <Link href="/events" className="text-cranberry hover:underline font-medium">upcoming events</Link>
+                      <Link href="/events" className="text-brand hover:underline font-medium">upcoming events</Link>
                       {' '}or relive the night in the{' '}
-                      <Link href="/gallery" className="text-cranberry hover:underline font-medium">photo gallery</Link>.
+                      <Link href="/gallery" className="text-brand hover:underline font-medium">photo gallery</Link>.
                     </p>
                   </div>
                 );
@@ -473,7 +473,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                   <div className="mt-4 text-center">
                     <p className="text-sm text-gray-500 dark:text-gray-400">
                       Already a member?{' '}
-                      <Link href="/portal/login" className="text-cranberry hover:underline font-medium">
+                      <Link href="/portal/login" className="text-brand hover:underline font-medium">
                         {memberDiscount
                           ? 'Sign in for member pricing'
                           : 'Sign in to RSVP from the member portal'}

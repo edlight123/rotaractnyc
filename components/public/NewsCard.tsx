@@ -43,7 +43,7 @@ export default function NewsCard({ article, featured = false }: NewsCardProps) {
             )}
           </div>
 
-          <h3 className={`font-display font-bold text-gray-900 dark:text-white group-hover:text-cranberry transition-colors line-clamp-2 ${featured ? 'text-xl' : ''}`}>
+          <h3 className={`font-display font-bold text-gray-900 dark:text-white group-hover:text-brand transition-colors line-clamp-2 ${featured ? 'text-xl' : ''}`}>
             {article.title}
           </h3>
 

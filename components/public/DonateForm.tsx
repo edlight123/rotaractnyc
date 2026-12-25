@@ -316,7 +316,7 @@ export default function DonateForm({
               <ArrowLeftIcon className="h-3.5 w-3.5" />
               Edit details
             </button>
-            <p className="inline-flex items-center gap-1.5 text-[11px] text-gray-400">
+            <p className="inline-flex items-center gap-1.5 text-[11px] text-gray-600">
               <ShieldCheckIcon className="h-3.5 w-3.5" />
               Secured by Stripe
             </p>
@@ -349,7 +349,7 @@ export default function DonateForm({
         className={`rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-950 ${compact ? 'p-6' : 'p-8 sm:p-10'} shadow-sm`}
       >
         <div className="flex items-start gap-3">
-          <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cranberry/10 text-cranberry">
+          <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cranberry/10 text-brand">
             <HeartIcon className="h-5 w-5" />
           </div>
           <div className="flex-1 min-w-0">
@@ -385,7 +385,7 @@ export default function DonateForm({
                       : 'border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 bg-white dark:bg-gray-950'
                   }`}
                 >
-                  <p className={`font-display text-2xl font-semibold ${active ? 'text-cranberry' : 'text-gray-900 dark:text-white'}`}>
+                  <p className={`font-display text-2xl font-semibold ${active ? 'text-brand' : 'text-gray-900 dark:text-white'}`}>
                     {p.label}
                   </p>
                   <p className="mt-1 text-xs leading-snug text-gray-500 dark:text-gray-400">
@@ -414,7 +414,7 @@ export default function DonateForm({
                 className="w-full rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 pl-7 pr-3 py-2.5 text-sm font-medium text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-cranberry focus:ring-2 focus:ring-cranberry/20"
               />
             </div>
-            <p className="mt-1 text-[11px] text-gray-400">$5 minimum.</p>
+            <p className="mt-1 text-[11px] text-gray-600">$5 minimum.</p>
           </div>
         </fieldset>
 
@@ -422,7 +422,7 @@ export default function DonateForm({
         <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="donor-name" className="block text-xs font-medium text-gray-600 dark:text-gray-400">
-              Full name <span className="text-cranberry">*</span>
+              Full name <span className="text-brand">*</span>
             </label>
             <input
               id="donor-name"
@@ -436,7 +436,7 @@ export default function DonateForm({
           </div>
           <div>
             <label htmlFor="donor-email" className="block text-xs font-medium text-gray-600 dark:text-gray-400">
-              Email for receipt <span className="text-cranberry">*</span>
+              Email for receipt <span className="text-brand">*</span>
             </label>
             <input
               id="donor-email"
@@ -456,7 +456,7 @@ export default function DonateForm({
             <label htmlFor="donor-message" className="block text-xs font-medium text-gray-600 dark:text-gray-400">
               {eventTitle ? `Add a note for the ${eventTitle} team` : 'Add a note (optional)'}
             </label>
-            <span className="text-[11px] text-gray-400">{message.length}/{MAX_MESSAGE_LENGTH}</span>
+            <span className="text-[11px] text-gray-600">{message.length}/{MAX_MESSAGE_LENGTH}</span>
           </div>
           <textarea
             id="donor-message"
@@ -481,7 +481,7 @@ export default function DonateForm({
         )}
 
         <div className="mt-7 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4">
-          <p className="inline-flex items-center gap-1.5 text-[11px] text-gray-400">
+          <p className="inline-flex items-center gap-1.5 text-[11px] text-gray-600">
             <ShieldCheckIcon className="h-3.5 w-3.5" />
             Secure payment powered by Stripe. Tax-deductible to the extent allowed by law.
           </p>

@@ -90,7 +90,7 @@ export default function MostLikedCarousel({ photos, hasLikes = false }: MostLike
             {/* Like badge — bottom left */}
             <div className="absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
               <svg
-                className="h-3.5 w-3.5 text-cranberry"
+                className="h-3.5 w-3.5 text-brand"
                 viewBox="0 0 24 24"
                 fill="currentColor"
               >
