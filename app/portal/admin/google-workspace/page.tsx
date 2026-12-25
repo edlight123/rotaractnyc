@@ -250,7 +250,7 @@ export default function GoogleWorkspacePage() {
   if (!hasAccess) {
     return (
       <div className="max-w-lg mx-auto text-center py-20">
-        <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8">
+        <div className="rounded-2xl bg-white dark:bg-gray-900 p-8">
           <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mx-auto mb-4">
             <svg className="w-6 h-6 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
@@ -259,7 +259,7 @@ export default function GoogleWorkspacePage() {
           <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">
             Access Denied
           </h2>
-          <p className="text-gray-500 dark:text-gray-400">
+          <p className="text-gray-600 dark:text-gray-400">
             Only board members and the president can manage Google Workspace settings.
           </p>
         </div>
@@ -290,10 +290,10 @@ export default function GoogleWorkspacePage() {
           </svg>
         </div>
         <div>
-          <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
             Google Workspace
           </h1>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">
+          <p className="text-gray-600 dark:text-gray-400 text-sm">
             Connect your club&apos;s Google Calendar, Sheets &amp; Drive.
           </p>
         </div>
@@ -322,7 +322,7 @@ export default function GoogleWorkspacePage() {
           {activeTab === 'overview' && (
             <div className="space-y-6">
               {/* Connection Status */}
-              <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+              <section className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden">
                 <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
                   <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Connection Status</h2>
                 </div>
@@ -356,10 +356,10 @@ export default function GoogleWorkspacePage() {
               </section>
 
               {/* Resource IDs */}
-              <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+              <section className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden">
                 <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
                   <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Resource Configuration</h2>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
                     Enter the IDs of the Google resources to connect.
                   </p>
                 </div>
@@ -395,7 +395,7 @@ export default function GoogleWorkspacePage() {
               </section>
 
               {/* Quick Actions */}
-              <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+              <section className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden">
                 <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
                   <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Quick Actions</h2>
                 </div>
@@ -404,7 +404,6 @@ export default function GoogleWorkspacePage() {
                     <ActionCard
                       title="Sync Calendar"
                       description="Push all events to Google Calendar"
-                      icon="📅"
                       onClick={() => handleCalendarSync(true)}
                       loading={syncing}
                       disabled={!status.calendarEnabled || !status.calendarId}
@@ -412,7 +411,6 @@ export default function GoogleWorkspacePage() {
                     <ActionCard
                       title="Export to Sheets"
                       description="Export club data to Google Sheets"
-                      icon="📊"
                       onClick={handleSheetsExport}
                       loading={exporting}
                       disabled={!status.configured}
@@ -420,7 +418,6 @@ export default function GoogleWorkspacePage() {
                     <ActionCard
                       title="Browse Drive"
                       description="View files in shared Drive folder"
-                      icon="📁"
                       onClick={() => setActiveTab('drive')}
                       disabled={!status.driveEnabled || !status.driveFolderId}
                     />
@@ -433,11 +430,11 @@ export default function GoogleWorkspacePage() {
           {/* ─── Calendar Tab ─── */}
           {activeTab === 'calendar' && (
             <div className="space-y-6">
-              <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+              <section className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden">
                 <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
                   <div>
                     <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Calendar Sync</h2>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
                       Sync portal events to your shared Google Calendar.
                     </p>
                   </div>
@@ -449,8 +446,7 @@ export default function GoogleWorkspacePage() {
                 </div>
                 <div className="p-6 space-y-4">
                   {!status.calendarId ? (
-                    <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-                      <p className="text-3xl mb-3">📅</p>
+                    <div className="text-center py-8 text-gray-600 dark:text-gray-400">
                       <p className="font-medium">No Calendar ID configured</p>
                       <p className="text-sm mt-1">Go to the Overview tab to set your Google Calendar ID.</p>
                     </div>
@@ -460,7 +456,7 @@ export default function GoogleWorkspacePage() {
                         <div className="flex items-center justify-between">
                           <div>
                             <p className="text-sm font-medium text-gray-900 dark:text-white">Calendar ID</p>
-                            <p className="text-xs text-gray-500 dark:text-gray-400 font-mono mt-0.5">{status.calendarId}</p>
+                            <p className="text-xs text-gray-600 dark:text-gray-400 font-mono mt-0.5">{status.calendarId}</p>
                           </div>
                           <Badge variant="green">Connected</Badge>
                         </div>
@@ -477,17 +473,17 @@ export default function GoogleWorkspacePage() {
                             Sync All Events
                           </Button>
                         </div>
-                        <p className="text-xs text-gray-400 dark:text-gray-500">
+                        <p className="text-xs text-gray-600 dark:text-gray-400">
                           This will push all published events to Google Calendar. Existing events will be updated, new ones created.
                         </p>
                       </div>
 
                       <div className="border-t border-gray-100 dark:border-gray-800 pt-4">
                         <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-2">How It Works</h3>
-                        <ul className="text-xs text-gray-500 dark:text-gray-400 space-y-1.5">
+                        <ul className="text-xs text-gray-600 dark:text-gray-400 space-y-1.5">
                           <li className="flex items-start gap-2">
                             <span className="text-green-500 mt-0.5">✓</span>
-                            Events are matched by portal ID — no duplicates
+                            Events are matched by portal ID, so there are no duplicates
                           </li>
                           <li className="flex items-start gap-2">
                             <span className="text-green-500 mt-0.5">✓</span>
@@ -513,11 +509,11 @@ export default function GoogleWorkspacePage() {
           {/* ─── Sheets Tab ─── */}
           {activeTab === 'sheets' && (
             <div className="space-y-6">
-              <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+              <section className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden">
                 <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
                   <div>
                     <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Export to Google Sheets</h2>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
                       Export club data (members, dues, events, attendance) to a spreadsheet.
                     </p>
                   </div>
@@ -529,8 +525,7 @@ export default function GoogleWorkspacePage() {
                 </div>
                 <div className="p-6 space-y-4">
                   {!status.configured ? (
-                    <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-                      <p className="text-3xl mb-3">📊</p>
+                    <div className="text-center py-8 text-gray-600 dark:text-gray-400">
                       <p className="font-medium">Google API not configured</p>
                       <p className="text-sm mt-1">Set up a service account or OAuth connection first.</p>
                     </div>
@@ -543,11 +538,11 @@ export default function GoogleWorkspacePage() {
                         </label>
                         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                           {[
-                            { id: 'all', label: 'Everything', icon: '📦' },
-                            { id: 'members', label: 'Members', icon: '👥' },
-                            { id: 'dues', label: 'Dues', icon: '💳' },
-                            { id: 'events', label: 'Events', icon: '📅' },
-                            { id: 'attendance', label: 'Attendance', icon: '✅' },
+                            { id: 'all', label: 'Everything' },
+                            { id: 'members', label: 'Members' },
+                            { id: 'dues', label: 'Dues' },
+                            { id: 'events', label: 'Events' },
+                            { id: 'attendance', label: 'Attendance' },
                           ].map((opt) => (
                             <button
                               key={opt.id}
@@ -558,7 +553,6 @@ export default function GoogleWorkspacePage() {
                                   : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-300 dark:hover:border-gray-600'
                               }`}
                             >
-                              <span className="text-lg block mb-1">{opt.icon}</span>
                               {opt.label}
                             </button>
                           ))}
@@ -601,22 +595,22 @@ export default function GoogleWorkspacePage() {
 
                       <div className="border-t border-gray-100 dark:border-gray-800 pt-4">
                         <h3 className="text-sm font-medium text-gray-900 dark:text-white mb-2">Sheet Tabs</h3>
-                        <div className="grid grid-cols-2 gap-2 text-xs text-gray-500 dark:text-gray-400">
+                        <div className="grid grid-cols-2 gap-2 text-xs text-gray-600 dark:text-gray-400">
                           <div className="flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-green-400" />
-                            Members — Full roster with contact info
+                            Members: Full roster with contact info
                           </div>
                           <div className="flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-blue-400" />
-                            Dues — Payment status per member per cycle
+                            Dues: Payment status per member per cycle
                           </div>
                           <div className="flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-purple-400" />
-                            Events — All events with metadata
+                            Events: All events with metadata
                           </div>
                           <div className="flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-orange-400" />
-                            Attendance — RSVPs &amp; check-ins
+                            Attendance: RSVPs &amp; check-ins
                           </div>
                         </div>
                       </div>
@@ -630,11 +624,11 @@ export default function GoogleWorkspacePage() {
           {/* ─── Drive Tab ─── */}
           {activeTab === 'drive' && (
             <div className="space-y-6">
-              <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+              <section className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden">
                 <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
                   <div>
                     <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Google Drive</h2>
-                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
                       Browse and manage files in the shared club folder.
                     </p>
                   </div>
@@ -646,8 +640,7 @@ export default function GoogleWorkspacePage() {
                 </div>
                 <div className="p-6">
                   {!status.driveFolderId ? (
-                    <div className="text-center py-8 text-gray-500 dark:text-gray-400">
-                      <p className="text-3xl mb-3">📁</p>
+                    <div className="text-center py-8 text-gray-600 dark:text-gray-400">
                       <p className="font-medium">No Drive Folder configured</p>
                       <p className="text-sm mt-1">Go to the Overview tab to set your Google Drive Folder ID.</p>
                     </div>
@@ -672,11 +665,10 @@ export default function GoogleWorkspacePage() {
                           rel="noopener noreferrer"
                           className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/50 border border-gray-100 dark:border-gray-700/50 transition-colors"
                         >
-                          <span className="text-xl">📁</span>
                           <span className="text-sm font-medium text-gray-900 dark:text-white flex-1">
                             {folder.name}
                           </span>
-                          <span className="text-xs text-gray-400">Folder</span>
+                          <span className="text-xs text-gray-600 dark:text-gray-400">Folder</span>
                         </a>
                       ))}
                       {/* Files */}
@@ -688,26 +680,26 @@ export default function GoogleWorkspacePage() {
                           rel="noopener noreferrer"
                           className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/50 border border-gray-100 dark:border-gray-700/50 transition-colors"
                         >
-                          <span className="text-xl">{getFileIcon(file.mimeType)}</span>
+                          <span className="w-16 shrink-0 text-xs font-semibold text-gray-600 dark:text-gray-400">{getFileKind(file.mimeType)}</span>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
                               {file.name}
                             </p>
                             {file.modifiedTime && (
-                              <p className="text-xs text-gray-400">
+                              <p className="text-xs text-gray-600 dark:text-gray-400">
                                 Modified {new Date(file.modifiedTime).toLocaleDateString()}
                               </p>
                             )}
                           </div>
                           {file.size && (
-                            <span className="text-xs text-gray-400">
+                            <span className="text-xs text-gray-600 dark:text-gray-400">
                               {formatFileSize(Number(file.size))}
                             </span>
                           )}
                         </a>
                       ))}
                       {driveFiles.length === 0 && driveFolders.length === 0 && (
-                        <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+                        <div className="text-center py-8 text-gray-600 dark:text-gray-400">
                           <p>No files found in this folder.</p>
                         </div>
                       )}
@@ -748,28 +740,27 @@ function StatusCard({ title, connected, description }: { title: string; connecte
         <span className={`w-2 h-2 rounded-full ${connected ? 'bg-green-400' : 'bg-gray-300 dark:bg-gray-600'}`} />
         <span className="text-sm font-medium text-gray-900 dark:text-white">{title}</span>
       </div>
-      <p className="text-xs text-gray-500 dark:text-gray-400">{description}</p>
+      <p className="text-xs text-gray-600 dark:text-gray-400">{description}</p>
     </div>
   );
 }
 
 function ActionCard({
-  title, description, icon, onClick, loading, disabled,
+  title, description, onClick, loading, disabled,
 }: {
-  title: string; description: string; icon: string;
+  title: string; description: string;
   onClick: () => void; loading?: boolean; disabled?: boolean;
 }) {
   return (
     <button
       onClick={onClick}
       disabled={disabled || loading}
-      className="p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-left hover:border-azure dark:hover:border-azure-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed group"
+      className="p-4 rounded-xl bg-white dark:bg-gray-800 text-left hover:border-azure dark:hover:border-azure-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed group"
     >
-      <span className="text-2xl block mb-2">{icon}</span>
       <p className="text-sm font-medium text-gray-900 dark:text-white group-hover:text-azure">
         {loading ? 'Working…' : title}
       </p>
-      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{description}</p>
+      <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{description}</p>
     </button>
   );
 }
@@ -792,7 +783,7 @@ function InputField({
         placeholder={placeholder}
         className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-azure focus:border-transparent font-mono"
       />
-      <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{helpText}</p>
+      <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{helpText}</p>
     </div>
   );
 }
@@ -800,10 +791,10 @@ function InputField({
 function SetupGuide() {
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+      <section className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
           <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Setup Guide</h2>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
             Step-by-step instructions to connect Google Workspace.
           </p>
         </div>
@@ -932,24 +923,24 @@ function EnvVar({ name, required, description }: { name: string; required?: bool
     <div className="flex items-start gap-2">
       <code className="text-azure-800 dark:text-azure-300 shrink-0">{name}</code>
       {required && <span className="text-red-500 text-xs">*</span>}
-      <span className="text-gray-500 dark:text-gray-400">— {description}</span>
+      <span className="text-gray-600 dark:text-gray-400">{description}</span>
     </div>
   );
 }
 
 // ─── Utilities ───
 
-function getFileIcon(mimeType: string): string {
-  if (mimeType.includes('folder')) return '📁';
-  if (mimeType.includes('spreadsheet') || mimeType.includes('excel')) return '📊';
-  if (mimeType.includes('document') || mimeType.includes('word')) return '📄';
-  if (mimeType.includes('presentation') || mimeType.includes('powerpoint')) return '📽️';
-  if (mimeType.includes('pdf')) return '📕';
-  if (mimeType.includes('image')) return '🖼️';
-  if (mimeType.includes('video')) return '🎬';
-  if (mimeType.includes('audio')) return '🎵';
-  if (mimeType.includes('zip') || mimeType.includes('archive')) return '📦';
-  return '📎';
+function getFileKind(mimeType: string): string {
+  if (mimeType.includes('folder')) return 'Folder';
+  if (mimeType.includes('spreadsheet') || mimeType.includes('excel')) return 'Sheet';
+  if (mimeType.includes('document') || mimeType.includes('word')) return 'Doc';
+  if (mimeType.includes('presentation') || mimeType.includes('powerpoint')) return 'Slides';
+  if (mimeType.includes('pdf')) return 'PDF';
+  if (mimeType.includes('image')) return 'Image';
+  if (mimeType.includes('video')) return 'Video';
+  if (mimeType.includes('audio')) return 'Audio';
+  if (mimeType.includes('zip') || mimeType.includes('archive')) return 'Archive';
+  return 'File';
 }
 
 function formatFileSize(bytes: number): string {

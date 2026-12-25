@@ -83,25 +83,25 @@ export default function EventCheckoutModal({
   const availableMethods: { id: PaymentMethod; label: string; description: string; enabled: boolean }[] = [
     {
       id: 'stripe',
-      label: '💳 Credit Card',
-      description: 'Pay securely by card — stays on this page',
+      label: 'Credit Card',
+      description: 'Pay securely by card, stays on this page',
       enabled: true,
     },
     {
       id: 'zelle',
-      label: '🏦 Zelle',
+      label: 'Zelle',
       description: paymentSettings.zelleIdentifier || 'Bank transfer',
       enabled: paymentSettings.zelleEnabled ?? true,
     },
     {
       id: 'venmo',
-      label: '📱 Venmo',
+      label: 'Venmo',
       description: paymentSettings.venmoUsername ? `@${paymentSettings.venmoUsername}` : 'Mobile payment',
       enabled: paymentSettings.venmoEnabled ?? true,
     },
     {
       id: 'cash',
-      label: '💵 Cash',
+      label: 'Cash',
       description: 'Pay in person',
       enabled: true,
     },
@@ -164,23 +164,23 @@ export default function EventCheckoutModal({
   const showingPaymentForm = selectedMethod === 'stripe' && !!checkoutClientSecret;
 
   return (
-    <Modal open={open} onClose={onClose} title={`Buy ${priceLabel} Ticket — ${formatCurrency(priceCents)}`}>
+    <Modal open={open} onClose={onClose} title={`Buy ${priceLabel} ticket, ${formatCurrency(priceCents)}`}>
       <div className="space-y-4">
 
         {/* Price summary */}
-        <Card padding="md" className="bg-gradient-to-r from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 border-blue-200 dark:border-blue-800">
+        <Card padding="md" className="bg-gray-100 dark:bg-gray-800 border-blue-200 dark:border-blue-800">
           <div className="text-center">
             <div className="text-sm text-gray-600 dark:text-gray-400">{eventTitle}</div>
             <div className="text-3xl font-bold text-gray-900 dark:text-white mt-1">{amount}</div>
-            <div className="text-xs text-gray-500 mt-1 uppercase tracking-wide">
-              {quantity > 1 ? `${quantity} × ${formatCurrency(priceCents)} · ${priceLabel} Ticket` : `${priceLabel} Ticket`}
+            <div className="text-xs text-gray-600 dark:text-gray-400 mt-1 ">
+              {quantity > 1 ? `${quantity} × ${formatCurrency(priceCents)}, ${priceLabel} Ticket` : `${priceLabel} Ticket`}
             </div>
           </div>
         </Card>
 
         {/* Already-have-tickets notice */}
         {existingTicketCount > 0 && !showingPaymentForm && (
-          <div className="flex items-start gap-2 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-900/20 px-3 py-2 text-sm text-emerald-800 dark:text-emerald-200">
+          <div className="flex items-start gap-2 rounded-lg bg-emerald-50 dark:bg-emerald-900/20 px-3 py-2 text-sm text-emerald-800 dark:text-emerald-200">
             <span aria-hidden="true" className="text-base leading-none">✓</span>
             <div>
               You already have <strong>{existingTicketCount}</strong> ticket{existingTicketCount === 1 ? '' : 's'} for this event.
@@ -277,7 +277,7 @@ export default function EventCheckoutModal({
                   </div>
                 )}
                 <div className="text-gray-600 dark:text-gray-400">Amount: {amount}</div>
-                <p className="text-xs text-gray-500">Include your name and &quot;Event Ticket&quot; in the memo.</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">Include your name and &quot;Event Ticket&quot; in the memo.</p>
               </div>
             )}
             {selectedMethod === 'venmo' && (
@@ -292,7 +292,7 @@ export default function EventCheckoutModal({
                   </div>
                 )}
                 <div className="text-gray-600 dark:text-gray-400">Amount: {amount}</div>
-                <p className="text-xs text-gray-500">Note &quot;Event Ticket&quot; in your Venmo memo.</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">Note &quot;Event Ticket&quot; in your Venmo memo.</p>
               </div>
             )}
             {selectedMethod === 'cash' && (
@@ -301,7 +301,7 @@ export default function EventCheckoutModal({
                 <div className="text-gray-600 dark:text-gray-400">
                   Pay {amount} in cash at the event or during a club meeting.
                 </div>
-                <p className="text-xs text-gray-500">Our treasurer will mark your ticket as paid on receipt.</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">Our treasurer will mark your ticket as paid on receipt.</p>
               </div>
             )}
             {selectedMethod === 'check' && (
@@ -310,7 +310,7 @@ export default function EventCheckoutModal({
                 <div className="text-gray-600 dark:text-gray-400">
                   Mail a check for {amount} payable to &quot;Rotaract NYC&quot; with memo &quot;Event Ticket&quot;.
                 </div>
-                <p className="text-xs text-gray-500">Contact the treasurer for the mailing address.</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">Contact the treasurer for the mailing address.</p>
               </div>
             )}
           </Card>
@@ -364,7 +364,7 @@ export default function EventCheckoutModal({
         )}
 
         {selectedMethod && selectedMethod !== 'stripe' && !showingPaymentForm && (
-          <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
+          <p className="text-xs text-gray-600 dark:text-gray-400 text-center">
             Your ticket will be marked as pending until payment is confirmed.
           </p>
         )}

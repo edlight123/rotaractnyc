@@ -57,7 +57,7 @@ export default function EventRegistration({
   const isPaidTicket = !!isPaid && !!event.pricing && (event.pricing.memberPrice ?? 0) > 0;
   const cancelMailto =
     `mailto:${SITE.email}` +
-    `?subject=${encodeURIComponent(`Ticket cancellation request — ${event.title}`)}` +
+    `?subject=${encodeURIComponent(`Ticket cancellation request: ${event.title}`)}` +
     `&body=${encodeURIComponent(
       `Hi Rotaract NYC team,\n\nI'd like to cancel my ticket and request a refund for:\n\n` +
       `${event.title}\n${event.date}${event.time ? ` at ${event.time}` : ''}\n\n` +
@@ -77,25 +77,25 @@ export default function EventRegistration({
     <>
       <Card padding="none" className="overflow-hidden">
         {/* Header accent */}
-        <div className={`px-5 py-3 ${isPaid ? 'bg-gradient-to-r from-amber-500 to-orange-500' : 'bg-gradient-to-r from-cranberry to-cranberry-800'}`}>
-          <h3 className="font-display font-bold text-white text-sm tracking-wide">
-            {isPaid ? '🎟 Ticketed Event' : '✓ Free Event'}
+        <div className="bg-cranberry-900 px-5 py-3">
+          <h3 className="font-display font-bold text-white ">
+            {isPaid ? 'Ticketed event' : 'Free event'}
           </h3>
         </div>
 
         {/* Quick event info */}
         <div className="px-5 pt-4 pb-4 border-b border-gray-100 dark:border-gray-800 space-y-2.5">
           <div className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-400">
-            <svg aria-hidden="true" className="w-4 h-4 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+            <svg aria-hidden="true" className="w-4 h-4 text-gray-600 dark:text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
             <span>{formatDate(event.date)}</span>
           </div>
           <div className="flex items-center gap-2.5 text-sm text-gray-600 dark:text-gray-400">
-            <svg aria-hidden="true" className="w-4 h-4 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <svg aria-hidden="true" className="w-4 h-4 text-gray-600 dark:text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             <span>{event.time}{event.endTime ? ` – ${event.endTime}` : ''}</span>
           </div>
           {event.location && (
             <div className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-400">
-              <svg aria-hidden="true" className="w-4 h-4 text-gray-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              <svg aria-hidden="true" className="w-4 h-4 text-gray-600 dark:text-gray-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
               <span>{event.location}</span>
             </div>
           )}
@@ -136,28 +136,28 @@ export default function EventRegistration({
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className={`font-semibold text-sm ${selected ? 'text-cranberry' : 'text-gray-900 dark:text-white'}`}>
+                              <span className={`font-semibold text-sm ${selected ? 'text-brand' : 'text-gray-900 dark:text-white'}`}>
                                 {tier.label}
                               </span>
-                              {expired && <Badge variant="gray" className="text-[10px]">Expired</Badge>}
-                              {soldOut && <Badge variant="cranberry" className="text-[10px]">Sold Out</Badge>}
+                              {expired && <Badge variant="gray" className="text-xs">Expired</Badge>}
+                              {soldOut && <Badge variant="cranberry" className="text-xs">Sold Out</Badge>}
                               {!expired && !soldOut && tier.deadline && (
-                                <Badge variant="green" className="text-[10px]">
+                                <Badge variant="green" className="text-xs">
                                   Until {formatDate(tier.deadline)}
                                 </Badge>
                               )}
                             </div>
                             {tier.description && (
-                              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{tier.description}</p>
+                              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{tier.description}</p>
                             )}
                           </div>
                           <div className="text-right shrink-0">
-                            <p className="text-lg font-display font-bold text-cranberry leading-tight">
+                            <p className="text-lg font-display font-bold text-brand leading-tight">
                               {tier.memberPrice === 0 ? 'Free' : formatCurrency(tier.memberPrice)}
                             </p>
-                            <p className="text-[10px] text-gray-400 uppercase font-semibold">member</p>
+                            <p className="text-xs text-gray-600 dark:text-gray-400 font-semibold">member</p>
                             {tier.guestPrice !== tier.memberPrice && (
-                              <p className="text-xs text-gray-500 mt-0.5">{formatCurrency(tier.guestPrice)} guest</p>
+                              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{formatCurrency(tier.guestPrice)} guest</p>
                             )}
                           </div>
                         </div>
@@ -169,7 +169,7 @@ export default function EventRegistration({
                                 style={{ width: `${Math.min(100, Math.round(((tier.soldCount ?? 0) / tier.capacity!) * 100))}%` }}
                               />
                             </div>
-                            <span className={`text-[10px] font-medium whitespace-nowrap ${spots <= 5 ? 'text-red-500' : 'text-gray-400'}`}>
+                            <span className={`text-xs font-medium whitespace-nowrap ${spots <= 5 ? 'text-red-500' : 'text-gray-600 dark:text-gray-400'}`}>
                               {spots} left
                             </span>
                           </div>
@@ -182,11 +182,11 @@ export default function EventRegistration({
                 /* ── Legacy member/guest pricing ── */
                 <div className="grid grid-cols-2 gap-3">
                   {/* Member tier */}
-                  <div className="relative border-2 border-cranberry-200 dark:border-cranberry-800 rounded-xl p-3 text-center bg-cranberry-50/50 dark:bg-cranberry-900/10">
-                    <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-cranberry text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
+                  <div className="relative rounded-xl p-3 text-center bg-cranberry-50/50 dark:bg-cranberry-900/10">
+                    <span className="text-sm font-semibold text-gray-600 dark:text-gray-400">
                       Member
                     </span>
-                    <p className="text-2xl font-display font-extrabold text-cranberry mt-1">
+                    <p className="text-2xl font-display font-extrabold text-brand mt-1">
                       {event.pricing.memberPrice === 0 ? 'Free' : formatCurrency(event.pricing.memberPrice)}
                     </p>
                     {hasEarlyBird && event.pricing.earlyBirdPrice != null && (
@@ -196,8 +196,8 @@ export default function EventRegistration({
                     )}
                   </div>
                   {/* Guest tier */}
-                  <div className="relative border border-gray-200 dark:border-gray-700 rounded-xl p-3 text-center bg-gray-50 dark:bg-gray-800/50">
-                    <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-gray-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
+                  <div className="relative rounded-xl p-3 text-center bg-gray-50 dark:bg-gray-800/50">
+                    <span className="text-sm font-semibold text-gray-600 dark:text-gray-400">
                       Guest
                     </span>
                     <p className="text-2xl font-display font-extrabold text-gray-700 dark:text-gray-200 mt-1">
@@ -214,7 +214,7 @@ export default function EventRegistration({
               {/* ── Current RSVP status ── */}
               {currentRSVP && (
                 <div className="flex items-center gap-2 bg-gray-50 dark:bg-gray-800 rounded-lg px-3 py-2">
-                  <span className="text-sm text-gray-500">Your status:</span>
+                  <span className="text-sm text-gray-600 dark:text-gray-400">Your status:</span>
                   <Badge variant={currentRSVP === 'going' ? 'green' : currentRSVP === 'maybe' ? 'gold' : 'gray'}>
                     {currentRSVP === 'going' ? '✓ Going' : currentRSVP === 'maybe' ? 'Maybe' : 'Not going'}
                   </Badge>
@@ -330,7 +330,7 @@ export default function EventRegistration({
 
               {/* ── Capacity bar ── */}
               <div className="space-y-1.5">
-                <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400">
+                <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400">
                   <span>{attendeeCount} {attendeeCount === 1 ? 'person' : 'people'} going</span>
                   {spotsLeft !== null && (
                     <span className={`font-medium ${spotsLeft <= 5 ? 'text-red-500' : spotsLeft <= 15 ? 'text-amber-500' : ''}`}>
@@ -352,17 +352,17 @@ export default function EventRegistration({
               {/* ── Need to cancel? Email-the-team flow (paid tickets only) ── */}
               {alreadyGoing && isPaidTicket && (
                 <div className="pt-3 border-t border-gray-100 dark:border-gray-800">
-                  <p className="text-xs text-gray-500 dark:text-gray-400 text-center leading-relaxed">
+                  <p className="text-xs text-gray-600 dark:text-gray-400 text-center leading-relaxed">
                     Need to cancel?{' '}
                     <a
                       href={cancelMailto}
-                      className="font-medium text-cranberry hover:text-cranberry-700 underline-offset-2 hover:underline"
+                      className="font-medium text-brand hover:text-cranberry-700 underline-offset-2 hover:underline"
                     >
                       Email the team
                     </a>{' '}
                     to request a refund.
                     <br />
-                    <span className="text-gray-400 dark:text-gray-500">
+                    <span className="text-gray-600 dark:text-gray-400">
                       Refunds available up to {REFUND_CUTOFF_DAYS} days before the event.
                     </span>
                   </p>
@@ -412,7 +412,7 @@ export default function EventRegistration({
                     disabled={spotsLeft === 0}
                     onClick={() => handleAction(() => onPurchaseTicket?.('member') || Promise.resolve())}
                   >
-                    {spotsLeft === 0 ? 'Sold Out' : `Buy Ticket · ${formatCurrency(event.pricing!.memberPrice)}`}
+                    {spotsLeft === 0 ? 'Sold Out' : `Buy Ticket, ${formatCurrency(event.pricing!.memberPrice)}`}
                   </Button>
                   <Button variant="ghost" size="lg" onClick={() => handleAction(() => onRSVP('maybe'))}>Maybe</Button>
                 </div>

@@ -22,7 +22,7 @@ export default function FinanceCharts({ summary }: FinanceChartsProps) {
           {summary.monthlyBreakdown.map((m) => (
             <div key={m.month} className="space-y-1">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-gray-500 font-medium w-16 sm:w-20">{m.month}</span>
+                <span className="text-gray-600 dark:text-gray-400 font-medium w-16 sm:w-20">{m.month}</span>
                 <div className="flex gap-4">
                   <span className="text-emerald-600">+{formatCurrency(m.income)}</span>
                   <span className="text-red-500">-{formatCurrency(m.expenses)}</span>
@@ -43,7 +43,7 @@ export default function FinanceCharts({ summary }: FinanceChartsProps) {
         </div>
       ) : (
         <div className="h-48 bg-gray-50 dark:bg-gray-800 rounded-xl flex items-center justify-center">
-          <p className="text-sm text-gray-400">Financial data will appear here as transactions are recorded</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">Financial data will appear here as transactions are recorded</p>
         </div>
       )}
 
@@ -51,11 +51,11 @@ export default function FinanceCharts({ summary }: FinanceChartsProps) {
       <div className="flex items-center justify-center gap-6 mt-4 pt-4 border-t border-gray-100 dark:border-gray-800">
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 bg-emerald-500 rounded" />
-          <span className="text-xs text-gray-500">Income</span>
+          <span className="text-xs text-gray-600 dark:text-gray-400">Income</span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-3 h-3 bg-red-400 rounded" />
-          <span className="text-xs text-gray-500">Expenses</span>
+          <span className="text-xs text-gray-600 dark:text-gray-400">Expenses</span>
         </div>
       </div>
     </Card>

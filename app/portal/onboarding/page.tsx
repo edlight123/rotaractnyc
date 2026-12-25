@@ -133,7 +133,7 @@ export default function OnboardingPage() {
       return url;
     } catch (err) {
       console.error('Photo upload failed:', err);
-      toast('Photo upload failed — you can update it later in your profile.', 'error');
+      toast('Photo upload failed. You can update it later in your profile.', 'error');
       return member?.photoURL || null;
     } finally {
       setUploadingPhoto(false);
@@ -195,20 +195,20 @@ export default function OnboardingPage() {
     <div className="max-w-2xl mx-auto space-y-8 px-4 py-8 page-enter">
       <div className="text-center">
         <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-cranberry-50 dark:bg-cranberry-900/20 flex items-center justify-center">
-          <svg aria-hidden="true" className="w-6 h-6 text-cranberry" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+          <svg aria-hidden="true" className="w-6 h-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
         </div>
-        <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">Welcome to Rotaract NYC</h1>
-        <p className="text-gray-500 dark:text-gray-400 mt-1.5">Let&apos;s get your profile set up in just a few steps.</p>
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Welcome to Rotaract NYC</h1>
+        <p className="text-gray-600 dark:text-gray-400 mt-1.5">Let&apos;s get your profile set up in just a few steps.</p>
       </div>
 
       {/* Progress */}
       <div className="flex items-center justify-center gap-2">
         {steps.map((s) => (
           <div key={s.id} className="flex items-center gap-2">
-            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors duration-200 ${step > s.id ? 'bg-cranberry text-white' : step === s.id ? 'bg-cranberry text-white ring-4 ring-cranberry-100 dark:ring-cranberry-900/30' : 'bg-gray-100 dark:bg-gray-800 text-gray-400'}`}>
+            <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-colors duration-200 ${step > s.id ? 'bg-cranberry text-white' : step === s.id ? 'bg-cranberry text-white ring-4 ring-cranberry-100 dark:ring-cranberry-900/30' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'}`}>
               {step > s.id ? <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg> : s.id}
             </div>
-            <span className={`text-sm font-medium hidden sm:inline transition-colors ${step >= s.id ? 'text-cranberry' : 'text-gray-400'}`}>{s.title}</span>
+            <span className={`text-sm font-medium hidden sm:inline transition-colors ${step >= s.id ? 'text-brand' : 'text-gray-600 dark:text-gray-400'}`}>{s.title}</span>
             {s.id < steps.length && <div className={`w-8 h-0.5 transition-colors duration-200 ${step > s.id ? 'bg-cranberry' : 'bg-gray-200 dark:bg-gray-700'}`} />}
           </div>
         ))}
@@ -219,7 +219,7 @@ export default function OnboardingPage() {
         {step === 1 && (
           <div className="space-y-5">
             <h2 className="font-display font-bold text-gray-900 dark:text-white">Personal Information</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400">These details help us stay in touch and manage your membership.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">These details help us stay in touch and manage your membership.</p>
             <div className="grid sm:grid-cols-2 gap-5">
               <Input label="First Name" required value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} />
               <Input label="Last Name" required value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} />
@@ -235,8 +235,8 @@ export default function OnboardingPage() {
                   WhatsApp Number
                 </p>
                 <label className="flex items-center gap-2 cursor-pointer">
-                  <span className="text-xs text-gray-500">Same as phone</span>
-                  <input type="checkbox" checked={form.whatsAppSameAsPhone} onChange={(e) => setForm({ ...form, whatsAppSameAsPhone: e.target.checked })} className="w-4 h-4 rounded border-gray-300 text-cranberry focus:ring-cranberry" />
+                  <span className="text-xs text-gray-600 dark:text-gray-400">Same as phone</span>
+                  <input type="checkbox" checked={form.whatsAppSameAsPhone} onChange={(e) => setForm({ ...form, whatsAppSameAsPhone: e.target.checked })} className="w-4 h-4 rounded border-gray-300 text-brand focus:ring-cranberry" />
                 </label>
               </div>
               {!form.whatsAppSameAsPhone && (
@@ -250,7 +250,7 @@ export default function OnboardingPage() {
                   <button key={type} type="button" onClick={() => setForm({ ...form, memberType: type })}
                     className={`p-4 rounded-xl border-2 text-left transition-all ${form.memberType === type ? 'border-cranberry bg-cranberry-50/50 dark:bg-cranberry-900/10' : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'}`}>
                     <p className="font-semibold text-gray-900 dark:text-white capitalize">{type}</p>
-                    <p className="text-xs text-gray-500 mt-1">{type === 'professional' ? 'Working professionals' : 'Valid student ID required'}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{type === 'professional' ? 'Working professionals' : 'Valid student ID required'}</p>
                   </button>
                 ))}
               </div>
@@ -265,7 +265,7 @@ export default function OnboardingPage() {
         {step === 2 && (
           <div className="space-y-5">
             <h2 className="font-display font-bold text-gray-900 dark:text-white">About You</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Help other members get to know you.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Help other members get to know you.</p>
             <SelectWithOther label="Occupation" required options={occupationOpts} value={form.occupation} onChange={(v) => setForm({ ...form, occupation: v })} placeholder="Enter your occupation..." />
             <Input label="Employer / School" value={form.employer} onChange={(e) => setForm({ ...form, employer: e.target.value })} placeholder="e.g., Google, NYU" />
             <Input label="LinkedIn URL" type="url" value={form.linkedIn} onChange={(e) => setForm({ ...form, linkedIn: e.target.value })} placeholder="https://linkedin.com/in/yourname" />
@@ -305,7 +305,7 @@ export default function OnboardingPage() {
         {step === 3 && (
           <div className="space-y-5">
             <h2 className="font-display font-bold text-gray-900 dark:text-white">Profile Photo</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Add a photo so other members can recognise you at your first meeting. You can change it later.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Add a photo so other members can recognise you at your first meeting. You can change it later.</p>
 
             <div className="flex flex-col items-center gap-4">
               <div className="relative">
@@ -340,7 +340,7 @@ export default function OnboardingPage() {
                 )}
               </div>
 
-              <p className="text-xs text-gray-400">JPG, PNG, or WebP. Max 5MB.</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400">JPG, PNG, or WebP. Max 5MB.</p>
             </div>
 
             <div className="flex justify-between">
@@ -354,7 +354,7 @@ export default function OnboardingPage() {
         {step === 4 && (
           <div className="space-y-5">
             <h2 className="font-display font-bold text-gray-900 dark:text-white">Almost Done!</h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400">Review your info and complete your setup.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Review your info and complete your setup.</p>
 
             <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-5 space-y-3 text-sm">
               <div className="flex items-center gap-4 pb-3 border-b border-gray-200 dark:border-gray-700">
@@ -366,22 +366,22 @@ export default function OnboardingPage() {
                 )}
                 <div>
                   <p className="font-bold text-gray-900 dark:text-white">{form.firstName} {form.lastName}</p>
-                  <p className="text-gray-500">{member?.email}</p>
+                  <p className="text-gray-600 dark:text-gray-400">{member?.email}</p>
                 </div>
               </div>
               <div className="grid sm:grid-cols-2 gap-2">
-                <p><span className="text-gray-500">Type:</span> <span className="capitalize font-medium">{form.memberType}</span></p>
-                <p><span className="text-gray-500">Phone:</span> {form.phone || '—'}</p>
-                <p><span className="text-gray-500">Occupation:</span> {form.occupation || '—'}</p>
-                <p><span className="text-gray-500">Employer:</span> {form.employer || '—'}</p>
+                <p><span className="text-gray-600 dark:text-gray-400">Type:</span> <span className="capitalize font-medium">{form.memberType}</span></p>
+                <p><span className="text-gray-600 dark:text-gray-400">Phone:</span> {form.phone || '—'}</p>
+                <p><span className="text-gray-600 dark:text-gray-400">Occupation:</span> {form.occupation || '—'}</p>
+                <p><span className="text-gray-600 dark:text-gray-400">Employer:</span> {form.employer || '—'}</p>
               </div>
-              {form.address && <p><span className="text-gray-500">Address:</span> {form.address}</p>}
+              {form.address && <p><span className="text-gray-600 dark:text-gray-400">Address:</span> {form.address}</p>}
               {form.interests.length > 0 && (
-                <p><span className="text-gray-500">Interests:</span> {form.interests.join(', ')}</p>
+                <p><span className="text-gray-600 dark:text-gray-400">Interests:</span> {form.interests.join(', ')}</p>
               )}
             </div>
 
-            <div className="bg-cranberry-50/50 dark:bg-cranberry-900/10 rounded-xl p-4 border border-cranberry-100 dark:border-cranberry-800">
+            <div className="bg-cranberry-50/50 dark:bg-cranberry-900/10 rounded-xl p-4 ">
               <p className="text-sm text-gray-700 dark:text-gray-300">
                 <span className="font-semibold">Next up:</span> After completing your profile, you&apos;ll be taken to the dues page to pay your annual membership dues.
               </p>

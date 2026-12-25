@@ -60,7 +60,7 @@ export default function AnnouncementBanner() {
       className="mb-5 flex items-start gap-3 rounded-2xl bg-cranberry/10 dark:bg-cranberry/20 border border-cranberry/30 dark:border-cranberry/40 px-4 py-3 text-sm"
     >
       <span className="text-lg leading-none mt-0.5 select-none" aria-hidden="true">
-        📌
+       
       </span>
       <div className="flex-1 min-w-0">
         <p className="font-semibold text-cranberry dark:text-cranberry leading-snug">
@@ -73,7 +73,7 @@ export default function AnnouncementBanner() {
               {' '}
               <Link
                 href="/portal/announcements"
-                className="font-medium text-cranberry hover:underline whitespace-nowrap"
+                className="font-medium text-brand hover:underline whitespace-nowrap"
               >
                 Read more →
               </Link>
@@ -83,7 +83,7 @@ export default function AnnouncementBanner() {
         {announcement.body.length <= 120 && (
           <Link
             href="/portal/announcements"
-            className="mt-1 inline-block text-xs font-medium text-cranberry hover:underline"
+            className="mt-1 inline-block text-xs font-medium text-brand hover:underline"
           >
             View all announcements →
           </Link>

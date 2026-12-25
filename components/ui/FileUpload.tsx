@@ -75,7 +75,7 @@ export default function FileUpload({
           disabled && 'opacity-50 cursor-not-allowed',
         )}
       >
-        <svg aria-hidden="true" className="w-8 h-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg aria-hidden="true" className="w-8 h-8 text-gray-600 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
         </svg>
         {fileNames.length > 0 ? (
@@ -85,9 +85,9 @@ export default function FileUpload({
         ) : (
           <>
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              <span className="text-cranberry font-semibold">Click to upload</span> or drag and drop
+              <span className="text-brand font-semibold">Click to upload</span> or drag and drop
             </p>
-            <p className="text-xs text-gray-400">Max {maxSizeMB}MB per file</p>
+            <p className="text-xs text-gray-600 dark:text-gray-400">Max {maxSizeMB}MB per file</p>
           </>
         )}
         <input
@@ -101,7 +101,7 @@ export default function FileUpload({
         />
       </div>
       {error && <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">{error}</p>}
-      {helperText && !error && <p className="mt-1.5 text-sm text-gray-500 dark:text-gray-400">{helperText}</p>}
+      {helperText && !error && <p className="mt-1.5 text-sm text-gray-600 dark:text-gray-400">{helperText}</p>}
     </div>
   );
 }

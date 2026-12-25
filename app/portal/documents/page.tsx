@@ -115,7 +115,7 @@ export default function DocumentsPage() {
       <PageHeader
         eyebrow="Resources"
         title="Documents"
-        subtitle="Everything lives in the club's shared Google Drive — the single source of truth. Open a folder to browse or preview it here."
+        subtitle="Everything lives in the club's shared Google Drive, the single source of truth. Open a folder to browse or preview it here."
         actions={
           <a
             href={folderUrl('0ADWZPQOHjpGhUk9PVA')}
@@ -140,8 +140,8 @@ export default function DocumentsPage() {
                   <f.Icon className={`w-5 h-5 ${c.text}`} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-serif text-lg font-semibold text-gray-900 dark:text-white leading-tight">{f.name}</h3>
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">{f.description}</p>
+                  <h3 className="font-display text-lg font-semibold text-gray-900 dark:text-white leading-tight">{f.name}</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">{f.description}</p>
                   <div className="flex items-center gap-4 mt-3">
                     <a
                       href={folderUrl(f.folderId)}
@@ -153,7 +153,7 @@ export default function DocumentsPage() {
                     </a>
                     <button
                       onClick={() => setPreview(open ? null : f.folderId)}
-                      className="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
+                      className="inline-flex items-center gap-1 text-sm font-medium text-gray-600 hover:text-gray-800 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
                       aria-expanded={open}
                     >
                       {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
@@ -168,7 +168,7 @@ export default function DocumentsPage() {
                   <iframe
                     src={embedUrl(f.folderId)}
                     className="w-full h-[320px] bg-white"
-                    title={`${f.name} — Google Drive`}
+                    title={`${f.name}, Google Drive`}
                     loading="lazy"
                   />
                 </div>
@@ -178,9 +178,9 @@ export default function DocumentsPage() {
         })}
       </div>
 
-      <p className="text-xs text-gray-400 dark:text-gray-500 text-center leading-relaxed pt-2">
+      <p className="text-xs text-gray-600 dark:text-gray-400 text-center leading-relaxed pt-2">
         Documents are managed in Google Drive so the club keeps one source of truth.
-        {isBoard && ' To add or reorganize files, use Drive directly — changes appear here automatically.'}
+        {isBoard && ' To add or reorganize files, use Drive directly. Changes appear here automatically.'}
       </p>
     </div>
   );

@@ -212,7 +212,7 @@ export default function GalleryLightbox({ images, initialIndex, onClose }: Galle
             </div>
           )}
           {current.date && (
-            <p className="mt-1.5 text-xs text-gray-400">
+            <p className="mt-1.5 text-xs text-gray-600 dark:text-gray-400">
               {new Date(current.date).toLocaleDateString('en-US', {
                 year: 'numeric',
                 month: 'long',

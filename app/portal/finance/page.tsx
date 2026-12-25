@@ -166,7 +166,7 @@ export default function FinancePage() {
           </svg>
         </div>
         <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">Access Restricted</h2>
-        <p className="text-gray-500 dark:text-gray-400">The finance dashboard is only available to the Treasurer and President.</p>
+        <p className="text-gray-600 dark:text-gray-400">The finance dashboard is only available to the Treasurer and President.</p>
       </div>
     );
   }
@@ -189,8 +189,8 @@ export default function FinancePage() {
     <>
     <div className="max-w-5xl mx-auto space-y-6 page-enter">
       <div>
-        <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">Finance Dashboard</h1>
-        <p className="text-gray-500 dark:text-gray-400 mt-1">Club financial overview, income, expenses, and transaction history.</p>
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Finance Dashboard</h1>
+        <p className="text-gray-600 dark:text-gray-400 mt-1">Club financial overview, income, expenses, and transaction history.</p>
       </div>
 
       <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
@@ -207,7 +207,7 @@ export default function FinancePage() {
                 </div>
               </div>
               <p className="text-2xl font-display font-bold text-gray-900 dark:text-white">{formatCurrency(summary.totalIncome)}</p>
-              <p className="text-xs text-gray-500 mt-0.5">Total Income</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Total Income</p>
             </div>
             <div className="p-card p-5">
               <div className="flex items-center gap-3 mb-2">
@@ -216,7 +216,7 @@ export default function FinancePage() {
                 </div>
               </div>
               <p className="text-2xl font-display font-bold text-gray-900 dark:text-white">{formatCurrency(summary.totalExpenses)}</p>
-              <p className="text-xs text-gray-500 mt-0.5">Total Expenses</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Total Expenses</p>
             </div>
             <div className="p-card p-5">
               <div className="flex items-center gap-3 mb-2">
@@ -225,7 +225,7 @@ export default function FinancePage() {
                 </div>
               </div>
               <p className={`text-2xl font-display font-bold ${summary.balance >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>{formatCurrency(summary.balance)}</p>
-              <p className="text-xs text-gray-500 mt-0.5">Balance</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Balance</p>
             </div>
           </div>
 
@@ -275,7 +275,7 @@ export default function FinancePage() {
               {/* Category filter */}
               {uniqueCategories.length > 1 && (
                 <select
-                  className="text-xs px-3 py-1.5 rounded-full border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400"
+                  className="text-xs px-3 py-1.5 rounded-full bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400"
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
                 >
@@ -310,22 +310,22 @@ export default function FinancePage() {
           ) : (
             <>
             <div className="hidden sm:block p-card overflow-hidden">
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-gray-200 dark:border-gray-800 text-left">
-                      <th className="px-5 py-3 font-semibold text-gray-500 dark:text-gray-400">Date</th>
-                      <th className="px-5 py-3 font-semibold text-gray-500 dark:text-gray-400">Description</th>
-                      <th className="px-5 py-3 font-semibold text-gray-500 dark:text-gray-400">Category</th>
-                      <th className="px-5 py-3 font-semibold text-gray-500 dark:text-gray-400">Method</th>
-                      <th className="px-5 py-3 font-semibold text-gray-500 dark:text-gray-400 text-right">Amount</th>
-                      <th className="px-5 py-3 font-semibold text-gray-500 dark:text-gray-400 text-right">Actions</th>
+                      <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400">Date</th>
+                      <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400">Description</th>
+                      <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400">Category</th>
+                      <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400">Method</th>
+                      <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400 text-right">Amount</th>
+                      <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                     {filtered.map((tx) => (
                       <tr key={tx.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
-                        <td className="px-5 py-3 text-gray-500 whitespace-nowrap">{formatDate(tx.date, { month: 'short' })}</td>
+                        <td className="px-5 py-3 text-gray-600 dark:text-gray-400 whitespace-nowrap">{formatDate(tx.date, { month: 'short' })}</td>
                         <td className="px-5 py-3">
                           <div className="flex items-center gap-2">
                             <div className={`w-6 h-6 rounded flex items-center justify-center flex-shrink-0 ${tx.type === 'income' ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400' : 'bg-red-100 text-red-600 dark:bg-red-900/20 dark:text-red-400'}`}>
@@ -342,14 +342,14 @@ export default function FinancePage() {
                           </div>
                         </td>
                         <td className="px-5 py-3"><Badge variant="gray">{tx.category}</Badge></td>
-                        <td className="px-5 py-3 text-gray-500 text-xs capitalize">{(tx as any).paymentMethod || '—'}</td>
+                        <td className="px-5 py-3 text-gray-600 dark:text-gray-400 text-xs capitalize">{(tx as any).paymentMethod || '—'}</td>
                         <td className={`px-5 py-3 text-right font-semibold whitespace-nowrap ${tx.type === 'income' ? 'text-emerald-600' : 'text-red-600'}`}>
                           {tx.type === 'income' ? '+' : '-'}${(tx.amount / 100).toFixed(2)}
                         </td>
                         <td className="px-5 py-3 text-right">
                           <button
                             onClick={() => setDeleteId(tx.id)}
-                            className="text-xs text-gray-400 hover:text-red-500 transition-colors p-1"
+                            className="text-xs text-gray-600 dark:text-gray-400 hover:text-red-500 transition-colors p-1"
                             title="Delete transaction"
                           >
                             <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
@@ -362,7 +362,7 @@ export default function FinancePage() {
               </div>
               {/* Summary row */}
               <div className="px-5 py-3 border-t border-gray-200 dark:border-gray-800 flex justify-between text-sm">
-                <span className="text-gray-500">{filtered.length} transaction{filtered.length !== 1 ? 's' : ''}</span>
+                <span className="text-gray-600 dark:text-gray-400">{filtered.length} transaction{filtered.length !== 1 ? 's' : ''}</span>
                 <div className="flex gap-4">
                   <span className="text-emerald-600 font-medium">
                     +${(filtered.filter((t) => t.type === 'income').reduce((sum, t) => sum + t.amount, 0) / 100).toFixed(2)}
@@ -389,7 +389,7 @@ export default function FinancePage() {
                       </div>
                       <div className="min-w-0">
                         <p className="font-medium text-gray-900 dark:text-white text-sm truncate">{tx.description}</p>
-                        <p className="text-xs text-gray-400">{formatDate(tx.date, { month: 'short' })} · <span className="capitalize">{tx.category}</span></p>
+                        <p className="text-xs text-gray-600 dark:text-gray-400">{formatDate(tx.date, { month: 'short' })}, <span className="capitalize">{tx.category}</span></p>
                       </div>
                     </div>
                     <p className={`text-sm font-bold whitespace-nowrap ${tx.type === 'income' ? 'text-emerald-600' : 'text-red-600'}`}>
@@ -397,10 +397,10 @@ export default function FinancePage() {
                     </p>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-xs text-gray-400 capitalize">{(tx as any).paymentMethod || ''}</span>
+                    <span className="text-xs text-gray-600 dark:text-gray-400 capitalize">{(tx as any).paymentMethod || ''}</span>
                     <button
                       onClick={() => setDeleteId(tx.id)}
-                      className="text-xs text-gray-400 hover:text-red-500 transition-colors p-1"
+                      className="text-xs text-gray-600 dark:text-gray-400 hover:text-red-500 transition-colors p-1"
                       title="Delete transaction"
                     >
                       <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
@@ -410,7 +410,7 @@ export default function FinancePage() {
               ))}
               {/* Mobile summary */}
               <div className="flex justify-between text-sm px-1 pt-2">
-                <span className="text-gray-500">{filtered.length} transaction{filtered.length !== 1 ? 's' : ''}</span>
+                <span className="text-gray-600 dark:text-gray-400">{filtered.length} transaction{filtered.length !== 1 ? 's' : ''}</span>
                 <div className="flex gap-3">
                   <span className="text-emerald-600 font-medium">
                     +${(filtered.filter((t) => t.type === 'income').reduce((sum, t) => sum + t.amount, 0) / 100).toFixed(2)}

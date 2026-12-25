@@ -312,7 +312,7 @@ export default function DirectoryPage() {
                 {activeList.length === 1 ? 'member' : 'members'}
                 {alumniList.length > 0 && (
                   <>
-                    {' · '}
+                    {', '}
                     <span className="tabular-nums">{alumniList.length}</span> alumni
                   </>
                 )}
@@ -360,10 +360,10 @@ export default function DirectoryPage() {
                           {m.boardTitle && <Badge variant="azure">{m.boardTitle}</Badge>}
                           {isDup && <Badge variant="red">Duplicate email</Badge>}
                         </div>
-                        <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                        <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
                           {m.email}
-                          {m.committee ? ` · ${m.committee}` : ''}
-                          {m.invitedAt ? ` · invited ${new Date(m.invitedAt).toLocaleDateString()}` : ''}
+                          {m.committee ? `, ${m.committee}` : ''}
+                          {m.invitedAt ? `, invited ${new Date(m.invitedAt).toLocaleDateString()}` : ''}
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
@@ -457,16 +457,16 @@ export default function DirectoryPage() {
               {search && <FilterChip onRemove={() => setSearch('')}>&ldquo;{search}&rdquo;</FilterChip>}
               {committeeFilter !== 'all' && (
                 <FilterChip onRemove={() => setCommitteeFilter('all')}>
-                  Committee · {committeeFilter}
+                  Committee: {committeeFilter}
                 </FilterChip>
               )}
               {roleFilter !== 'all' && (
                 <FilterChip onRemove={() => setRoleFilter('all')}>
-                  Role · {ROLE_FILTERS.find((r) => r.value === roleFilter)?.label}
+                  Role: {ROLE_FILTERS.find((r) => r.value === roleFilter)?.label}
                 </FilterChip>
               )}
               {activeTab === 'alumni' && alumniYearFilter !== 'all' && (
-                <FilterChip onRemove={() => setAlumniYearFilter('all')}>Year · {alumniYearFilter}</FilterChip>
+                <FilterChip onRemove={() => setAlumniYearFilter('all')}>Year: {alumniYearFilter}</FilterChip>
               )}
             </FilterChipRow>
           )}
@@ -507,7 +507,7 @@ export default function DirectoryPage() {
           ) : (
             /* Table view */
             <div className="p-card overflow-hidden">
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-gray-50 dark:bg-gray-800/60 border-b border-gray-200 dark:border-gray-800">
@@ -537,7 +537,7 @@ export default function DirectoryPage() {
                                   {m.status === 'inactive' && <Badge variant="gray">Inactive</Badge>}
                                   {isAdmin && isDup && <Badge variant="red">Duplicate email</Badge>}
                                 </p>
-                                <p className="text-xs text-gray-400 truncate">{m.email}</p>
+                                <p className="text-xs text-gray-600 dark:text-gray-400 truncate">{m.email}</p>
                               </div>
                             </div>
                           </td>

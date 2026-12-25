@@ -84,7 +84,7 @@ export default function EventHeader({
         )}
       </div>
 
-      <h1 className="text-xl sm:text-2xl lg:text-3xl font-display font-bold text-gray-900 dark:text-white leading-tight break-words">{event.title}</h1>
+      <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight lg:font-display text-gray-900 dark:text-white leading-tight break-words">{event.title}</h1>
 
       {/* ── Action Bar: Calendar, Share, Directions ── */}
       <EventActionBar event={event} onCopied={onCopiedLink} />
@@ -94,12 +94,12 @@ export default function EventHeader({
         {metaItems.map((item, i) => (
           <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60 border border-gray-100 dark:border-gray-700/60">
             <div className="w-8 h-8 rounded-lg bg-white dark:bg-gray-700 shadow-sm flex items-center justify-center shrink-0">
-              <svg aria-hidden="true" className="w-4 h-4 text-cranberry" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg aria-hidden="true" className="w-4 h-4 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d={item.icon} />
               </svg>
             </div>
             <div className="min-w-0">
-              <p className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider leading-none mb-0.5">{item.label}</p>
+              <p className="text-xs font-bold text-gray-600 dark:text-gray-400 leading-none mb-0.5">{item.label}</p>
               <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{item.text}</p>
             </div>
           </div>

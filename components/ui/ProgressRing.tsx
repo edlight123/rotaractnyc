@@ -14,7 +14,7 @@ interface ProgressRingProps {
 }
 
 const colorMap = {
-  cranberry: { stroke: 'stroke-cranberry', text: 'text-cranberry', bg: 'text-cranberry-100 dark:text-cranberry-900/30' },
+  cranberry: { stroke: 'stroke-cranberry', text: 'text-brand', bg: 'text-cranberry-100 dark:text-cranberry-900/30' },
   gold: { stroke: 'stroke-gold-500', text: 'text-gold-600', bg: 'text-gold-100 dark:text-gold-900/30' },
   azure: { stroke: 'stroke-azure-600', text: 'text-azure-600', bg: 'text-azure-100 dark:text-azure-900/30' },
   emerald: { stroke: 'stroke-emerald-500', text: 'text-emerald-600', bg: 'text-emerald-100 dark:text-emerald-900/30' },
@@ -65,7 +65,7 @@ export default function ProgressRing({
             {value}
           </span>
           {sublabel && (
-            <span className="text-[10px] text-gray-400 dark:text-gray-500 font-medium uppercase tracking-wider">
+            <span className="text-xs text-gray-600 dark:text-gray-400 font-medium ">
               {sublabel}
             </span>
           )}

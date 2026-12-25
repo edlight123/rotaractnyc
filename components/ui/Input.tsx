@@ -35,7 +35,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {error && <p id={errorId} className="mt-1.5 text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>}
-        {helperText && !error && <p id={helperId} className="mt-1.5 text-sm text-gray-500 dark:text-gray-400">{helperText}</p>}
+        {helperText && !error && <p id={helperId} className="mt-1.5 text-sm text-gray-600 dark:text-gray-400">{helperText}</p>}
       </div>
     );
   }

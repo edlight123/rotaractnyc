@@ -4,7 +4,7 @@
 
 import '@testing-library/jest-dom';
 import React from 'react';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import EventsFilter from '@/components/public/EventsFilter';
 import type { RotaractEvent } from '@/types';
 
@@ -69,6 +69,22 @@ describe('EventsFilter host chips', () => {
     render(<EventsFilter events={events} />);
     expect(screen.getByText('The Hunger Project')).toBeInTheDocument();
     expect(screen.getByText('District 7230')).toBeInTheDocument();
+  });
+});
+
+describe('the "Free" filter', () => {
+  it('includes our free service events, not partner events with an unknown price', () => {
+    render(
+      <EventsFilter
+        events={[
+          evt({ id: 's', title: 'Neighborhood Supper', slug: 'supper', type: 'service', host: 'rotaract' }),
+          evt({ id: 'p', title: 'District Dinner', slug: 'dinner', type: 'service', host: 'rotary', externalUrl: 'https://example.org/dinner' }),
+        ]}
+      />
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Free' }));
+    expect(screen.getByRole('heading', { name: 'Neighborhood Supper' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'District Dinner' })).not.toBeInTheDocument();
   });
 });
 

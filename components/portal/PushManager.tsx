@@ -48,7 +48,7 @@ export default function PushManager() {
           typeof Notification === 'undefined' ||
           Notification.permission !== 'granted'
         ) {
-          return; // not opted in — don't prompt here
+          return; // not opted in, don't prompt here
         }
 
         // Refresh the token so the server can always reach this device.

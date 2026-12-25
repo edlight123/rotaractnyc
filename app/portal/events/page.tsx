@@ -341,7 +341,7 @@ export default function PortalEventsPage() {
                 <EmptyState
                   icon={<AlertTriangle className="w-7 h-7" />}
                   title="Events couldn't be loaded"
-                  description="Something went wrong reading the calendar — this is our end, not yours. Please refresh, and tell the board if it keeps happening."
+                  description="Something went wrong reading the calendar. This is our end, not yours. Please refresh, and tell the board if it keeps happening."
                 />
               ) : (
                 <EmptyState

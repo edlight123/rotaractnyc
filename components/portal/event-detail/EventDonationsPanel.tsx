@@ -21,19 +21,19 @@ export default function EventDonationsPanel({ acceptsDonations, donations, summa
       <div className="flex items-center justify-between gap-3 mb-5 flex-wrap">
         <h3 className="font-display font-semibold text-gray-900 dark:text-white text-lg">
           Donations Received
-          <span className="text-gray-400 dark:text-gray-500 font-normal text-base ml-2">
+          <span className="text-gray-600 dark:text-gray-400 font-normal text-base ml-2">
             ({summary.eventTotalCount} {summary.eventTotalCount === 1 ? 'donation' : 'donations'})
           </span>
         </h3>
         <div className="text-right">
-          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Total Raised</p>
-          <p className="text-2xl font-display font-bold text-cranberry">
+          <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 ">Total Raised</p>
+          <p className="text-2xl font-display font-bold text-brand">
             {formatCurrency(summary.eventTotalCents)}
           </p>
           {summary.fundraisingGoalCents && summary.fundraisingGoalCents > 0 && (
-            <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">
+            <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
               of {formatCurrency(summary.fundraisingGoalCents)} goal
-              {' · '}
+              {', '}
               {Math.min(100, Math.round((summary.eventTotalCents / summary.fundraisingGoalCents) * 100))}%
             </p>
           )}
@@ -46,9 +46,9 @@ export default function EventDonationsPanel({ acceptsDonations, donations, summa
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{d.donorName}</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
                   {d.donorEmail || 'No email'}
-                  {d.createdAt ? ` · ${formatDate(d.createdAt)}` : ''}
+                  {d.createdAt ? `, ${formatDate(d.createdAt)}` : ''}
                 </p>
               </div>
               <span className="shrink-0 text-sm font-semibold text-gray-900 dark:text-white">

@@ -177,7 +177,7 @@ export default function AdminRemindersPage() {
             </svg>
           </div>
           <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">Access Denied</h2>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">You need a board, president, or treasurer role to manage reminders.</p>
+          <p className="text-gray-600 dark:text-gray-400 text-sm">You need a board, president, or treasurer role to manage reminders.</p>
         </div>
       </div>
     );
@@ -194,8 +194,8 @@ export default function AdminRemindersPage() {
     <div className="max-w-5xl mx-auto space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">Automated Reminders</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Automated Reminders</h1>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
           View status and manually trigger automated email reminders.
         </p>
       </div>
@@ -216,7 +216,7 @@ export default function AdminRemindersPage() {
             return (
               <div
                 key={type}
-                className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 flex flex-col"
+                className="rounded-2xl bg-white dark:bg-gray-900 p-6 flex flex-col"
               >
                 {/* Title + status */}
                 <div className="flex items-center justify-between mb-3">
@@ -228,19 +228,19 @@ export default function AdminRemindersPage() {
                 </div>
 
                 {/* Description */}
-                <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 flex-1 leading-relaxed">
+                <p className="text-xs text-gray-600 dark:text-gray-400 mb-4 flex-1 leading-relaxed">
                   {config.description}
                 </p>
 
                 {/* Last run info */}
-                <div className="text-xs text-gray-400 dark:text-gray-500 mb-4">
+                <div className="text-xs text-gray-600 dark:text-gray-400 mb-4">
                   {lastRun ? (
                     <span>
                       Last run: <span className="text-gray-600 dark:text-gray-300 font-medium">{timeAgo(lastRun.createdAt)}</span>
-                      {' · '}
+                      {', '}
                       {lastRun.metadata.sent ?? 0} sent
                       {(lastRun.metadata.errors ?? 0) > 0 && (
-                        <span className="text-red-500"> · {lastRun.metadata.errors} errors</span>
+                        <span className="text-red-500">, {lastRun.metadata.errors} errors</span>
                       )}
                     </span>
                   ) : (
@@ -272,7 +272,7 @@ export default function AdminRemindersPage() {
         {loading ? (
           <TableSkeleton />
         ) : logs.length === 0 ? (
-          <div className="text-center py-12 text-gray-400 dark:text-gray-500">
+          <div className="text-center py-12 text-gray-600 dark:text-gray-400">
             <svg aria-hidden="true" className="w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
@@ -280,15 +280,15 @@ export default function AdminRemindersPage() {
             <p className="text-sm mt-1">Cron runs will appear here once triggered.</p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+          <div className="overflow-x-auto rounded-2xl bg-white dark:bg-gray-900" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-100 dark:border-gray-800">
-                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Type</th>
-                  <th className="text-left py-3 px-4 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Date</th>
-                  <th className="text-right py-3 px-4 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Sent</th>
-                  <th className="text-right py-3 px-4 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Skipped</th>
-                  <th className="text-right py-3 px-4 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Errors</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold text-gray-600 dark:text-gray-400">Type</th>
+                  <th className="text-left py-3 px-4 text-xs font-semibold text-gray-600 dark:text-gray-400">Date</th>
+                  <th className="text-right py-3 px-4 text-xs font-semibold text-gray-600 dark:text-gray-400">Sent</th>
+                  <th className="text-right py-3 px-4 text-xs font-semibold text-gray-600 dark:text-gray-400">Skipped</th>
+                  <th className="text-right py-3 px-4 text-xs font-semibold text-gray-600 dark:text-gray-400">Errors</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50 dark:divide-gray-800/60">
@@ -310,7 +310,7 @@ export default function AdminRemindersPage() {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-right">
-                        <span className="text-gray-500 dark:text-gray-400">
+                        <span className="text-gray-600 dark:text-gray-400">
                           {log.metadata.skipped ?? 0}
                         </span>
                       </td>
@@ -320,7 +320,7 @@ export default function AdminRemindersPage() {
                             {log.metadata.errors}
                           </span>
                         ) : (
-                          <span className="text-gray-400 dark:text-gray-500">0</span>
+                          <span className="text-gray-600 dark:text-gray-400">0</span>
                         )}
                       </td>
                     </tr>

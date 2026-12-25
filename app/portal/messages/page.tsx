@@ -36,7 +36,7 @@ function SwipeableMessageCard({
       <div className="absolute inset-y-0 right-0 w-24 flex items-center justify-center bg-red-500 text-white">
         <div className="flex flex-col items-center gap-1">
           <svg aria-hidden="true" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-          <span className="text-[10px] font-semibold">Archive</span>
+          <span className="text-xs font-semibold">Archive</span>
         </div>
       </div>
       <div {...bind()} style={{ ...style, touchAction: 'pan-y' }} className="relative">
@@ -133,8 +133,8 @@ export default function MessagesPage() {
     <div className="max-w-5xl mx-auto space-y-8 page-enter">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">Messages</h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1">Send and receive messages from fellow members.</p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Messages</h1>
+          <p className="text-gray-600 dark:text-gray-400 mt-1">Send and receive messages from fellow members.</p>
         </div>
         <Button onClick={() => setShowCompose(!showCompose)}>
           {showCompose ? (
@@ -219,13 +219,13 @@ export default function MessagesPage() {
                         {isUnread && (
                           <span className="w-2 h-2 rounded-full bg-cranberry shrink-0" />
                         )}
-                        <span className="text-xs text-gray-400 ml-auto">{formatRelativeTime(msg.sentAt)}</span>
+                        <span className="text-xs text-gray-600 dark:text-gray-400 ml-auto">{formatRelativeTime(msg.sentAt)}</span>
                       </div>
                       <p className={`text-sm ${isUnread ? 'font-medium text-gray-800 dark:text-gray-200' : 'text-gray-600 dark:text-gray-400'} mt-0.5 truncate`}>
                         {msg.subject}
                       </p>
                     </div>
-                    <svg aria-hidden="true" className={`w-4 h-4 shrink-0 text-gray-400 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                    <svg aria-hidden="true" className={`w-4 h-4 shrink-0 text-gray-600 dark:text-gray-400 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
                   </div>
                 </button>
                 {isExpanded && msg.body && (

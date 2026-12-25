@@ -479,12 +479,12 @@ export default function ScanPage() {
   if (member && !BOARD_ROLES.includes(member.role)) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
-        <div className="rounded-2xl border border-gray-200/60 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 max-w-sm w-full text-center shadow-sm">
+        <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 max-w-sm w-full text-center ">
           <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mx-auto mb-4">
             <IconX />
           </div>
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Access Restricted</h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
             This page is only accessible to board members and administrators.
           </p>
         </div>
@@ -497,12 +497,12 @@ export default function ScanPage() {
   if (browserSupported === false) {
     return (
       <div className="min-h-screen flex items-center justify-center p-6">
-        <div className="rounded-2xl border border-gray-200/60 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 max-w-sm w-full text-center shadow-sm">
+        <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 max-w-sm w-full text-center ">
           <div className="w-12 h-12 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center mx-auto mb-4">
             <IconWarning />
           </div>
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Camera Not Available</h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
             QR scanning needs camera access via your browser. This device or
             browser doesn&apos;t expose a camera API. Try Safari or Chrome on
             an iPhone/Android, or any modern desktop browser.
@@ -518,9 +518,9 @@ export default function ScanPage() {
     <div className="max-w-2xl mx-auto space-y-4">
       {/* Header */}
       <div>
-        <p className="text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">Event Check-in</p>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">QR Scanner</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5 truncate">
+        <p className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Event Check-in</p>
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">QR Scanner</h1>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mt-0.5 truncate">
           {eventName ?? 'Loading event\u2026'}
         </p>
       </div>
@@ -558,12 +558,12 @@ export default function ScanPage() {
         {!scanning && (
           <div className="w-full aspect-[4/3] flex flex-col items-center justify-center gap-3 bg-gray-950">
             <div className="w-16 h-16 rounded-full bg-gray-800 flex items-center justify-center">
-              <svg className="w-8 h-8 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <svg className="w-8 h-8 text-gray-600 dark:text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </div>
-            <p className="text-gray-400 text-sm">Camera off</p>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">Camera off</p>
           </div>
         )}
 
@@ -581,7 +581,7 @@ export default function ScanPage() {
 
       {/* Camera error */}
       {cameraError && (
-        <div className="rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 p-4 flex gap-3">
+        <div className="rounded-xl bg-red-50 dark:bg-red-950/30 p-4 flex gap-3">
           <IconX />
           <p className="text-sm text-red-700 dark:text-red-300">{cameraError}</p>
         </div>
@@ -611,7 +611,7 @@ export default function ScanPage() {
         {log.length > 0 && (
           <button
             onClick={() => setLog([])}
-            className="ml-auto text-xs text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors px-3 py-2"
+            className="ml-auto text-xs text-gray-600 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors px-3 py-2"
           >
             Clear log
           </button>
@@ -634,10 +634,10 @@ export default function ScanPage() {
             return (
               <div
                 key={label}
-                className="rounded-xl border border-gray-200/60 dark:border-gray-800 bg-white dark:bg-gray-900 p-3 text-center"
+                className="rounded-xl bg-white dark:bg-gray-900 p-3 text-center"
               >
                 <p className={`text-2xl font-bold ${color}`}>{count}</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{label}</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{label}</p>
               </div>
             );
           })}
@@ -646,7 +646,7 @@ export default function ScanPage() {
 
       {/* Check-in log */}
       {log.length > 0 && (
-        <div className="rounded-2xl border border-gray-200/60 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+        <div className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden">
           <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-800">
             <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300">Check-in Log</h2>
           </div>
@@ -661,9 +661,9 @@ export default function ScanPage() {
                 {/* Info */}
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{entry.memberName}</p>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
                     {entry.ticketNumber != null ? `Ticket #${entry.ticketNumber}` : ''}
-                    {entry.message ? (entry.ticketNumber != null ? ` · ${entry.message}` : entry.message) : ''}
+                    {entry.message ? (entry.ticketNumber != null ? `, ${entry.message}` : entry.message) : ''}
                   </p>
                 </div>
 
@@ -689,7 +689,7 @@ export default function ScanPage() {
                 </span>
 
                 {/* Time */}
-                <span className="text-xs text-gray-400 dark:text-gray-500 shrink-0 tabular-nums">
+                <span className="text-xs text-gray-600 dark:text-gray-400 shrink-0 tabular-nums">
                   {entry.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                 </span>
               </li>
@@ -700,8 +700,8 @@ export default function ScanPage() {
 
       {/* Empty state */}
       {log.length === 0 && scanning && (
-        <div className="rounded-2xl border border-gray-200/60 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 text-center">
-          <p className="text-sm text-gray-400 dark:text-gray-500">Point the camera at a ticket QR code to scan.</p>
+        <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 text-center">
+          <p className="text-sm text-gray-600 dark:text-gray-400">Point the camera at a ticket QR code to scan.</p>
         </div>
       )}
 

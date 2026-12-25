@@ -59,7 +59,7 @@ export default function Dropdown({ trigger, items, align = 'right', className }:
           role="menu"
           aria-orientation="vertical"
           className={cn(
-            'absolute z-50 mt-2 w-48 rounded-xl border border-gray-200 bg-white shadow-lg dark:bg-gray-900 dark:border-gray-800 py-1 animate-scale-in origin-top',
+            'absolute z-50 mt-2 w-48 rounded-xl bg-white shadow-lg dark:bg-gray-900 py-1 animate-scale-in origin-top',
             align === 'right' ? 'right-0' : 'left-0',
           )}
         >

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Service Hours Analytics — Rotaract Portal',
+  title: 'Service Hours Analytics | Rotaract Portal',
   description: 'View service hours analytics, leaderboard, and trends for the club.',
 };
 

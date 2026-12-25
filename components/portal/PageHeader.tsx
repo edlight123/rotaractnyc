@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils/cn';
 import type { ReactNode } from 'react';
 
 interface PageHeaderProps {
-  /** Eyebrow above the title — the sidebar section this page lives in ("Membership", "Admin"…). */
+  /** The sidebar section this page lives in. Not shown: the sidebar already marks it. */
   eyebrow?: string;
   /** Page title — rendered as the single standardized portal H1. */
   title: ReactNode;
@@ -25,11 +25,10 @@ interface PageHeaderProps {
 /**
  * PageHeader — the one header pattern for every portal page.
  *
- * Standardizes the H1 to `text-2xl font-display font-bold` (see DESIGN.md §3)
+ * Standardizes the H1 (see DESIGN.md §3)
  * so headers stop drifting in size/weight/color across the portal.
  */
 export default function PageHeader({
-  eyebrow,
   title,
   subtitle,
   actions,
@@ -42,12 +41,12 @@ export default function PageHeader({
   const showBack = Boolean(backHref || onBack);
 
   return (
-    <header className={cn('space-y-3 pb-6 border-b border-gray-200 dark:border-gray-800', className)}>
+    <header className={cn('space-y-3', className)}>
       {showBack &&
         (backHref ? (
           <Link
             href={backHref}
-            className="group inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-cranberry dark:text-gray-400 dark:hover:text-cranberry-400 transition-colors"
+            className="group inline-flex items-center gap-1.5 text-sm text-gray-600 hover:text-cranberry dark:text-gray-400 dark:hover:text-cranberry-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
             {backLabel}
@@ -56,7 +55,7 @@ export default function PageHeader({
           <button
             type="button"
             onClick={onBack}
-            className="group inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-cranberry dark:text-gray-400 dark:hover:text-cranberry-400 transition-colors"
+            className="group inline-flex items-center gap-1.5 text-sm text-gray-600 hover:text-cranberry dark:text-gray-400 dark:hover:text-cranberry-400 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
             {backLabel}
@@ -71,14 +70,11 @@ export default function PageHeader({
             </div>
           )}
           <div className="min-w-0">
-            {eyebrow && (
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500 mb-1">{eyebrow}</p>
-            )}
-            <h1 className="text-2xl font-display font-semibold tracking-tight text-gray-900 dark:text-white">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
               {title}
             </h1>
             {subtitle && (
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400 max-w-2xl leading-relaxed">
+              <p className="mt-2 text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -109,10 +105,10 @@ export function SectionHeader({
 }) {
   return (
     <div className={cn('mb-3 flex items-baseline justify-between gap-3', className)}>
-      <h2 className="text-sm font-semibold text-gray-900 dark:text-white">
+      <h2 className="font-display text-lg font-bold text-gray-900 dark:text-white">
         {title}
         {count !== undefined && (
-          <span className="ml-2 text-xs font-normal text-gray-400 tabular-nums">{count}</span>
+          <span className="ml-2 text-xs font-normal text-gray-600 dark:text-gray-400 tabular-nums">{count}</span>
         )}
       </h2>
       {action}

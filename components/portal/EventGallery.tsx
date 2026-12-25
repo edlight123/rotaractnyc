@@ -129,14 +129,14 @@ export default function EventGallery({ eventId, eventTitle, canUpload = false }:
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
           Photos
           {images.length > 0 && (
-            <span className="ml-2 text-sm font-normal text-gray-500">({images.length})</span>
+            <span className="ml-2 text-sm font-normal text-gray-600 dark:text-gray-400">({images.length})</span>
           )}
         </h3>
 
         {canUpload && (
           <div className="flex items-center gap-3">
             {uploading && (
-              <div className="flex items-center gap-2 text-sm text-gray-500">
+              <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                 <Spinner size="sm" />
                 <span>
                   Uploading {uploadCount.done}/{uploadCount.total} ({uploadProgress}%)
@@ -211,9 +211,9 @@ export default function EventGallery({ eventId, eventTitle, canUpload = false }:
               d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0z"
             />
           </svg>
-          <p className="text-sm font-medium text-gray-500 dark:text-gray-400">No photos yet</p>
+          <p className="text-sm font-medium text-gray-600 dark:text-gray-400">No photos yet</p>
           {canUpload && (
-            <p className="mt-1 text-xs text-gray-400 dark:text-gray-500">
+            <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
               Click &quot;Add Photos&quot; to upload event photos
             </p>
           )}

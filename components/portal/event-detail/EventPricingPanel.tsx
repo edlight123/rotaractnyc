@@ -41,7 +41,7 @@ export default function EventPricingPanel({ event }: EventPricingPanelProps) {
                       {soldOut && <Badge variant="cranberry">Sold Out</Badge>}
                     </div>
                     {tier.description && (
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5 break-words">{tier.description}</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 mt-0.5 break-words">{tier.description}</p>
                     )}
                     {tier.deadline && !expired && (
                       <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-1">
@@ -52,13 +52,13 @@ export default function EventPricingPanel({ event }: EventPricingPanelProps) {
                   <div className="text-right shrink-0">
                     <div className="flex gap-4">
                       <div>
-                        <p className="text-xs font-bold text-cranberry uppercase tracking-wider">Member</p>
+                        <p className="text-xs font-bold text-brand ">Member</p>
                         <p className="text-2xl font-display font-bold text-gray-900 dark:text-white">
                           {tier.memberPrice === 0 ? 'Free' : formatCurrency(tier.memberPrice)}
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">Guest</p>
+                        <p className="text-xs font-bold text-gray-600 dark:text-gray-400 ">Guest</p>
                         <p className="text-2xl font-display font-bold text-gray-900 dark:text-white">
                           {formatCurrency(tier.guestPrice)}
                         </p>
@@ -74,7 +74,7 @@ export default function EventPricingPanel({ event }: EventPricingPanelProps) {
                         style={{ width: `${Math.min(100, Math.round(((tier.soldCount ?? 0) / tier.capacity!) * 100))}%` }}
                       />
                     </div>
-                    <span className={`text-xs font-medium ${spots <= 5 ? 'text-red-500' : 'text-gray-400'}`}>
+                    <span className={`text-xs font-medium ${spots <= 5 ? 'text-red-500' : 'text-gray-600 dark:text-gray-400'}`}>
                       {spots === 0 ? 'Sold out' : `${spots}/${tier.capacity} left`}
                     </span>
                   </div>
@@ -87,19 +87,19 @@ export default function EventPricingPanel({ event }: EventPricingPanelProps) {
         /* ── Legacy member/guest grid ── */
         <>
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className="bg-cranberry-50 dark:bg-cranberry-900/20 rounded-xl p-4 border border-cranberry-100 dark:border-cranberry-900/40">
-              <p className="text-xs font-bold text-cranberry uppercase tracking-wider mb-1.5">Member Price</p>
+            <div className="bg-cranberry-50 dark:bg-cranberry-900/20 rounded-xl p-4 ">
+              <p className="text-xs font-bold text-brand mb-1.5">Member Price</p>
               <p className="text-3xl font-display font-bold text-gray-900 dark:text-white">
                 {pricing.memberPrice === 0 ? 'Free' : formatCurrency(pricing.memberPrice)}
               </p>
             </div>
             <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
-              <p className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Guest Price</p>
+              <p className="text-xs font-bold text-gray-600 dark:text-gray-400 mb-1.5">Guest Price</p>
               <p className="text-3xl font-display font-bold text-gray-900 dark:text-white">{formatCurrency(pricing.guestPrice)}</p>
             </div>
           </div>
           {pricing.earlyBirdPrice != null && pricing.earlyBirdDeadline && (
-            <div className="mt-4 p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800 flex items-start gap-3">
+            <div className="mt-4 p-4 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl flex items-start gap-3">
               <div className="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-800/50 flex items-center justify-center shrink-0">
                 <svg aria-hidden="true" className="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
               </div>
@@ -107,7 +107,7 @@ export default function EventPricingPanel({ event }: EventPricingPanelProps) {
                 <p className="text-sm font-bold text-emerald-800 dark:text-emerald-300">Early Bird: {formatCurrency(pricing.earlyBirdPrice)}</p>
                 <p className="text-xs text-emerald-600 dark:text-emerald-400 mt-0.5">
                   Available until {formatDate(pricing.earlyBirdDeadline)}
-                  {new Date(pricing.earlyBirdDeadline) < new Date() && ' — expired'}
+                  {new Date(pricing.earlyBirdDeadline) < new Date() && ', expired'}
                 </p>
               </div>
             </div>

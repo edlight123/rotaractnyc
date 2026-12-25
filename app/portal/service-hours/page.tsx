@@ -115,17 +115,17 @@ export default function ServiceHoursPage() {
       />
 
       {/* Stats */}
-      <div className="grid grid-cols-3 divide-x divide-gray-200 dark:divide-gray-800 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+      <div className="grid grid-cols-3 divide-x divide-gray-200 dark:divide-gray-800 rounded-xl bg-white dark:bg-gray-900">
         <div className="px-5 py-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500">Total Hours</p>
+          <p className="text-xs font-semibold text-gray-600 dark:text-gray-400">Total Hours</p>
           <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums text-gray-900 dark:text-white">{totalHours}</p>
         </div>
         <div className="px-5 py-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500">This Year</p>
+          <p className="text-xs font-semibold text-gray-600 dark:text-gray-400">This Year</p>
           <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums text-gray-900 dark:text-white">{thisYearHours}</p>
         </div>
         <div className="px-5 py-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500">Events Served</p>
+          <p className="text-xs font-semibold text-gray-600 dark:text-gray-400">Events Served</p>
           <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums text-gray-900 dark:text-white">{approvedHours.length}</p>
         </div>
       </div>
@@ -155,10 +155,10 @@ export default function ServiceHoursPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <h4 className="font-semibold text-gray-900 dark:text-white text-sm">
-                        {entry.memberName || 'Member'} — {entry.eventTitle || 'Service Hours'}
+                        {entry.memberName || 'Member'}, {entry.eventTitle || 'Service Hours'}
                       </h4>
-                      <p className="text-xs text-gray-500 mt-1 tabular-nums">{entry.hours} hours · {entry.date || ''}</p>
-                      {entry.notes && <p className="text-xs text-gray-400 mt-1">{entry.notes}</p>}
+                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 tabular-nums">{entry.hours} hours, {entry.date || ''}</p>
+                      {entry.notes && <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{entry.notes}</p>}
                     </div>
                     <div className="flex items-center gap-2 w-full sm:w-auto">
                       <Button
@@ -202,14 +202,14 @@ export default function ServiceHoursPage() {
                     <div>
                       <h4 className="font-semibold text-gray-900 dark:text-white text-sm">{entry.eventTitle || 'Service Hours'}</h4>
                       <div className="flex items-center gap-3 mt-1">
-                        <span className="text-xs text-gray-500">{entry.createdAt ? new Date(entry.createdAt).toLocaleDateString() : ''}</span>
+                        <span className="text-xs text-gray-600 dark:text-gray-400">{entry.createdAt ? new Date(entry.createdAt).toLocaleDateString() : ''}</span>
                         <Badge variant={statusColors[entry.status] || 'gold'}>{entry.status}</Badge>
                       </div>
-                      {entry.notes && <p className="text-xs text-gray-400 mt-1">{entry.notes}</p>}
+                      {entry.notes && <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{entry.notes}</p>}
                     </div>
                     <div className="text-right">
                       <p className="text-xl font-semibold tracking-tight tabular-nums text-gray-900 dark:text-white">{entry.hours}</p>
-                      <p className="text-xs text-gray-400">hours</p>
+                      <p className="text-xs text-gray-600 dark:text-gray-400">hours</p>
                     </div>
                   </div>
                 </div>

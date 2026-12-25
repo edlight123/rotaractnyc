@@ -70,7 +70,7 @@ export default function MiniLineChart({
 
   if (data.length === 0) {
     return (
-      <div className="flex items-center justify-center text-gray-400 dark:text-gray-600" style={{ height }}>
+      <div className="flex items-center justify-center text-gray-600 dark:text-gray-400" style={{ height }}>
         No data available
       </div>
     );

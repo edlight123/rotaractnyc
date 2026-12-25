@@ -111,17 +111,17 @@ function AddBoardMemberModal({ candidates, onAdd, onClose, isPresident }: AddMod
             Add Board Member
           </h2>
           <button onClick={onClose} className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
-            <X className="w-5 h-5 text-gray-500" />
+            <X className="w-5 h-5 text-gray-600 dark:text-gray-400" />
           </button>
         </div>
 
         {/* Member picker */}
         <div>
-          <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">
+          <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1.5">
             Pick an existing member *
           </label>
           {picked ? (
-            <div className="flex items-center gap-3 px-3 py-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl border border-emerald-200 dark:border-emerald-800">
+            <div className="flex items-center gap-3 px-3 py-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-xl ">
               <Avatar src={picked.photoURL} alt={picked.displayName} size="sm" />
               <span className="text-sm font-medium text-gray-900 dark:text-white flex-1">
                 {picked.displayName}
@@ -131,7 +131,7 @@ function AddBoardMemberModal({ candidates, onAdd, onClose, isPresident }: AddMod
                   setPicked(null);
                   setSearch('');
                 }}
-                className="text-xs text-gray-400 hover:text-red-500"
+                className="text-xs text-gray-600 dark:text-gray-400 hover:text-red-500"
               >
                 Change
               </button>
@@ -144,7 +144,7 @@ function AddBoardMemberModal({ candidates, onAdd, onClose, isPresident }: AddMod
                 onChange={(e) => setSearch(e.target.value)}
               />
               {filtered.length > 0 && (
-                <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg z-10 overflow-hidden max-h-48 overflow-y-auto">
+                <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 rounded-xl shadow-lg z-10 overflow-hidden max-h-48 overflow-y-auto">
                   {filtered.map((m) => (
                     <button
                       key={m.uid}
@@ -159,9 +159,9 @@ function AddBoardMemberModal({ candidates, onAdd, onClose, isPresident }: AddMod
                   ))}
                 </div>
               )}
-              <p className="mt-2 text-xs text-gray-400">
+              <p className="mt-2 text-xs text-gray-600 dark:text-gray-400">
                 Don&rsquo;t see them? Add or invite them via the{' '}
-                <a href="/portal/directory" className="text-cranberry hover:underline">
+                <a href="/portal/directory" className="text-brand hover:underline">
                   Directory
                 </a>{' '}
                 first.
@@ -172,7 +172,7 @@ function AddBoardMemberModal({ candidates, onAdd, onClose, isPresident }: AddMod
 
         {/* Title */}
         <div>
-          <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">
+          <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1.5">
             Board Title *
           </label>
           <select
@@ -180,7 +180,7 @@ function AddBoardMemberModal({ candidates, onAdd, onClose, isPresident }: AddMod
             onChange={(e) => setTitle(e.target.value)}
             className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-cranberry"
           >
-            <option value="">— Select a title —</option>
+            <option value="">Select a title</option>
             {TITLE_OPTIONS.map((t) => (
               <option key={t} value={t}>
                 {t}
@@ -200,7 +200,7 @@ function AddBoardMemberModal({ candidates, onAdd, onClose, isPresident }: AddMod
         {/* Role (president-only) */}
         {isPresident && (
           <div>
-            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">
+            <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1.5">
               Portal Role
             </label>
             <select
@@ -208,11 +208,11 @@ function AddBoardMemberModal({ candidates, onAdd, onClose, isPresident }: AddMod
               onChange={(e) => setRole(e.target.value as any)}
               className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-cranberry"
             >
-              <option value="board">Board (default — admin access)</option>
+              <option value="board">Board (default, admin access)</option>
               <option value="treasurer">Treasurer</option>
               <option value="president">President</option>
             </select>
-            <p className="mt-1.5 text-xs text-gray-400">
+            <p className="mt-1.5 text-xs text-gray-600 dark:text-gray-400">
               This grants admin access to the portal. Only the President can change roles.
             </p>
           </div>
@@ -264,15 +264,15 @@ function EditTitleModal({ member, onSave, onClose }: EditTitleModalProps) {
       <div className="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-5">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white">
-            Edit Title — {member.displayName}
+            Edit Title: {member.displayName}
           </h2>
           <button onClick={onClose} className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
-            <X className="w-5 h-5 text-gray-500" />
+            <X className="w-5 h-5 text-gray-600 dark:text-gray-400" />
           </button>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1.5">
+          <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1.5">
             Board Title *
           </label>
           <select
@@ -381,8 +381,8 @@ function PastBoardsSection({ isPresident }: { isPresident: boolean }) {
       <div className="flex items-start justify-between gap-4 mb-3">
         <div>
           <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white">Past Boards</h2>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-            Archived rosters from previous Rotary years — shown on the public Leadership page.
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
+            Archived rosters from previous Rotary years, shown on the public Leadership page.
           </p>
         </div>
         <Button variant="secondary" size="sm" onClick={() => setShowArchiveForm((v) => !v)}>
@@ -393,7 +393,7 @@ function PastBoardsSection({ isPresident }: { isPresident: boolean }) {
       {showArchiveForm && (
         <div className="p-card p-4 mb-3 flex flex-col sm:flex-row sm:items-end gap-3">
           <div className="flex-1">
-            <label className="block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1">
+            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
               Rotary year to file the current roster under
             </label>
             <Input value={archiveYear} onChange={(e) => setArchiveYear(e.target.value)} placeholder="2025-2026" />
@@ -409,7 +409,7 @@ function PastBoardsSection({ isPresident }: { isPresident: boolean }) {
         <div className="py-8 flex justify-center"><Spinner /></div>
       ) : boards.length === 0 ? (
         <div className="text-center py-8 bg-white dark:bg-gray-900 rounded-xl border border-dashed border-gray-200 dark:border-gray-800">
-          <p className="text-sm text-gray-400">No past boards archived yet.</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">No past boards archived yet.</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -420,13 +420,13 @@ function PastBoardsSection({ isPresident }: { isPresident: boolean }) {
                   onClick={() => setExpandedYear(expandedYear === pb.year ? null : pb.year)}
                   className="flex-1 flex items-center gap-2 text-left"
                 >
-                  <span className="text-sm font-semibold text-cranberry">{pb.year}</span>
-                  <span className="text-xs text-gray-400">{pb.members.length} members</span>
+                  <span className="text-sm font-semibold text-brand">{pb.year}</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400">{pb.members.length} members</span>
                 </button>
                 {isPresident && (
                   <button
                     onClick={() => deleteYear(pb.year)}
-                    className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                    className="p-1.5 rounded-lg text-gray-600 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                     title={`Delete ${pb.year} archive`}
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -439,7 +439,7 @@ function PastBoardsSection({ isPresident }: { isPresident: boolean }) {
                     <li key={`${m.name}-${i}`} className="flex items-center gap-2 text-sm">
                       <Avatar src={m.photoURL} alt={m.name} size="sm" />
                       <span className="font-medium text-gray-900 dark:text-white">{m.name}</span>
-                      <span className="text-xs text-gray-400 ml-auto">{m.title}</span>
+                      <span className="text-xs text-gray-600 dark:text-gray-400 ml-auto">{m.title}</span>
                     </li>
                   ))}
                 </ul>
@@ -543,7 +543,7 @@ export default function BoardManagerPage() {
         role: isPresident ? role : 'board',
       };
       await patchMember(m.uid, updates);
-      toast('Added to board — invite email sent. Leadership page updated.');
+      toast('Added to board. Invite email sent. Leadership page updated.');
       setShowAdd(false);
       await load();
     } catch (e: any) {
@@ -562,7 +562,7 @@ export default function BoardManagerPage() {
     setSavingId(m.uid);
     try {
       await patchMember(m.uid, { role: 'member', boardTitle: '', boardOrder: null });
-      toast('Removed from board — Leadership page updated.');
+      toast('Removed from board. Leadership page updated.');
       await load();
     } catch (e: any) {
       toast(e.message || 'Failed to remove', 'error');
@@ -629,16 +629,16 @@ export default function BoardManagerPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
             Board Manager
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
             Manages the active board roster on the public{' '}
             <a
               href="/leadership"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-cranberry hover:underline inline-flex items-center gap-0.5"
+              className="text-brand hover:underline inline-flex items-center gap-0.5"
             >
               Leadership page <ExternalLink className="w-3 h-3" />
             </a>
@@ -653,7 +653,7 @@ export default function BoardManagerPage() {
       </div>
 
       {/* Info banner */}
-      <div className="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-xl px-4 py-3 text-sm text-blue-800 dark:text-blue-300">
+      <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl px-4 py-3 text-sm text-blue-800 dark:text-blue-300">
         <strong>How this works:</strong> Adding someone here grants them admin
         access to the portal and emails them a board-invite. They appear on the
         public Leadership page immediately.
@@ -673,7 +673,7 @@ export default function BoardManagerPage() {
           <h3 className="font-display font-bold text-gray-900 dark:text-white mb-2">
             No board members yet
           </h3>
-          <p className="text-sm text-gray-500 mb-6">
+          <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
             Promote an existing active member to the board.
           </p>
           <Button onClick={() => setShowAdd(true)}>
@@ -720,15 +720,15 @@ export default function BoardManagerPage() {
                 <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">
                   {entry.displayName}
                 </p>
-                <p className="text-xs text-cranberry font-medium">
+                <p className="text-xs text-brand font-medium">
                   {entry.boardTitle ||
                     (entry.role === 'president'
                       ? 'President'
                       : entry.role === 'treasurer'
                       ? 'Treasurer'
                       : 'Board Member')}
-                  <span className="ml-1.5 text-gray-400 font-normal">
-                    · {entry.role}
+                  <span className="ml-1.5 text-gray-600 dark:text-gray-400 font-normal">
+                   , {entry.role}
                   </span>
                 </p>
               </div>
@@ -738,7 +738,7 @@ export default function BoardManagerPage() {
                 <button
                   onClick={() => setEditTitleFor(entry)}
                   disabled={savingId !== null}
-                  className="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-30"
+                  className="p-1.5 rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-30"
                   title="Edit title"
                 >
                   <Pencil className="w-3.5 h-3.5" />
@@ -747,7 +747,7 @@ export default function BoardManagerPage() {
                   <button
                     onClick={() => removeFromBoard(entry)}
                     disabled={savingId !== null}
-                    className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors disabled:opacity-30"
+                    className="p-1.5 rounded-lg text-gray-600 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors disabled:opacity-30"
                     title="Remove from board"
                   >
                     <Trash2 className="w-3.5 h-3.5" />

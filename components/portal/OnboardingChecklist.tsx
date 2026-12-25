@@ -80,7 +80,7 @@ export default function OnboardingChecklist({
         </h3>
         <button
           onClick={handleDismiss}
-          className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+          className="text-gray-600 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
           aria-label="Dismiss onboarding checklist"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -91,7 +91,7 @@ export default function OnboardingChecklist({
 
       {/* Progress bar */}
       <div className="mb-4">
-        <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 mb-1.5">
+        <div className="flex items-center justify-between text-xs text-gray-600 dark:text-gray-400 mb-1.5">
           <span>{completedCount} of {items.length} complete</span>
           <span>{Math.round((completedCount / items.length) * 100)}%</span>
         </div>
@@ -107,17 +107,17 @@ export default function OnboardingChecklist({
       {allDone ? (
         <div className="text-center py-3">
           <span className="text-2xl" role="img" aria-label="Celebration">
-            🎉
+           
           </span>
           <p className="text-sm font-semibold text-gray-900 dark:text-white mt-1">
             You&apos;re all set!
           </p>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
             You&apos;ve completed all onboarding steps. Welcome aboard!
           </p>
           <button
             onClick={handleDismiss}
-            className="mt-3 text-xs text-cranberry hover:text-cranberry-700 font-medium transition-colors"
+            className="mt-3 text-xs text-brand hover:text-cranberry-700 font-medium transition-colors"
           >
             Dismiss
           </button>
@@ -143,7 +143,7 @@ export default function OnboardingChecklist({
                 <span
                   className={
                     item.done
-                      ? 'text-gray-400 dark:text-gray-500 line-through'
+                      ? 'text-gray-600 dark:text-gray-400 line-through'
                       : 'text-gray-700 dark:text-gray-300'
                   }
                 >

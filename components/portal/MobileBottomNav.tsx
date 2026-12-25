@@ -101,7 +101,7 @@ export default function MobileBottomNav({
                 'relative flex-1 flex flex-col items-center justify-center gap-0.5 transition-colors min-w-0',
                 active
                   ? 'text-cranberry dark:text-cranberry-400'
-                  : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white',
+                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white',
               )}
             >
               <div className="relative">
@@ -115,7 +115,7 @@ export default function MobileBottomNav({
                   </span>
                 ) : null}
               </div>
-              <span className="text-[10px] font-medium leading-none truncate max-w-full px-1">
+              <span className="text-xs font-medium leading-none truncate max-w-full px-1">
                 {tab.label}
               </span>
               {active && (
@@ -129,7 +129,7 @@ export default function MobileBottomNav({
         <button
           type="button"
           onClick={onOpenMore}
-          className="relative flex-1 flex flex-col items-center justify-center gap-0.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors min-w-0"
+          className="relative flex-1 flex flex-col items-center justify-center gap-0.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors min-w-0"
           aria-label="Open more navigation options"
         >
           <div className="relative">
@@ -145,7 +145,7 @@ export default function MobileBottomNav({
               </span>
             )}
           </div>
-          <span className="text-[10px] font-medium leading-none">More</span>
+          <span className="text-xs font-medium leading-none">More</span>
         </button>
       </div>
     </nav>

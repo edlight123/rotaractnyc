@@ -38,7 +38,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange, clas
 
       {pages.map((page, i) =>
         page === '...' ? (
-          <span key={`ellipsis-${i}`} className="px-2 text-gray-400">
+          <span key={`ellipsis-${i}`} className="px-2 text-gray-600 dark:text-gray-400">
             …
           </span>
         ) : (

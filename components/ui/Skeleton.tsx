@@ -19,7 +19,7 @@ export default function Skeleton({ className }: SkeletonProps) {
 
 export function SkeletonCard() {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200/60 dark:border-gray-800 overflow-hidden">
+    <div className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden">
       <Skeleton className="h-40 w-full rounded-none" />
       <div className="p-6 space-y-3">
         <Skeleton className="h-4 w-24" />
@@ -61,7 +61,7 @@ export function SkeletonText({ lines = 3 }: { lines?: number }) {
 /** Mirrors the refined directory grid card (photo hero + body). */
 export function MemberCardSkeleton() {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200/60 dark:border-gray-800 overflow-hidden">
+    <div className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden">
       <Skeleton className="h-44 w-full rounded-none" />
       <div className="p-4 space-y-2.5">
         <Skeleton className="h-5 w-2/3" />
@@ -98,7 +98,7 @@ export function CardGridSkeleton({
 /** Vertical stack of row skeletons (list view). */
 export function ListSkeleton({ rows = 6 }: { rows?: number }) {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200/60 dark:border-gray-800 divide-y divide-gray-100 dark:divide-gray-800">
+    <div className="bg-white dark:bg-gray-900 rounded-2xl divide-y divide-gray-100 dark:divide-gray-800">
       {Array.from({ length: rows }).map((_, i) => (
         <SkeletonRow key={i} />
       ))}
@@ -109,7 +109,7 @@ export function ListSkeleton({ rows = 6 }: { rows?: number }) {
 /** Generic table skeleton. */
 export function TableSkeleton({ rows = 6, cols = 4 }: { rows?: number; cols?: number }) {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200/60 dark:border-gray-800 overflow-hidden">
+    <div className="bg-white dark:bg-gray-900 rounded-2xl overflow-hidden">
       <div className="px-4 py-3 bg-gray-50 dark:bg-gray-800/60 border-b border-gray-200 dark:border-gray-800 flex gap-4">
         {Array.from({ length: cols }).map((_, i) => (
           <Skeleton key={i} className="h-4 flex-1" />
@@ -135,7 +135,7 @@ export function TableSkeleton({ rows = 6, cols = 4 }: { rows?: number; cols?: nu
 export function DetailSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200/60 dark:border-gray-800 p-6 sm:p-8">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row items-start gap-6">
           <Skeleton className="h-16 w-16 rounded-full shrink-0" />
           <div className="flex-1 space-y-3 w-full">
@@ -152,7 +152,7 @@ export function DetailSkeleton() {
         {[0, 1].map((i) => (
           <div
             key={i}
-            className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200/60 dark:border-gray-800 p-6 space-y-3"
+            className="bg-white dark:bg-gray-900 rounded-2xl p-6 space-y-3"
           >
             <Skeleton className="h-5 w-1/3" />
             <SkeletonText lines={4} />

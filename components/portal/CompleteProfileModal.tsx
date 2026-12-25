@@ -61,7 +61,7 @@ export default function CompleteProfileModal({
         whyJoin: value('whyJoin').trim(),
         occupation: value('occupation').trim(),
       });
-      toast('Thanks — that’s your profile done.');
+      toast('Your profile is complete. Thank you.');
       onComplete();
     } catch (err: any) {
       toast(err.message || 'Could not save your profile', 'error');

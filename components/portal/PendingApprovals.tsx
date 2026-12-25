@@ -51,7 +51,7 @@ export default function PendingApprovals({
   return (
     <section
       aria-label="Pending member approvals"
-      className="rounded-2xl border border-gold-200 dark:border-gold-900/40 bg-gradient-to-br from-gold-50 to-cranberry-50/40 dark:from-gold-900/10 dark:to-cranberry-900/10 overflow-hidden"
+      className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden"
     >
       <div className="flex items-center gap-3 px-5 py-4 border-b border-gold-200/70 dark:border-gold-900/30">
         <div className="shrink-0 w-9 h-9 rounded-xl bg-white/70 dark:bg-gray-900/40 flex items-center justify-center text-gold-700 dark:text-gold-400">
@@ -60,7 +60,7 @@ export default function PendingApprovals({
         <div className="min-w-0">
           <h2 className="font-display font-bold text-gray-900 dark:text-white leading-tight">
             Pending Approvals
-            <span className="ml-2 align-middle text-xs font-bold px-2 py-0.5 rounded-full bg-gold-200/80 text-gold-900 dark:bg-gold-900/40 dark:text-gold-300">
+            <span className="ml-2 align-middle text-xs font-bold text-gold-900 dark:text-gold-300">
               {members.length}
             </span>
           </h2>
@@ -88,10 +88,10 @@ export default function PendingApprovals({
                   {m.boardTitle && <Badge variant="azure">{m.boardTitle}</Badge>}
                   {isDup && <Badge variant="red">Duplicate email</Badge>}
                 </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
+                <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
                   {m.email}
-                  {m.committee ? ` · ${m.committee}` : ''}
-                  {m.invitedAt ? ` · invited ${new Date(m.invitedAt).toLocaleDateString()}` : ''}
+                  {m.committee ? `, ${m.committee}` : ''}
+                  {m.invitedAt ? `, invited ${new Date(m.invitedAt).toLocaleDateString()}` : ''}
                 </p>
               </div>
               <div className="flex items-center gap-2 shrink-0">

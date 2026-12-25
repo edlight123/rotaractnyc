@@ -88,7 +88,7 @@ function LoadingSkeleton() {
   return (
     <div className="space-y-6">
       {/* My Progress skeleton */}
-      <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 ">
         <div className="flex items-center gap-6">
           <SkeletonBlock className="h-28 w-28 rounded-full" />
           <div className="flex-1 space-y-3">
@@ -102,7 +102,7 @@ function LoadingSkeleton() {
       {/* Summary cards skeleton */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="bg-white dark:bg-gray-900 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800">
+          <div key={i} className="bg-white dark:bg-gray-900 rounded-2xl p-5 ">
             <SkeletonBlock className="h-3 w-20 mb-3" />
             <SkeletonBlock className="h-8 w-16 mb-2" />
             <SkeletonBlock className="h-3 w-14" />
@@ -111,7 +111,7 @@ function LoadingSkeleton() {
       </div>
 
       {/* Leaderboard skeleton */}
-      <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+      <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 ">
         <SkeletonBlock className="h-5 w-32 mb-4" />
         <div className="space-y-3">
           {Array.from({ length: 5 }).map((_, i) => (
@@ -127,11 +127,11 @@ function LoadingSkeleton() {
 
       {/* Charts skeleton */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 h-72">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 h-72">
           <SkeletonBlock className="h-5 w-32 mb-4" />
           <SkeletonBlock className="h-48 w-full rounded-xl" />
         </div>
-        <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 h-72">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 h-72">
           <SkeletonBlock className="h-5 w-40 mb-4" />
           <SkeletonBlock className="h-48 w-full rounded-xl" />
         </div>
@@ -150,10 +150,11 @@ function MonthlyTrendChart({ data }: { data: MonthlyTrend[] }) {
   const chartWidth = data.length * (barWidth + gap) - gap;
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Monthly trend chart">
       <svg
-        viewBox={`0 0 ${chartWidth + 20} ${chartHeight + 40}`}
-        className="w-full min-w-[500px]"
+        // 20 units of headroom so the number above the tallest bar is not cut off
+        viewBox={`0 -20 ${chartWidth + 20} ${chartHeight + 60}`}
+        className={`w-full max-h-72 ${data.length > 7 ? 'min-w-[460px]' : ''}`}
         role="img"
         aria-label="Monthly service hours trend"
       >
@@ -203,7 +204,7 @@ function MonthlyTrendChart({ data }: { data: MonthlyTrend[] }) {
                   x={x + barWidth / 2}
                   y={chartHeight + 30}
                   textAnchor="middle"
-                  className="fill-gray-400 dark:fill-gray-500"
+                  className="fill-gray-500 dark:fill-gray-400"
                   fontSize={9}
                 >
                   {d.month.split(' ')[1]}
@@ -246,16 +247,16 @@ export default function ServiceHoursAnalyticsPage() {
       <div className="flex items-center gap-3">
         <Link
           href="/portal/service-hours"
-          className="p-2 -ml-2 rounded-lg text-gray-500 hover:text-gray-700 hover:bg-gray-100 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors"
+          className="p-2 -ml-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-700 hover:bg-gray-100 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors"
           aria-label="Back to Service Hours"
         >
           <ArrowLeftIcon />
         </Link>
         <div>
-          <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
             Service Hours Analytics
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
             Club-wide performance, leaderboard, and trends
           </p>
         </div>
@@ -264,7 +265,7 @@ export default function ServiceHoursAnalyticsPage() {
       {loading ? (
         <LoadingSkeleton />
       ) : !data ? (
-        <div className="text-center py-20 text-gray-500 dark:text-gray-400">
+        <div className="text-center py-20 text-gray-600 dark:text-gray-400">
           <p>Unable to load analytics data.</p>
         </div>
       ) : (
@@ -272,7 +273,7 @@ export default function ServiceHoursAnalyticsPage() {
           {/* ── My Progress Card ─────────────────────────────────────── */}
           {data.myStats && (
             <section
-              className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800"
+              className="bg-white dark:bg-gray-900 rounded-2xl p-6 "
               aria-labelledby="my-progress-title"
             >
               <h2 id="my-progress-title" className="text-lg font-display font-bold text-gray-900 dark:text-white mb-4">
@@ -291,7 +292,7 @@ export default function ServiceHoursAnalyticsPage() {
                 <div className="flex-1 space-y-3 text-center sm:text-left">
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                     <Badge variant={data.myStats.progress >= 100 ? 'green' : 'cranberry'}>
-                      {data.myStats.progress >= 100 ? '🎉 Goal Met!' : `${data.myStats.progress}% complete`}
+                      {data.myStats.progress >= 100 ? 'Goal met' : `${data.myStats.progress}% complete`}
                     </Badge>
                     {data.myStats.totalPending > 0 && (
                       <Badge variant="gold">
@@ -312,7 +313,7 @@ export default function ServiceHoursAnalyticsPage() {
                     </>
                   ) : (
                     <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Not ranked yet — log your first service hours to join the leaderboard!
+                      Not ranked yet. Log your first service hours to join the leaderboard!
                     </p>
                   )}
                 </div>
@@ -327,7 +328,7 @@ export default function ServiceHoursAnalyticsPage() {
                 label="Total Approved Hours"
                 value={data.summary.totalApproved.toLocaleString()}
                 sublabel="club-wide"
-                accentClass="text-cranberry"
+                accentClass="text-brand"
               />
               <SummaryCard
                 label="Average Per Member"
@@ -352,7 +353,7 @@ export default function ServiceHoursAnalyticsPage() {
 
           {/* ── Leaderboard ──────────────────────────────────────────── */}
           <section
-            className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800"
+            className="bg-white dark:bg-gray-900 rounded-2xl p-6 "
             aria-labelledby="leaderboard-title"
           >
             <div className="flex items-center gap-2 mb-4">
@@ -360,11 +361,11 @@ export default function ServiceHoursAnalyticsPage() {
               <h2 id="leaderboard-title" className="text-lg font-display font-bold text-gray-900 dark:text-white">
                 Leaderboard
               </h2>
-              <span className="text-xs text-gray-400 dark:text-gray-500 ml-1">Top 20</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Top 20</span>
             </div>
 
             {data.leaderboard.length === 0 ? (
-              <p className="text-sm text-gray-500 dark:text-gray-400 py-4 text-center">
+              <p className="text-sm text-gray-600 dark:text-gray-400 py-4 text-center">
                 No approved hours yet.
               </p>
             ) : (
@@ -386,9 +387,9 @@ export default function ServiceHoursAnalyticsPage() {
                       <span className={`w-7 text-center text-sm font-bold tabular-nums ${
                         entry.rank <= 3
                           ? 'text-cranberry dark:text-cranberry-300'
-                          : 'text-gray-400 dark:text-gray-500'
+                          : 'text-gray-600 dark:text-gray-400'
                       }`}>
-                        {entry.rank <= 3 ? ['🥇', '🥈', '🥉'][entry.rank - 1] : `#${entry.rank}`}
+                        {entry.rank}
                       </span>
 
                       {/* Avatar */}
@@ -406,7 +407,7 @@ export default function ServiceHoursAnalyticsPage() {
                             : 'text-gray-900 dark:text-white'
                         }`}>
                           {entry.memberName}
-                          {isMe && <span className="text-xs ml-1.5 opacity-60">(you)</span>}
+                          {isMe && <span className="text-xs ml-1.5">(you)</span>}
                         </p>
                         {/* Hours bar */}
                         <div className="mt-1 h-1.5 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
@@ -436,7 +437,7 @@ export default function ServiceHoursAnalyticsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Monthly Trend */}
             <section
-              className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800"
+              className="bg-white dark:bg-gray-900 rounded-2xl p-6 "
               aria-labelledby="monthly-trend-title"
             >
               <div className="flex items-center gap-2 mb-4">
@@ -446,7 +447,7 @@ export default function ServiceHoursAnalyticsPage() {
                 </h2>
               </div>
               {data.monthlyTrend.every((m) => m.hours === 0) ? (
-                <p className="text-sm text-gray-500 dark:text-gray-400 py-10 text-center">
+                <p className="text-sm text-gray-600 dark:text-gray-400 py-10 text-center">
                   No data for the last 12 months.
                 </p>
               ) : (
@@ -456,14 +457,14 @@ export default function ServiceHoursAnalyticsPage() {
 
             {/* Top Events */}
             <section
-              className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800"
+              className="bg-white dark:bg-gray-900 rounded-2xl p-6 "
               aria-labelledby="top-events-title"
             >
               <h2 id="top-events-title" className="text-lg font-display font-bold text-gray-900 dark:text-white mb-4">
                 Top Events by Hours
               </h2>
               {data.byEvent.length === 0 ? (
-                <p className="text-sm text-gray-500 dark:text-gray-400 py-10 text-center">
+                <p className="text-sm text-gray-600 dark:text-gray-400 py-10 text-center">
                   No event data yet.
                 </p>
               ) : (
@@ -478,8 +479,8 @@ export default function ServiceHoursAnalyticsPage() {
                           <p className="text-sm font-medium text-gray-900 dark:text-white truncate pr-3">
                             {ev.eventTitle}
                           </p>
-                          <span className="text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">
-                            {ev.totalHours}h · {ev.participantCount} {ev.participantCount === 1 ? 'member' : 'members'}
+                          <span className="text-xs text-gray-600 dark:text-gray-400 whitespace-nowrap">
+                            {ev.totalHours}h, {ev.participantCount} {ev.participantCount === 1 ? 'member' : 'members'}
                           </span>
                         </div>
                         <div className="h-2 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
@@ -515,15 +516,15 @@ function SummaryCard({
   accentClass?: string;
 }) {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800">
-      <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1">
+    <div className="bg-white dark:bg-gray-900 rounded-2xl p-5 ">
+      <p className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
         {label}
       </p>
       <p className={`text-2xl font-display font-bold tabular-nums ${accentClass}`}>
         {value}
       </p>
       {sublabel && (
-        <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{sublabel}</p>
+        <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{sublabel}</p>
       )}
     </div>
   );

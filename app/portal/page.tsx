@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useAuth } from '@/lib/firebase/auth';
 import ProfilePrompt from '@/components/portal/ProfilePrompt';
@@ -43,10 +44,10 @@ type QuickAction = {
 };
 
 const quickActions: QuickAction[] = [
-  { label: 'Log Hours', href: '/portal/service-hours', icon: <ClockIcon />, description: 'Track service' },
+  { label: 'Log hours', href: '/portal/service-hours', icon: <ClockIcon />, description: 'Track service' },
   { label: 'Events', href: '/portal/events', icon: <CalendarIcon />, description: 'Browse events' },
   { label: 'Directory', href: '/portal/directory', icon: <UsersIcon />, description: 'Find members' },
-  { label: 'Pay Dues', href: '/portal/dues', icon: <CreditCardIcon />, description: 'Membership fees' },
+  { label: 'Pay dues', href: '/portal/dues', icon: <CreditCardIcon />, description: 'Membership fees' },
   { label: 'Articles', href: '/portal/articles', icon: <DocumentIcon />, description: 'Read & write' },
   { label: 'Documents', href: '/portal/documents', icon: <FolderIcon />, description: 'Club resources' },
   { label: 'Leaderboard', href: '/portal/service-hours/analytics', icon: <TrendingUpIcon />, description: 'Service stats' },
@@ -157,47 +158,41 @@ export default function PortalDashboard() {
       {/* ═══════ HEADER + STAT STRIP ═══════ */}
       {/* On mobile: only show in overview tab. On sm+: always show */}
       <section className={mobileView !== 'overview' ? 'hidden sm:block' : ''}>
-        {/* Branded hero — the dashboard's signature anchor */}
-        <div className="p-hero px-6 sm:px-8 pt-7 pb-[4.5rem]">
-          <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute -right-10 -top-8 w-64 h-64 text-white/[0.06]">
-            <g fill="currentColor"><path d="M50 8l4 9a37 37 0 016 1.6l6.8-6.6 8.4 4.8-2.4 9.2a37 37 0 014.4 4.4l9.2-2.4 4.8 8.4-6.6 6.8a37 37 0 011.6 6l9 4v9.6l-9 4a37 37 0 01-1.6 6l6.6 6.8-4.8 8.4-9.2-2.4a37 37 0 01-4.4 4.4l2.4 9.2-8.4 4.8-6.8-6.6a37 37 0 01-6 1.6l-4 9h-9.6l-4-9a37 37 0 01-6-1.6l-6.8 6.6-8.4-4.8 2.4-9.2a37 37 0 01-4.4-4.4l-9.2 2.4L4.9 63l6.6-6.8A37 37 0 019.9 50.2l-9-4V36.6l9-4a37 37 0 011.6-6L4.9 19.8l4.8-8.4 9.2 2.4a37 37 0 014.4-4.4l-2.4-9.2 8.4-4.8L34.1 2z" /></g>
-            <circle cx="50" cy="50" r="18" fill="none" stroke="#3d0a14" strokeWidth="7" />
-          </svg>
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold">
-            {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
-          </p>
-          <h1 className="font-serif font-semibold text-3xl sm:text-4xl leading-tight tracking-tight mt-2">
-            {greeting}, {firstName}.
-          </h1>
-          <div className="w-[52px] h-[3px] bg-gold rounded mt-4 mb-3" />
-          <p className="text-sm text-white/80 max-w-[52ch]">
-            Your club at a glance — {totalHours} service {totalHours === 1 ? 'hour' : 'hours'} logged,{' '}
-            {upcomingEvents.length} {upcomingEvents.length === 1 ? 'event' : 'events'} on the horizon, and dues{' '}
-            {duesPaid ? 'squared away for the year' : 'awaiting payment'}.
-          </p>
+        <div className="relative flex min-h-[260px] items-end overflow-hidden rounded-card bg-gray-950 text-white sm:min-h-[300px]">
+          <Image
+            src="/media/albums/pickleball-2025/photo_0029.jpg"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="object-cover object-[50%_40%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
+          <div className="relative p-6 sm:p-8">
+            <p className="text-sm text-white/90">
+              {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+            </p>
+            <h1 className="mt-1 font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+              {greeting}, {firstName}
+            </h1>
+          </div>
         </div>
 
-        {/* Stat tiles overlapping the hero base */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 -mt-12 px-1 relative z-[2]">
-          <div className="p-tile shadow-soft px-5 py-4">
-            <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-gray-500">Service hours · this year</p>
-            <p className="mt-2 font-serif font-semibold text-3xl leading-none tracking-tight tabular-nums text-gray-900 dark:text-white">
-              {totalHours}<span className="font-sans text-base font-semibold text-gray-400"> / {SERVICE_HOURS_GOAL}h</span>
-            </p>
-          </div>
-          <div className="p-tile shadow-soft px-5 py-4">
-            <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-gray-500">Upcoming events</p>
-            <p className="mt-2 font-serif font-semibold text-3xl leading-none tracking-tight tabular-nums text-gray-900 dark:text-white">{upcomingEvents.length}</p>
-          </div>
-          <div className="p-tile shadow-soft px-5 py-4">
-            <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-gray-500">Membership dues</p>
-            <div className="mt-2.5">
-              <span className={duesPaid ? 'p-chip-good' : 'p-chip-bad'}>
-                <span className="w-1.5 h-1.5 rounded-full bg-current" />{duesPaid ? 'Paid' : 'Unpaid'}
-              </span>
+        <dl className="mt-4 grid grid-cols-3 gap-3 sm:gap-4">
+          {[
+            { label: 'Service hours', value: totalHours, note: `of ${SERVICE_HOURS_GOAL} this year` },
+            { label: 'Upcoming events', value: upcomingEvents.length, note: 'on the calendar' },
+            { label: 'Dues', value: duesPaid ? 'Paid' : 'Unpaid', note: 'this Rotary year' },
+          ].map((stat) => (
+            <div key={stat.label} className="p-tile p-4 sm:p-5">
+              <dt className="text-sm text-gray-600 dark:text-gray-400">{stat.label}</dt>
+              <dd className={`mt-1 font-display text-2xl font-extrabold tracking-tight tabular-nums sm:text-3xl ${stat.value === 'Unpaid' ? 'text-brand' : 'text-gray-900 dark:text-white'}`}>
+                {stat.value}
+              </dd>
+              <dd className="mt-0.5 text-xs text-gray-600 dark:text-gray-400 sm:text-sm">{stat.note}</dd>
             </div>
-          </div>
-        </div>
+          ))}
+        </dl>
       </section>
 
       {/* ═══════ PHASE 2: ONBOARDING / PROFILE COMPLETION ═══════ */}
@@ -211,15 +206,15 @@ export default function PortalDashboard() {
       {/* ═══════ QUICK ACTIONS ═══════ */}
       {/* On mobile: only show in overview tab. On sm+: always show */}
       <section className={mobileView !== 'overview' ? 'hidden sm:block' : ''}>
-        <h2 className="font-serif text-lg font-semibold text-gray-900 dark:text-white px-1 mb-3.5 mt-8">Quick actions</h2>
+        <h2 className="font-display text-xl font-bold text-gray-900 dark:text-white mb-3">Shortcuts</h2>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {quickActions.filter((action) => !action.roles || (member?.role && action.roles.includes(member.role))).map((action, i) => (
+          {quickActions.filter((action) => !action.roles || (member?.role && action.roles.includes(member.role))).map((action) => (
             <Link key={action.href} href={action.href} className="p-qa">
-              <span className={`p-ic ${['bg-cranberry', 'bg-gold text-[#3a2c06]', 'bg-azure', 'bg-cranberry-900'][i % 4]}`}>{action.icon}</span>
-              <div>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white leading-tight">{action.label}</p>
-                <p className="text-[11.5px] text-gray-400 mt-0.5">{action.description}</p>
-              </div>
+              <span className="shrink-0 text-brand [&_svg]:h-5 [&_svg]:w-5">{action.icon}</span>
+              <span className="min-w-0">
+                <span className="block font-semibold leading-tight text-gray-900 dark:text-white">{action.label}</span>
+                <span className="mt-0.5 block text-xs text-gray-600 dark:text-gray-400">{action.description}</span>
+              </span>
             </Link>
           ))}
         </div>
@@ -234,11 +229,11 @@ export default function PortalDashboard() {
           {/* Composer trigger card */}
           <div
             onClick={() => setShowComposer(true)}
-            className="flex items-center gap-3 p-4 p-card cursor-pointer hover:shadow-md transition-shadow"
+            className="flex items-center gap-3 p-4 p-card cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
           >
             <Avatar src={member?.photoURL} alt={member?.displayName || ''} size="md" />
             <div className="flex-1 bg-gray-50 dark:bg-gray-800/50 rounded-lg px-4 py-2.5">
-              <p className="text-sm text-gray-400 dark:text-gray-500">Share an update with the community…</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Share an update with the community…</p>
             </div>
           </div>
 
@@ -257,7 +252,7 @@ export default function PortalDashboard() {
           {postsLoading ? (
             <div className="flex flex-col items-center justify-center py-20 gap-3">
               <Spinner size="lg" />
-              <p className="text-sm text-gray-400">Loading your feed…</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Loading your feed…</p>
             </div>
           ) : filteredPosts.length === 0 ? (
             <EmptyState
@@ -301,8 +296,8 @@ export default function PortalDashboard() {
           <div className="p-card p-5">
             <div className="flex items-baseline justify-between mb-4">
               <div>
-                <h3 className="font-serif text-base font-semibold text-gray-900 dark:text-white">Service progress</h3>
-                <p className="text-xs text-gray-500 mt-0.5">Annual goal: <span className="tabular-nums">{SERVICE_HOURS_GOAL}</span>h</p>
+                <h3 className="font-display text-base font-semibold text-gray-900 dark:text-white">Service progress</h3>
+                <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Annual goal: <span className="tabular-nums">{SERVICE_HOURS_GOAL}</span>h</p>
               </div>
               <Link href="/portal/service-hours" className="text-xs font-medium text-cranberry hover:text-cranberry-800 dark:text-cranberry-400 dark:hover:text-cranberry-300 transition-colors">
                 View all
@@ -321,11 +316,11 @@ export default function PortalDashboard() {
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div className="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-3 text-center">
                 <p className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white tabular-nums">{SERVICE_HOURS_GOAL - totalHours > 0 ? SERVICE_HOURS_GOAL - totalHours : 0}</p>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500">Remaining</p>
+                <p className="text-xs font-semibold text-gray-600 dark:text-gray-400">Remaining</p>
               </div>
               <div className="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-3 text-center">
                 <p className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white tabular-nums">{Math.round((totalHours / SERVICE_HOURS_GOAL) * 100)}%</p>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500">Complete</p>
+                <p className="text-xs font-semibold text-gray-600 dark:text-gray-400">Complete</p>
               </div>
             </div>
           </div>
@@ -333,10 +328,10 @@ export default function PortalDashboard() {
           {/* Upcoming Events */}
           <div className="p-card p-5">
             <div className="flex items-baseline justify-between mb-2">
-              <h3 className="font-serif text-base font-semibold text-gray-900 dark:text-white">
+              <h3 className="font-display text-base font-semibold text-gray-900 dark:text-white">
                 Upcoming events
                 {upcomingEvents.length > 0 && (
-                  <span className="ml-2 text-xs font-normal text-gray-400 tabular-nums">{upcomingEvents.length}</span>
+                  <span className="ml-2 text-xs font-normal text-gray-600 dark:text-gray-400 tabular-nums">{upcomingEvents.length}</span>
                 )}
               </h3>
               <Link href="/portal/events" className="text-xs font-medium text-cranberry hover:text-cranberry-800 dark:text-cranberry-400 dark:hover:text-cranberry-300 transition-colors">
@@ -348,11 +343,11 @@ export default function PortalDashboard() {
               <div className="flex justify-center py-8"><Spinner /></div>
             ) : upcomingEvents.length === 0 ? (
               <div className="py-8 text-center">
-                <div className="w-11 h-11 mx-auto mb-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-500 flex items-center justify-center">
+                <div className="w-11 h-11 mx-auto mb-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 flex items-center justify-center">
                   <CalendarIcon />
                 </div>
-                <p className="text-sm font-medium text-gray-500">No upcoming events</p>
-                <p className="text-xs text-gray-500 mt-1">Check back soon!</p>
+                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">No upcoming events</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">Check back soon!</p>
               </div>
             ) : (
               <div className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -363,11 +358,11 @@ export default function PortalDashboard() {
                     className="group flex items-center gap-3 py-3"
                   >
                     {/* Date badge */}
-                    <div className="rounded-xl bg-gradient-to-b from-cranberry to-cranberry-900 text-white w-11 h-11 flex flex-col items-center justify-center shrink-0 tabular-nums shadow-tile">
-                      <p className="text-[9.5px] font-bold uppercase tracking-wide opacity-85 leading-none">
+                    <div className="rounded-xl bg-gray-100 text-gray-900 dark:bg-gray-800 dark:text-white w-11 h-11 flex flex-col items-center justify-center shrink-0 tabular-nums">
+                      <p className="text-[9.5px] font-bold opacity-85 leading-none">
                         {new Date(event.date).toLocaleDateString('en-US', { month: 'short' })}
                       </p>
-                      <p className="font-serif text-lg font-semibold leading-tight tabular-nums">
+                      <p className="font-display text-lg font-semibold leading-tight tabular-nums">
                         {new Date(event.date).getDate()}
                       </p>
                     </div>
@@ -375,8 +370,8 @@ export default function PortalDashboard() {
                       <p className="text-sm font-medium text-gray-900 dark:text-white group-hover:text-cranberry dark:group-hover:text-cranberry-400 transition-colors truncate">
                         {event.title}
                       </p>
-                      <p className="text-xs text-gray-500 mt-0.5 truncate">
-                        {event.time} · {event.location?.split(',')[0]}
+                      <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5 truncate">
+                        {[event.time, event.location?.split(',')[0]].filter(Boolean).join(', ')}
                       </p>
                     </div>
                   </Link>

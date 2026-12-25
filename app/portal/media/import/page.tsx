@@ -159,10 +159,10 @@ export default function ImportAlbumPage() {
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
           Import Google Photos Album
         </h1>
-        <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">
+        <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">
           Scrapes a shared Google Photos link, uploads photos to Firebase Storage,
           and indexes them in Firestore — all from your browser.
         </p>
@@ -170,11 +170,11 @@ export default function ImportAlbumPage() {
 
       {/* Mode banner — shown after a job starts */}
       {mode === 'actions' && (
-        <div className="flex gap-3 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 p-4 text-sm text-blue-800 dark:text-blue-300">
+        <div className="flex gap-3 rounded-xl bg-blue-50 dark:bg-blue-900/20 p-4 text-sm text-blue-800 dark:text-blue-300">
           <Github className="shrink-0 mt-0.5" size={16} />
           <div>
             <strong>Running via GitHub Actions.</strong>{' '}
-            A runner is executing the import in the background — log updates appear below as they happen.
+            A runner is executing the import in the background. Log updates appear below as they happen.
             {jobId && (
               <a
                 href={`https://github.com/${process.env.NEXT_PUBLIC_GITHUB_OWNER ?? ''}/${process.env.NEXT_PUBLIC_GITHUB_REPO ?? ''}/actions`}
@@ -189,11 +189,11 @@ export default function ImportAlbumPage() {
       )}
 
       {/* Form */}
-      <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6">
+      <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl bg-white dark:bg-gray-900 p-6">
         {/* URL */}
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-            Google Photos URL <span className="text-cranberry">*</span>
+            Google Photos URL <span className="text-brand">*</span>
           </label>
           <Input
             type="url"
@@ -214,13 +214,13 @@ export default function ImportAlbumPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-              Title <span className="text-gray-400 font-normal">(auto-derived if blank)</span>
+              Title <span className="text-gray-600 dark:text-gray-400 font-normal">(auto-derived if blank)</span>
             </label>
             <Input value={form.title} onChange={(e) => handleTitleChange(e.target.value)} placeholder="Spring Gala 2026" disabled={isRunning} />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-              Slug <span className="text-gray-400 font-normal">(auto-derived from title)</span>
+              Slug <span className="text-gray-600 dark:text-gray-400 font-normal">(auto-derived from title)</span>
             </label>
             <Input value={form.slug} onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))} placeholder="spring-gala-2026" disabled={isRunning} />
           </div>
@@ -229,7 +229,7 @@ export default function ImportAlbumPage() {
         {/* Description */}
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-            Description <span className="text-gray-400 font-normal">(optional)</span>
+            Description <span className="text-gray-600 dark:text-gray-400 font-normal">(optional)</span>
           </label>
           <textarea
             value={form.description}
@@ -244,7 +244,7 @@ export default function ImportAlbumPage() {
         {/* Options row */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           <label className="flex items-center gap-2 cursor-pointer select-none">
-            <input type="checkbox" checked={form.isPublic} onChange={(e) => setForm((f) => ({ ...f, isPublic: e.target.checked }))} disabled={isRunning} className="h-4 w-4 rounded border-gray-300 dark:border-gray-600 text-cranberry accent-cranberry" />
+            <input type="checkbox" checked={form.isPublic} onChange={(e) => setForm((f) => ({ ...f, isPublic: e.target.checked }))} disabled={isRunning} className="h-4 w-4 rounded border-gray-300 dark:border-gray-600 text-brand accent-cranberry" />
             <span className="text-sm text-gray-700 dark:text-gray-300">Public album</span>
           </label>
           <div className="flex items-center gap-2">
@@ -252,7 +252,7 @@ export default function ImportAlbumPage() {
             <input type="number" min={0} max={20} value={form.previewCount} onChange={(e) => setForm((f) => ({ ...f, previewCount: Number(e.target.value) }))} disabled={isRunning} className="w-14 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2 py-1 text-sm text-center text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cranberry/40 disabled:opacity-60" />
           </div>
           <label className="flex items-center gap-2 cursor-pointer select-none">
-            <input type="checkbox" checked={form.dryRun} onChange={(e) => setForm((f) => ({ ...f, dryRun: e.target.checked }))} disabled={isRunning} className="h-4 w-4 rounded border-gray-300 dark:border-gray-600 text-cranberry accent-cranberry" />
+            <input type="checkbox" checked={form.dryRun} onChange={(e) => setForm((f) => ({ ...f, dryRun: e.target.checked }))} disabled={isRunning} className="h-4 w-4 rounded border-gray-300 dark:border-gray-600 text-brand accent-cranberry" />
             <span className="text-sm text-gray-700 dark:text-gray-300">Dry run (no uploads)</span>
           </label>
         </div>
@@ -260,12 +260,12 @@ export default function ImportAlbumPage() {
         {/* Featured photos */}
         <div className="flex flex-wrap items-center gap-4">
           <label className="flex items-center gap-2 cursor-pointer select-none">
-            <input type="checkbox" checked={form.featured} onChange={(e) => setForm((f) => ({ ...f, featured: e.target.checked }))} disabled={isRunning} className="h-4 w-4 rounded border-gray-300 dark:border-gray-600 text-cranberry accent-cranberry" />
+            <input type="checkbox" checked={form.featured} onChange={(e) => setForm((f) => ({ ...f, featured: e.target.checked }))} disabled={isRunning} className="h-4 w-4 rounded border-gray-300 dark:border-gray-600 text-brand accent-cranberry" />
             <span className="text-sm text-gray-700 dark:text-gray-300">Mark featured photos (homepage carousel)</span>
           </label>
           {form.featured && (
             <div className="flex items-center gap-2">
-              <span className="text-sm text-gray-500 dark:text-gray-400">Count:</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400">Count:</span>
               <input type="number" min={1} max={10} value={form.featuredCount} onChange={(e) => setForm((f) => ({ ...f, featuredCount: Number(e.target.value) }))} disabled={isRunning} className="w-14 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 px-2 py-1 text-sm text-center text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cranberry/40 disabled:opacity-60" />
             </div>
           )}
@@ -279,21 +279,21 @@ export default function ImportAlbumPage() {
           </Button>
 
           {status !== 'idle' && (
-            <button type="button" onClick={handleReset} className="text-sm text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 flex items-center gap-1">
+            <button type="button" onClick={handleReset} className="text-sm text-gray-600 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 flex items-center gap-1">
               <RotateCcw size={13} /> Reset
             </button>
           )}
 
-          {isRunning && <span className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400"><Spinner size="sm" /> {status === 'pending' ? 'Queued…' : 'Importing…'}</span>}
+          {isRunning && <span className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400"><Spinner size="sm" /> {status === 'pending' ? 'Queued…' : 'Importing…'}</span>}
           {status === 'success' && <span className="flex items-center gap-1.5 text-sm text-green-600 dark:text-green-400"><CheckCircle2 size={15} /> Done</span>}
-          {status === 'error'   && <span className="flex items-center gap-1.5 text-sm text-red-600 dark:text-red-400"><XCircle size={15} /> Failed — see log</span>}
+          {status === 'error'   && <span className="flex items-center gap-1.5 text-sm text-red-600 dark:text-red-400"><XCircle size={15} /> Failed, see log</span>}
         </div>
       </form>
 
       {/* Live log console */}
       {logText && (
         <div>
-          <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
+          <p className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-2">
             Import log
           </p>
           <pre

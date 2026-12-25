@@ -20,7 +20,7 @@ export default function DeleteEventDialog({ open, eventTitle, loading, onCancel,
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" onClick={onCancel} />
-      <div className="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 p-6 max-w-sm w-full animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative bg-white dark:bg-gray-900 rounded-2xl shadow-2xl p-6 max-w-sm w-full animate-in fade-in zoom-in-95 duration-200">
         <div className="flex items-center gap-3 mb-4">
           <div className="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
             <svg className="w-5 h-5 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -29,7 +29,7 @@ export default function DeleteEventDialog({ open, eventTitle, loading, onCancel,
           </div>
           <div>
             <h3 className="font-display font-semibold text-gray-900 dark:text-white">Delete Event</h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400">This action cannot be undone.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">This action cannot be undone.</p>
           </div>
         </div>
         <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">

@@ -18,20 +18,19 @@ interface TabsProps {
 
 export default function Tabs({ tabs, activeTab, onChange, className }: TabsProps) {
   return (
-    <div role="tablist" aria-orientation="horizontal" className={cn('flex gap-1 p-1 bg-gray-100 dark:bg-gray-800 rounded-xl overflow-x-auto scrollbar-thin -mx-1 px-1', className)}>
+    <div role="tablist" aria-orientation="horizontal" className={cn('flex gap-1 p-1 bg-gray-200/70 dark:bg-gray-800 rounded-xl w-fit max-w-full overflow-x-auto scrollbar-thin', className)}>
       {tabs.map((tab) => (
         <button
           key={tab.id}
           role="tab"
           id={`tab-${tab.id}`}
           aria-selected={activeTab === tab.id}
-          aria-controls={`tabpanel-${tab.id}`}
           tabIndex={activeTab === tab.id ? 0 : -1}
           onClick={() => onChange(tab.id)}
           className={cn(
             'flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 shrink-0 whitespace-nowrap',
             activeTab === tab.id
-              ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-700 dark:text-white'
+              ? 'bg-white text-gray-900 dark:bg-gray-700 dark:text-white'
               : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200'
           )}
         >

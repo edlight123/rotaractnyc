@@ -366,7 +366,7 @@ export default function PhoneInput({
         >
           <span className="text-base leading-none">{selectedCountry.flag}</span>
           <span className="text-gray-600 dark:text-gray-300">{dialCode}</span>
-          <svg aria-hidden="true" className={cn('w-3.5 h-3.5 text-gray-400 transition-transform', dropdownOpen && 'rotate-180')} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m6 9 6 6 6-6" /></svg>
+          <svg aria-hidden="true" className={cn('w-3.5 h-3.5 text-gray-600 dark:text-gray-400 transition-transform', dropdownOpen && 'rotate-180')} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m6 9 6 6 6-6" /></svg>
         </button>
 
         {/* Phone number input */}
@@ -388,7 +388,7 @@ export default function PhoneInput({
 
         {/* Dropdown */}
         {dropdownOpen && (
-          <div className="absolute top-full left-0 mt-1 w-72 max-h-80 overflow-auto bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg z-50">
+          <div className="absolute top-full left-0 mt-1 w-72 max-h-80 overflow-auto bg-white dark:bg-gray-900 rounded-xl shadow-lg z-50">
             {/* Search */}
             <div className="sticky top-0 bg-white dark:bg-gray-900 p-2 border-b border-gray-100 dark:border-gray-800">
               <input
@@ -404,7 +404,7 @@ export default function PhoneInput({
             {/* Curated list */}
             {filteredCurated.length > 0 && (
               <div>
-                <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-gray-400">
+                <div className="px-3 py-1.5 text-xs font-semibold text-gray-600 dark:text-gray-400">
                   Common
                 </div>
                 {filteredCurated.map((c) => (
@@ -419,7 +419,7 @@ export default function PhoneInput({
                   >
                     <span className="text-base">{c.flag}</span>
                     <span className="flex-1 text-left text-gray-900 dark:text-gray-100">{c.name}</span>
-                    <span className="text-gray-400 text-xs">{c.dial}</span>
+                    <span className="text-gray-600 dark:text-gray-400 text-xs">{c.dial}</span>
                   </button>
                 ))}
               </div>
@@ -430,7 +430,7 @@ export default function PhoneInput({
               <button
                 type="button"
                 onClick={() => setShowAll(true)}
-                className="w-full px-3 py-2.5 text-xs font-medium text-cranberry hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors border-t border-gray-100 dark:border-gray-800"
+                className="w-full px-3 py-2.5 text-xs font-medium text-brand hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors border-t border-gray-100 dark:border-gray-800"
               >
                 Show all countries ▾
               </button>
@@ -440,7 +440,7 @@ export default function PhoneInput({
             {(showAll || search) && filteredAll.length > 0 && (
               <div>
                 {!search && (
-                  <div className="px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-gray-400 border-t border-gray-100 dark:border-gray-800">
+                  <div className="px-3 py-1.5 text-xs font-semibold text-gray-600 dark:text-gray-400 border-t border-gray-100 dark:border-gray-800">
                     All Countries
                   </div>
                 )}
@@ -456,20 +456,20 @@ export default function PhoneInput({
                   >
                     <span className="text-base">{c.flag}</span>
                     <span className="flex-1 text-left text-gray-900 dark:text-gray-100">{c.name}</span>
-                    <span className="text-gray-400 text-xs">{c.dial}</span>
+                    <span className="text-gray-600 dark:text-gray-400 text-xs">{c.dial}</span>
                   </button>
                 ))}
               </div>
             )}
 
             {filteredCurated.length === 0 && filteredAll.length === 0 && (
-              <p className="px-3 py-4 text-sm text-gray-400 text-center">No countries found</p>
+              <p className="px-3 py-4 text-sm text-gray-600 dark:text-gray-400 text-center">No countries found</p>
             )}
           </div>
         )}
       </div>
       {error && <p className="mt-1.5 text-sm text-red-600 dark:text-red-400">{error}</p>}
-      {helperText && !error && <p className="mt-1.5 text-sm text-gray-500 dark:text-gray-400">{helperText}</p>}
+      {helperText && !error && <p className="mt-1.5 text-sm text-gray-600 dark:text-gray-400">{helperText}</p>}
     </div>
   );
 }

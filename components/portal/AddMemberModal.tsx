@@ -139,7 +139,7 @@ export default function AddMemberModal({ open, onClose, onCreated }: AddMemberMo
           <h3 className="text-lg font-bold text-gray-900 dark:text-white">
             {provisionWorkspace && canProvision ? 'Account Created!' : 'Invitation Sent!'}
           </h3>
-          <p className="text-sm text-gray-500 dark:text-gray-400 text-center max-w-xs">
+          <p className="text-sm text-gray-600 dark:text-gray-400 text-center max-w-xs">
             {provisionWorkspace && canProvision ? (
               <>We emailed sign-in details (new org email + temporary password) to <strong>{form.email}</strong>.</>
             ) : (
@@ -151,12 +151,12 @@ export default function AddMemberModal({ open, onClose, onCreated }: AddMemberMo
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
           <div className="flex-1 overflow-y-auto overscroll-contain min-h-0 px-6 py-5 space-y-4">
             {error && (
-              <div className="rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 px-4 py-3 text-sm text-red-700 dark:text-red-300">
+              <div className="rounded-xl bg-red-50 dark:bg-red-900/20 px-4 py-3 text-sm text-red-700 dark:text-red-300">
                 {error}
               </div>
             )}
 
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
               Enter the new member&apos;s basic info. They&apos;ll receive an invite email and complete the rest of their profile during onboarding.
             </p>
 
@@ -187,13 +187,13 @@ export default function AddMemberModal({ open, onClose, onCreated }: AddMemberMo
                     type="checkbox"
                     checked={provisionWorkspace}
                     onChange={(e) => setProvisionWorkspace(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 rounded border-gray-300 text-cranberry-600 focus:ring-cranberry-500"
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand focus:ring-cranberry-500"
                   />
                   <span>
                     <span className="block text-sm font-medium text-gray-900 dark:text-white">
                       Create a Workspace account
                     </span>
-                    <span className="block text-sm text-gray-500 dark:text-gray-400">
+                    <span className="block text-sm text-gray-600 dark:text-gray-400">
                       Provision an <strong>@{directory?.domain}</strong> email so they sign in with
                       their org account{directory?.slackInviteConfigured ? ' and join Slack' : ''}.
                     </span>
@@ -201,11 +201,11 @@ export default function AddMemberModal({ open, onClose, onCreated }: AddMemberMo
                 </label>
                 {provisionWorkspace && (
                   <div className="mt-3 rounded-lg bg-gray-50 dark:bg-gray-800/60 px-3 py-2">
-                    <span className="text-xs font-medium uppercase tracking-wide text-gray-400">New org email</span>
+                    <span className="text-xs font-medium text-gray-600 dark:text-gray-400">New org email</span>
                     <p className="text-sm font-mono font-semibold text-gray-900 dark:text-white">
                       {orgEmailPreview}
                     </p>
-                    <p className="mt-1 text-xs text-gray-400">
+                    <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
                       Final address is confirmed on creation (a number is appended if taken).
                     </p>
                   </div>

@@ -72,8 +72,8 @@ export default function PortalArticlesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">Articles</h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1">Read stories and updates from our community.</p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Articles</h1>
+          <p className="text-gray-600 dark:text-gray-400 mt-1">Read stories and updates from our community.</p>
         </div>
         <div className="flex items-center gap-3">
           <SearchInput value={search} onChange={setSearch} placeholder="Search articles..." className="sm:max-w-xs" />
@@ -133,7 +133,7 @@ export default function PortalArticlesPage() {
         <p className="text-sm text-gray-600 dark:text-gray-400 mb-1">
           Are you sure you want to delete <strong className="text-gray-900 dark:text-white">&quot;{deleteTarget?.title}&quot;</strong>?
         </p>
-        <p className="text-sm text-gray-500 dark:text-gray-500 mb-5">This action cannot be undone.</p>
+        <p className="text-sm text-gray-600 dark:text-gray-500 mb-5">This action cannot be undone.</p>
         <div className="flex gap-2">
           <Button variant="danger" className="flex-1" loading={deleting} onClick={confirmDelete}>Delete</Button>
           <Button variant="ghost" className="flex-1" onClick={() => setDeleteTarget(null)}>Cancel</Button>

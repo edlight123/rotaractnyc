@@ -61,7 +61,7 @@ export function FilterSelect({
       {icon && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-3 text-gray-400 dark:text-gray-500"
+          className="pointer-events-none absolute left-3 text-gray-600 dark:text-gray-400"
         >
           {icon}
         </span>
@@ -89,7 +89,7 @@ export function FilterSelect({
       </select>
       <ChevronDown
         aria-hidden="true"
-        className="pointer-events-none absolute right-2.5 w-4 h-4 text-gray-400"
+        className="pointer-events-none absolute right-2.5 w-4 h-4 text-gray-600 dark:text-gray-400"
       />
     </div>
   );
@@ -133,7 +133,7 @@ export function FilterChipRow({ children, onClearAll, className }: FilterChipRow
         <button
           type="button"
           onClick={onClearAll}
-          className="text-xs font-medium text-gray-500 hover:text-cranberry dark:text-gray-400 dark:hover:text-cranberry-400 underline-offset-2 hover:underline transition-colors"
+          className="text-xs font-medium text-gray-600 hover:text-cranberry dark:text-gray-400 dark:hover:text-cranberry-400 underline-offset-2 hover:underline transition-colors"
         >
           Clear all
         </button>

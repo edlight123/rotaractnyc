@@ -229,11 +229,11 @@ export default function EventCheckinPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h1 className="text-3xl font-display font-bold text-gray-900 dark:text-white">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
               You&apos;re checked in!
             </h1>
             {result.ticketNumber && (
-              <p className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-sm font-semibold">
+              <p className="inline-flex items-center gap-1.5 text-green-700 dark:text-green-300 text-sm font-semibold">
                 Ticket #{result.ticketNumber}
               </p>
             )}
@@ -241,7 +241,7 @@ export default function EventCheckinPage() {
               <p className="text-lg text-gray-700 dark:text-gray-300">{result.eventName}</p>
             )}
             {formattedTime && (
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Checked in at {formattedTime}
               </p>
             )}
@@ -271,7 +271,7 @@ export default function EventCheckinPage() {
                 />
               </svg>
             </div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
               {result.ticketNumber
                 ? `Ticket #${result.ticketNumber} was already scanned`
                 : 'You\'ve already checked in'}
@@ -280,7 +280,7 @@ export default function EventCheckinPage() {
               <p className="text-lg text-gray-700 dark:text-gray-300">{result.eventName}</p>
             )}
             {formattedTime && (
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 Originally checked in at {formattedTime}
               </p>
             )}
@@ -310,7 +310,7 @@ export default function EventCheckinPage() {
                 />
               </svg>
             </div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
               This check-in link has expired
             </h1>
             <p className="text-gray-600 dark:text-gray-400">
@@ -342,7 +342,7 @@ export default function EventCheckinPage() {
                 />
               </svg>
             </div>
-            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
               Check-in failed
             </h1>
             <p className="text-red-600 dark:text-red-400">{errorMsg}</p>

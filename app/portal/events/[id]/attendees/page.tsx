@@ -181,7 +181,7 @@ export default function EventAttendeesPage() {
       // Roll back to the pre-click snapshot.
       setPurchasers(snapshot);
       setSummary((sm) => (sm ? { ...sm, checkedInCount: countCheckedIn(snapshot) } : sm));
-      toast(err?.message || 'Check-in failed — please try again', 'error');
+      toast(err?.message || 'Check-in failed. Please try again', 'error');
     } finally {
       setCheckingIn((s) => {
         const n = new Set(s);
@@ -231,7 +231,7 @@ export default function EventAttendeesPage() {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      toast('CSV downloaded — opens in Excel');
+      toast('CSV downloaded. Opens in Excel');
     } catch (err: any) {
       toast(err?.message || 'CSV export failed', 'error');
     } finally {
@@ -316,7 +316,7 @@ export default function EventAttendeesPage() {
   if (!event) {
     return (
       <div className="text-center py-20">
-        <p className="text-gray-500 mb-4">Event not found.</p>
+        <p className="text-gray-600 dark:text-gray-400 mb-4">Event not found.</p>
         <Button variant="secondary" onClick={() => router.push('/portal/events')}>
           Back to Events
         </Button>
@@ -329,7 +329,7 @@ export default function EventAttendeesPage() {
       {/* Back */}
       <button
         onClick={() => router.push(`/portal/events/${id}`)}
-        className="group text-sm text-gray-500 hover:text-cranberry transition-colors flex items-center gap-1.5"
+        className="group text-sm text-gray-600 dark:text-gray-400 hover:text-cranberry transition-colors flex items-center gap-1.5"
       >
         <svg
           aria-hidden="true"
@@ -348,16 +348,16 @@ export default function EventAttendeesPage() {
       <div className="p-card p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-cranberry mb-1.5">
+            <p className="text-xs font-bold text-brand mb-1.5">
               Attendee Roster
             </p>
-            <h1 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 dark:text-white leading-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white leading-tight">
               {event.title}
             </h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1.5">
+            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1.5">
               {formatDate(event.date)}
-              {event.time ? ` · ${event.time}` : ''}
-              {event.location ? ` · ${event.location}` : ''}
+              {event.time ? `, ${event.time}` : ''}
+              {event.location ? `, ${event.location}` : ''}
             </p>
           </div>
 
@@ -451,7 +451,7 @@ export default function EventAttendeesPage() {
         <div className="grid gap-3 md:grid-cols-[1fr_auto_auto_auto]">
           <div className="relative">
             <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 dark:text-gray-400"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -499,7 +499,7 @@ export default function EventAttendeesPage() {
             ]}
           />
         </div>
-        <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
+        <p className="text-xs text-gray-600 dark:text-gray-400 mt-3">
           Showing <strong className="text-gray-900 dark:text-white">{filtered.length}</strong> of{' '}
           {purchasers.length} attendees. Search a name and tap{' '}
           <strong className="text-gray-900 dark:text-white">Check in</strong> to mark attendance, or use{' '}
@@ -521,9 +521,9 @@ export default function EventAttendeesPage() {
             />
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 dark:bg-gray-800/60 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">
+              <thead className="bg-gray-50 dark:bg-gray-800/60 text-xs text-gray-600 dark:text-gray-400">
                 <tr>
                   <th className="text-left font-semibold px-4 py-3">#</th>
                   <th className="text-left font-semibold px-4 py-3">Attendee</th>
@@ -542,20 +542,20 @@ export default function EventAttendeesPage() {
                   const isPending = p.paymentStatus === 'pending' || p.paymentStatus === 'pending_offline';
                   return (
                     <tr key={p.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/40">
-                      <td className="px-4 py-3 text-gray-400 tabular-nums">{i + 1}</td>
+                      <td className="px-4 py-3 text-gray-600 dark:text-gray-400 tabular-nums">{i + 1}</td>
                       <td className="px-4 py-3">
                         <p className="font-medium text-gray-900 dark:text-white">{p.name}</p>
                         {tierLabel(p.tierId) && (
-                          <p className="text-xs text-gray-500 dark:text-gray-400">
+                          <p className="text-xs text-gray-600 dark:text-gray-400">
                             {tierLabel(p.tierId)}
                           </p>
                         )}
                       </td>
                       <td className="px-4 py-3">
                         <span
-                          className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${
+                          className={`text-xs font-bold px-2 py-0.5 rounded-md ${
                             p.kind === 'member'
-                              ? 'text-cranberry bg-cranberry-50 dark:bg-cranberry-900/20'
+                              ? 'text-brand bg-cranberry-50 dark:bg-cranberry-900/20'
                               : 'text-azure-700 bg-azure-50 dark:bg-azure-900/20'
                           }`}
                         >
@@ -565,7 +565,7 @@ export default function EventAttendeesPage() {
                       <td className="px-4 py-3 text-gray-600 dark:text-gray-300">
                         <p className="truncate max-w-[220px]">{p.email || '—'}</p>
                         {p.phone && (
-                          <p className="text-xs text-gray-500 dark:text-gray-400">{p.phone}</p>
+                          <p className="text-xs text-gray-600 dark:text-gray-400">{p.phone}</p>
                         )}
                       </td>
                       <td className="px-4 py-3 text-right tabular-nums text-gray-700 dark:text-gray-300">
@@ -577,21 +577,21 @@ export default function EventAttendeesPage() {
                       <td className="px-4 py-3">
                         <div className="flex items-center justify-center gap-1.5 flex-wrap">
                           {isPaid ? (
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 px-2 py-0.5 rounded-full">
+                            <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 ">
                               Paid
                             </span>
                           ) : isPending ? (
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 rounded-full">
+                            <span className="text-xs font-bold text-amber-700 dark:text-amber-400 ">
                               Pending
                             </span>
                           ) : (
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-2 py-0.5 rounded-full">
+                            <span className="text-xs font-bold text-blue-700 dark:text-blue-400 ">
                               Free
                             </span>
                           )}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-400">
+                      <td className="px-4 py-3 text-xs text-gray-600 dark:text-gray-400">
                         {p.createdAt ? new Date(p.createdAt).toLocaleDateString() : '—'}
                       </td>
                       <td className="px-4 py-3 text-center">
@@ -628,11 +628,11 @@ function Stat({
     accent === 'green'
       ? 'text-emerald-600 dark:text-emerald-400'
       : accent === 'cranberry'
-      ? 'text-cranberry'
+      ? 'text-brand'
       : 'text-gray-900 dark:text-white';
   return (
     <div className="bg-gray-50 dark:bg-gray-800/60 rounded-xl p-3 border border-gray-100 dark:border-gray-700/60">
-      <p className="text-[10px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+      <p className="text-xs font-bold text-gray-600 dark:text-gray-400">
         {label}
       </p>
       <p className={`text-xl font-display font-bold mt-0.5 ${color}`}>{value}</p>
@@ -692,8 +692,8 @@ function CheckInButton({
       title={
         checkedIn
           ? time
-            ? `Checked in at ${time} · tap to undo`
-            : 'Checked in · tap to undo'
+            ? `Checked in at ${time}, tap to undo`
+            : 'Checked in, tap to undo'
           : 'Tap to check in'
       }
       className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 disabled:cursor-wait ${
@@ -717,7 +717,7 @@ function CheckInButton({
         </svg>
       )}
       <span className="whitespace-nowrap">
-        {busy ? 'Saving…' : checkedIn ? (time ? `In · ${time}` : 'Checked in') : 'Check in'}
+        {busy ? 'Saving…' : checkedIn ? (time ? `In, ${time}` : 'Checked in') : 'Check in'}
       </span>
     </button>
   );

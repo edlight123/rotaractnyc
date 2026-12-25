@@ -102,7 +102,7 @@ export default function MemberBadges({ memberId, compact = false }: MemberBadges
 
   if (error || !data) {
     return (
-      <p className="text-sm text-gray-500 dark:text-gray-400 py-2">
+      <p className="text-sm text-gray-600 dark:text-gray-400 py-2">
         Unable to load badges.
       </p>
     );
@@ -123,7 +123,7 @@ export default function MemberBadges({ memberId, compact = false }: MemberBadges
         {earnedBadges.map((badge) => (
           <span
             key={badge.id}
-            title={`${badge.name} — ${badge.description}`}
+            title={`${badge.name}, ${badge.description}`}
             className="relative cursor-default text-lg leading-none select-none rounded-full"
             style={{ filter: `drop-shadow(0 0 4px ${TIER_COLORS[badge.tier]})` }}
           >
@@ -147,7 +147,7 @@ export default function MemberBadges({ memberId, compact = false }: MemberBadges
     <div className="space-y-6">
       {grouped.map((group) => (
         <section key={group.category}>
-          <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-3">
+          <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-3">
             {group.label}
           </h3>
 
@@ -183,7 +183,7 @@ export default function MemberBadges({ memberId, compact = false }: MemberBadges
                     className={`text-sm font-semibold ${
                       isEarned
                         ? 'text-gray-900 dark:text-white'
-                        : 'text-gray-400 dark:text-gray-500'
+                        : 'text-gray-600 dark:text-gray-400'
                     }`}
                   >
                     {badge.name}
@@ -193,7 +193,7 @@ export default function MemberBadges({ memberId, compact = false }: MemberBadges
                   <p
                     className={`text-xs mt-0.5 ${
                       isEarned
-                        ? 'text-gray-500 dark:text-gray-400'
+                        ? 'text-gray-600 dark:text-gray-400'
                         : 'text-gray-300 dark:text-gray-600'
                     }`}
                   >
@@ -202,7 +202,7 @@ export default function MemberBadges({ memberId, compact = false }: MemberBadges
 
                   {/* Earned date */}
                   {isEarned && earnedAt && (
-                    <p className="text-[10px] mt-2 text-gray-400 dark:text-gray-500">
+                    <p className="text-xs mt-2 text-gray-600 dark:text-gray-400">
                       Earned{' '}
                       {new Date(earnedAt).toLocaleDateString('en-US', {
                         month: 'short',
@@ -228,7 +228,7 @@ export default function MemberBadges({ memberId, compact = false }: MemberBadges
       ))}
 
       {/* Summary */}
-      <p className="text-xs text-gray-400 dark:text-gray-500 text-center pt-2">
+      <p className="text-xs text-gray-600 dark:text-gray-400 text-center pt-2">
         {earned.length} of {available.length} badges earned
       </p>
     </div>

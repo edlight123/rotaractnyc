@@ -91,7 +91,7 @@ export default function CompleteProfilePage() {
         occupation: value('occupation').trim(),
         ...(photoURL && { photoURL }),
       });
-      toast('Thanks — your profile is complete.');
+      toast('Your profile is complete. Thank you.');
       // A hard navigation, not router.push. The auth context fetches the
       // member once per auth change rather than subscribing, so a client-side
       // push would land on the dashboard holding the pre-save record — and
@@ -146,9 +146,9 @@ export default function CompleteProfilePage() {
         {missing.includes('photoURL') && (
           <div>
             <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-              {PROFILE_FIELD_LABELS.photoURL} <span className="text-cranberry">*</span>
+              {PROFILE_FIELD_LABELS.photoURL} <span className="text-brand">*</span>
             </p>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
               {PROFILE_FIELD_PROMPTS.photoURL}
             </p>
             <div className="mt-3 flex items-center gap-4">

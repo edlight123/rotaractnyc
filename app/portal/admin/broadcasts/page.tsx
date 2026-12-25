@@ -267,7 +267,7 @@ export default function AdminBroadcastsPage() {
             </svg>
           </div>
           <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">Access Denied</h2>
-          <p className="text-gray-500 dark:text-gray-400 text-sm">You need a board, president, or treasurer role to send broadcasts.</p>
+          <p className="text-gray-600 dark:text-gray-400 text-sm">You need a board, president, or treasurer role to send broadcasts.</p>
         </div>
       </div>
     );
@@ -284,14 +284,14 @@ export default function AdminBroadcastsPage() {
     <div className="max-w-5xl mx-auto space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">Email Broadcasts</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Email Broadcasts</h1>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
           Send email announcements to members and newsletter subscribers. Members who have opted out of announcements are excluded, and every subscriber email carries an unsubscribe link.
         </p>
       </div>
 
       {/* ── Compose Section ── */}
-      <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 space-y-5">
+      <div className="rounded-2xl bg-white dark:bg-gray-900 p-6 space-y-5">
         <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white">Compose Broadcast</h2>
 
         {/* Subject */}
@@ -304,7 +304,7 @@ export default function AdminBroadcastsPage() {
             type="text"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            placeholder="e.g. Upcoming Service Project — April 15"
+            placeholder="e.g. Upcoming Service Project, April 15"
             className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-cranberry-500 focus:border-transparent transition"
           />
         </div>
@@ -312,7 +312,7 @@ export default function AdminBroadcastsPage() {
         {/* Event to announce */}
         <div>
           <label htmlFor="broadcast-event" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Announce an event <span className="font-normal text-gray-400">(optional)</span>
+            Announce an event <span className="font-normal text-gray-600 dark:text-gray-400">(optional)</span>
           </label>
           <select
             id="broadcast-event"
@@ -320,14 +320,14 @@ export default function AdminBroadcastsPage() {
             onChange={(e) => handleEventChange(e.target.value)}
             className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm text-gray-900 dark:text-white focus:ring-2 focus:ring-cranberry-500 focus:border-transparent transition"
           >
-            <option value="">No event — just a message</option>
+            <option value="">No event, just a message</option>
             {events.map((ev) => (
               <option key={ev.id} value={ev.id}>
-                {formatEventDate(ev.date)} — {ev.title}{ev.isPublic ? '' : ' (members only)'}
+                {formatEventDate(ev.date)}, {ev.title}{ev.isPublic ? '' : ' (members only)'}
               </option>
             ))}
           </select>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
             Adds an event card with the date, venue and an RSVP button below your message.
             Subscribers get the public event page and only see the venue if it’s public.
           </p>
@@ -346,7 +346,7 @@ export default function AdminBroadcastsPage() {
             placeholder="Write your message here… Use **bold** for emphasis."
             className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-cranberry-500 focus:border-transparent transition resize-y"
           />
-          <p className="text-xs text-gray-400 mt-1">Supports **bold** text. Newlines are preserved.</p>
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">Supports **bold** text. Newlines are preserved.</p>
         </div>
 
         {/* Segment selector */}
@@ -371,7 +371,7 @@ export default function AdminBroadcastsPage() {
                   className="sr-only"
                 />
                 <span className="text-sm font-semibold text-gray-900 dark:text-white">{opt.label}</span>
-                <span className="text-xs text-gray-500 dark:text-gray-400">{opt.description}</span>
+                <span className="text-xs text-gray-600 dark:text-gray-400">{opt.description}</span>
               </label>
             ))}
           </div>
@@ -384,7 +384,7 @@ export default function AdminBroadcastsPage() {
               Select Committee
             </label>
             {committeesLoading ? (
-              <div className="flex items-center gap-2 text-sm text-gray-500">
+              <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                 <Spinner size="sm" /> Loading committees…
               </div>
             ) : (
@@ -448,18 +448,18 @@ export default function AdminBroadcastsPage() {
               <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white">Email Preview</h3>
               <button
                 onClick={() => setShowPreview(false)}
-                className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition"
+                className="text-gray-600 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition"
               >
                 ✕
               </button>
             </div>
             <div className="p-6 space-y-4">
               <div>
-                <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Subject</span>
+                <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">Subject</span>
                 <p className="text-sm font-semibold text-gray-900 dark:text-white mt-1">{subject}</p>
               </div>
               <div>
-                <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Audience</span>
+                <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">Audience</span>
                 <p className="text-sm text-gray-700 dark:text-gray-300 mt-1">
                   <Badge variant={SEGMENT_BADGE_VARIANT[segment]}>{segmentLabel}</Badge>
                 </p>
@@ -481,8 +481,8 @@ export default function AdminBroadcastsPage() {
                   <div className="bg-white px-6 pb-6">
                     <div className="rounded-lg border border-gray-200 p-4">
                       <p className="font-bold text-[#9B1B30]">{selectedEvent.title}</p>
-                      <p className="text-sm text-gray-700 mt-2">📅 {formatEventDate(selectedEvent.date)}{selectedEvent.time ? ` at ${selectedEvent.time}` : ''}</p>
-                      <p className="text-sm text-gray-700">📍 {selectedEvent.location || '—'}</p>
+                      <p className="text-sm text-gray-700 mt-2">{formatEventDate(selectedEvent.date)}{selectedEvent.time ? ` at ${selectedEvent.time}` : ''}</p>
+                      <p className="text-sm text-gray-700">{selectedEvent.location || '—'}</p>
                     </div>
                     <div className="text-center mt-3">
                       <span className="inline-block rounded-lg bg-[#9B1B30] px-5 py-2 text-sm font-semibold text-white">View Event &amp; RSVP</span>
@@ -490,9 +490,9 @@ export default function AdminBroadcastsPage() {
                   </div>
                 )}
                 {/* Footer */}
-                <div className="border-t border-gray-200 bg-gray-50 px-6 py-4 text-center text-xs text-gray-400">
+                <div className="border-t border-gray-200 bg-gray-50 px-6 py-4 text-center text-xs text-gray-600 dark:text-gray-400">
                   Rotaract Club of New York at the United Nations ·{' '}
-                  <span className="text-cranberry underline">
+                  <span className="text-brand underline">
                     {segment === 'subscribers' ? 'Unsubscribe' : 'Manage notification preferences'}
                   </span>
                 </div>
@@ -510,13 +510,13 @@ export default function AdminBroadcastsPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-12 h-12 mx-auto rounded-2xl bg-cranberry-50 dark:bg-cranberry-900/20 flex items-center justify-center">
-              <svg aria-hidden="true" className="w-6 h-6 text-cranberry" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg aria-hidden="true" className="w-6 h-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
             </div>
             <div className="text-center">
               <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white">Send Broadcast?</h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
+              <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
                 Are you sure you want to send <strong>&quot;{subject}&quot;</strong> to <Badge variant={SEGMENT_BADGE_VARIANT[segment]}>{segmentLabel}</Badge>?
                 This action cannot be undone.
               </p>
@@ -534,25 +534,25 @@ export default function AdminBroadcastsPage() {
       )}
 
       {/* ── Sent History Section ── */}
-      <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 space-y-4">
+      <div className="rounded-2xl bg-white dark:bg-gray-900 p-6 space-y-4">
         <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white">Sent History</h2>
 
         {historyLoading ? (
           <TableSkeleton />
         ) : broadcasts.length === 0 ? (
-          <p className="text-sm text-gray-500 dark:text-gray-400 py-6 text-center">
+          <p className="text-sm text-gray-600 dark:text-gray-400 py-6 text-center">
             No broadcasts sent yet. Compose your first one above!
           </p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-gray-200 dark:border-gray-800 text-left">
-                  <th className="pb-3 pr-4 font-medium text-gray-500 dark:text-gray-400">Subject</th>
-                  <th className="pb-3 pr-4 font-medium text-gray-500 dark:text-gray-400">Segment</th>
-                  <th className="pb-3 pr-4 font-medium text-gray-500 dark:text-gray-400 text-right">Recipients</th>
-                  <th className="pb-3 pr-4 font-medium text-gray-500 dark:text-gray-400">Sent By</th>
-                  <th className="pb-3 font-medium text-gray-500 dark:text-gray-400">Date</th>
+                  <th className="pb-3 pr-4 font-medium text-gray-600 dark:text-gray-400">Subject</th>
+                  <th className="pb-3 pr-4 font-medium text-gray-600 dark:text-gray-400">Segment</th>
+                  <th className="pb-3 pr-4 font-medium text-gray-600 dark:text-gray-400 text-right">Recipients</th>
+                  <th className="pb-3 pr-4 font-medium text-gray-600 dark:text-gray-400">Sent By</th>
+                  <th className="pb-3 font-medium text-gray-600 dark:text-gray-400">Date</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -561,7 +561,7 @@ export default function AdminBroadcastsPage() {
                     <td className="py-3 pr-4 font-medium text-gray-900 dark:text-white max-w-xs truncate">
                       {b.subject}
                       {b.eventTitle && (
-                        <span className="block text-xs font-normal text-gray-400 truncate">📅 {b.eventTitle}</span>
+                        <span className="block text-xs font-normal text-gray-600 dark:text-gray-400 truncate">{b.eventTitle}</span>
                       )}
                     </td>
                     <td className="py-3 pr-4">
@@ -575,7 +575,7 @@ export default function AdminBroadcastsPage() {
                     <td className="py-3 pr-4 text-gray-700 dark:text-gray-300">
                       {b.sentByName}
                     </td>
-                    <td className="py-3 text-gray-500 dark:text-gray-400 whitespace-nowrap">
+                    <td className="py-3 text-gray-600 dark:text-gray-400 whitespace-nowrap">
                       {b.sentAt ? formatDate(b.sentAt) : '—'}
                     </td>
                   </tr>

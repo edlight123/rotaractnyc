@@ -142,15 +142,15 @@ export default function AnnouncementsPage() {
   return (
     <div className="max-w-3xl mx-auto space-y-6 pb-12">
       <div className="flex items-center gap-3">
-        <MegaphoneIcon className="w-7 h-7 text-cranberry flex-shrink-0" />
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Announcements</h1>
+        <MegaphoneIcon className="w-7 h-7 text-brand flex-shrink-0" />
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">Announcements</h1>
       </div>
 
       {/* Compose form — board/admin only */}
       {isBoard && (
         <form
           onSubmit={handlePost}
-          className="rounded-2xl border border-gray-200/60 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 space-y-4 shadow-sm"
+          className="rounded-2xl bg-white dark:bg-gray-900 p-5 space-y-4 "
         >
           <h2 className="text-base font-semibold text-gray-900 dark:text-white">Post Announcement</h2>
 
@@ -226,12 +226,12 @@ export default function AnnouncementsPage() {
       {/* List */}
       {loading ? (
         <div className="flex justify-center py-16">
-          <Spinner className="w-8 h-8 text-cranberry" />
+          <Spinner className="w-8 h-8 text-brand" />
         </div>
       ) : error ? (
         <p className="text-center text-red-500 dark:text-red-400 py-10">{error}</p>
       ) : announcements.length === 0 ? (
-        <div className="flex flex-col items-center gap-4 py-20 text-gray-400 dark:text-gray-600">
+        <div className="flex flex-col items-center gap-4 py-20 text-gray-600 dark:text-gray-400">
           <MegaphoneIcon className="w-16 h-16 opacity-40" />
           <p className="text-lg font-medium">No announcements yet</p>
           {isBoard && (
@@ -243,18 +243,18 @@ export default function AnnouncementsPage() {
           {announcements.map((a) => (
             <li
               key={a.id}
-              className="rounded-2xl border border-gray-200/60 dark:border-gray-800 bg-white dark:bg-gray-900 p-5 shadow-sm"
+              className="rounded-2xl bg-white dark:bg-gray-900 p-5 "
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     {a.pinned && (
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold bg-cranberry/10 text-cranberry rounded-full px-2 py-0.5">
-                        📌 Pinned
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand ">
+                        Pinned
                       </span>
                     )}
                     {a.audience && a.audience !== 'all' && (
-                      <span className="inline-flex items-center text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-full px-2 py-0.5 capitalize">
+                      <span className="inline-flex items-center text-xs font-medium text-gray-600 dark:text-gray-400 capitalize">
                         {a.audience}
                       </span>
                     )}
@@ -265,8 +265,8 @@ export default function AnnouncementsPage() {
                   <p className="mt-1 text-sm text-gray-600 dark:text-gray-400 whitespace-pre-wrap break-words">
                     {a.body}
                   </p>
-                  <p className="mt-2 text-xs text-gray-400 dark:text-gray-600">
-                    {a.createdByName} · {formatDate(a.createdAt)}
+                  <p className="mt-2 text-xs text-gray-600 dark:text-gray-400">
+                    {a.createdByName}, {formatDate(a.createdAt)}
                   </p>
                 </div>
 
@@ -274,7 +274,7 @@ export default function AnnouncementsPage() {
                   <button
                     onClick={() => handleDelete(a.id)}
                     aria-label="Delete announcement"
-                    className="flex-shrink-0 p-2 min-h-[36px] min-w-[36px] text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30"
+                    className="flex-shrink-0 p-2 min-h-[36px] min-w-[36px] text-gray-600 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30"
                   >
                     <TrashIcon className="w-4 h-4" />
                   </button>

@@ -34,7 +34,6 @@ const permissionsTable = [
 interface GuideSection {
   id: string;
   title: string;
-  icon: string;
   content: React.ReactNode;
 }
 
@@ -42,11 +41,10 @@ const sections: GuideSection[] = [
   {
     id: 'roles',
     title: 'Admin Roles & Permissions',
-    icon: '🛡️',
     content: (
       <div className="space-y-4">
         <p>The portal uses <strong>role-based access control</strong>. Here&rsquo;s who can do what:</p>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
           <table className="guide-table">
             <thead>
               <tr>
@@ -61,23 +59,22 @@ const sections: GuideSection[] = [
               {permissionsTable.map((row) => (
                 <tr key={row.feature}>
                   <td className="font-medium">{row.feature}</td>
-                  <td className="text-center">{row.member ? '✅' : '❌'}</td>
-                  <td className="text-center">{row.board ? '✅' : '❌'}</td>
-                  <td className="text-center">{row.treasurer ? '✅' : '❌'}</td>
-                  <td className="text-center">{row.president ? '✅' : '❌'}</td>
+                  <td className="text-center">{row.member ? 'Yes' : 'No'}</td>
+                  <td className="text-center">{row.board ? 'Yes' : 'No'}</td>
+                  <td className="text-center">{row.treasurer ? 'Yes' : 'No'}</td>
+                  <td className="text-center">{row.president ? 'Yes' : 'No'}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <Tip>Be careful when granting <strong>board</strong> or <strong>president</strong> roles — they provide significant admin access.</Tip>
+        <Tip>Be careful when granting <strong>board</strong> or <strong>president</strong> roles. They provide significant admin access.</Tip>
       </div>
     ),
   },
   {
     id: 'members',
     title: 'Member Management',
-    icon: '👥',
     content: (
       <div className="space-y-4">
         <p><strong>Path:</strong> Portal → Directory</p>
@@ -92,7 +89,7 @@ const sections: GuideSection[] = [
           <ol className="list-decimal ml-5 space-y-1">
             <li>Go to <strong>Portal → Directory</strong></li>
             <li>Click <strong>&ldquo;Add Member&rdquo;</strong> or <strong>&ldquo;Import&rdquo;</strong></li>
-            <li>Enter their email & name — when they sign in with that Google account, they&rsquo;re auto-approved</li>
+            <li>Enter their email & name. When they sign in with that Google account, they&rsquo;re auto-approved</li>
           </ol>
         </Card>
         <Card title="Editing Profiles">
@@ -104,13 +101,12 @@ const sections: GuideSection[] = [
   {
     id: 'events',
     title: 'Event Management',
-    icon: '📅',
     content: (
       <div className="space-y-4">
         <p><strong>Path:</strong> Portal → Events</p>
         <Card title="Creating an Event">
           <p>Click <strong>&ldquo;Create Event&rdquo;</strong> and fill in:</p>
-          <div className="overflow-x-auto mt-2">
+          <div className="overflow-x-auto mt-2" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
             <table className="guide-table text-sm">
               <thead><tr><th>Field</th><th>Description</th></tr></thead>
               <tbody>
@@ -142,7 +138,6 @@ const sections: GuideSection[] = [
   {
     id: 'dues',
     title: 'Dues & Payment Management',
-    icon: '💳',
     content: (
       <div className="space-y-4">
         <p><strong>Path:</strong> Portal → Dues & Billing → <strong>Manage</strong> tab (treasurer / president)</p>
@@ -150,11 +145,11 @@ const sections: GuideSection[] = [
           <ol className="list-decimal ml-5 space-y-1">
             <li>Go to the <strong>Manage</strong> tab, click <strong>&ldquo;New Cycle&rdquo;</strong></li>
             <li>Enter cycle name (e.g., &ldquo;2025–2026&rdquo;), dates, professional ($90) and student ($70) amounts, and grace period</li>
-            <li>Click <strong>Create</strong> — dues records are auto-generated for all active members</li>
+            <li>Click <strong>Create</strong>: dues records are auto-generated for all active members</li>
           </ol>
         </Card>
         <Card title="Approving Offline Payments">
-          <p>Members can pay via Zelle/Venmo/CashApp and upload proof. You&rsquo;ll see <span className="badge-amber">Pending Offline</span> — click <strong>&ldquo;Approve&rdquo;</strong> to confirm.</p>
+          <p>Members can pay via Zelle/Venmo/CashApp and upload proof. You&rsquo;ll see <span className="badge-amber">Pending Offline</span>. Click <strong>&ldquo;Approve&rdquo;</strong> to confirm.</p>
         </Card>
         <Card title="Waiving Dues">
           <p>Find the member in the Manage table → click <strong>&ldquo;Waive&rdquo;</strong> for financial hardship or other reasons.</p>
@@ -166,7 +161,6 @@ const sections: GuideSection[] = [
   {
     id: 'service-hours',
     title: 'Service Hours Review',
-    icon: '⏱️',
     content: (
       <div className="space-y-4">
         <p><strong>Path:</strong> Portal → Service Hours → <strong>Review</strong> tab</p>
@@ -175,7 +169,7 @@ const sections: GuideSection[] = [
             <li>Members submit hours after volunteering</li>
             <li>Pending hours appear in your <strong>Review</strong> tab</li>
             <li>Review: member name, event, hours claimed, description</li>
-            <li>Click <strong>✅ Approve</strong> or <strong>❌ Reject</strong></li>
+            <li>Click <strong>Approve</strong> or <strong>Reject</strong></li>
           </ol>
         </Card>
         <Tip>Review hours within a week of each event. Cross-reference with check-in records if hours seem unusual.</Tip>
@@ -185,7 +179,6 @@ const sections: GuideSection[] = [
   {
     id: 'forms',
     title: 'Forms & Surveys',
-    icon: '📝',
     content: (
       <div className="space-y-4">
         <p><strong>Path:</strong> Portal → Forms & Surveys</p>
@@ -205,9 +198,9 @@ const sections: GuideSection[] = [
         </Card>
         <Card title="Settings & Publishing">
           <ul className="list-disc ml-5 space-y-1">
-            <li><strong>Require Login</strong> — only signed-in members can submit; auto-fills name/email</li>
-            <li><strong>Accept Responses</strong> — toggle to open/close the form</li>
-            <li><strong>Max Responses</strong> — auto-close after a limit</li>
+            <li><strong>Require Login</strong>: only signed-in members can submit; auto-fills name/email</li>
+            <li><strong>Accept Responses</strong>: toggle to open/close the form</li>
+            <li><strong>Max Responses</strong>: auto-close after a limit</li>
             <li>Set status to <strong>Published</strong> to make the form live</li>
             <li>Share the URL: <code className="text-xs bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded">rotaractnyc.org/f/your-slug</code></li>
           </ul>
@@ -221,7 +214,6 @@ const sections: GuideSection[] = [
   {
     id: 'articles',
     title: 'Articles & Content',
-    icon: '📰',
     content: (
       <div className="space-y-4">
         <p><strong>Path:</strong> Portal → Articles</p>
@@ -240,7 +232,6 @@ const sections: GuideSection[] = [
   {
     id: 'documents',
     title: 'Document Management',
-    icon: '📁',
     content: (
       <div className="space-y-4">
         <p><strong>Path:</strong> Portal → Documents</p>
@@ -257,7 +248,6 @@ const sections: GuideSection[] = [
   {
     id: 'committees',
     title: 'Committee Management',
-    icon: '🏛️',
     content: (
       <div className="space-y-4">
         <p><strong>Path:</strong> Portal → Committees</p>
@@ -275,7 +265,6 @@ const sections: GuideSection[] = [
   {
     id: 'broadcasts',
     title: 'Email Broadcasts',
-    icon: '📡',
     content: (
       <div className="space-y-4">
         <p><strong>Path:</strong> Portal → Admin → Broadcasts</p>
@@ -294,17 +283,16 @@ const sections: GuideSection[] = [
   {
     id: 'analytics',
     title: 'Analytics & Reports',
-    icon: '📊',
     content: (
       <div className="space-y-4">
         <p><strong>Path:</strong> Portal → Admin → Analytics / Reports</p>
         <Card title="Analytics Dashboard">
           <ul className="list-disc ml-5 space-y-1">
-            <li><strong>Member Growth</strong> — sign-ups over time</li>
-            <li><strong>Event Attendance</strong> — RSVPs vs check-ins</li>
-            <li><strong>Dues Collection</strong> — paid/unpaid/waived breakdown</li>
-            <li><strong>Service Hours</strong> — total hours and leaderboard</li>
-            <li><strong>Engagement Score</strong> — composite member activity</li>
+            <li><strong>Member Growth</strong>: sign-ups over time</li>
+            <li><strong>Event Attendance</strong>: RSVPs vs check-ins</li>
+            <li><strong>Dues Collection</strong>: paid/unpaid/waived breakdown</li>
+            <li><strong>Service Hours</strong>: total hours and leaderboard</li>
+            <li><strong>Engagement Score</strong>: composite member activity</li>
           </ul>
         </Card>
         <Card title="Reports & Export">
@@ -316,16 +304,15 @@ const sections: GuideSection[] = [
   {
     id: 'site-settings',
     title: 'Site Settings',
-    icon: '⚙️',
     content: (
       <div className="space-y-4">
         <p><strong>Path:</strong> Portal → Admin → Site Settings</p>
         <Card title="What You Can Configure">
           <ul className="list-disc ml-5 space-y-1">
-            <li><strong>Club Info</strong> — name, tagline, description, address, phone, email</li>
-            <li><strong>Social Links</strong> — Instagram, LinkedIn, Facebook, etc.</li>
-            <li><strong>Homepage Content</strong> — hero slides, impact statistics, partner logos</li>
-            <li><strong>SEO</strong> — meta titles, descriptions, OG images</li>
+            <li><strong>Club Info</strong>: name, tagline, description, address, phone, email</li>
+            <li><strong>Social Links</strong>: Instagram, LinkedIn, Facebook, etc.</li>
+            <li><strong>Homepage Content</strong>: hero slides, impact statistics, partner logos</li>
+            <li><strong>SEO</strong>: meta titles, descriptions, OG images</li>
           </ul>
         </Card>
       </div>
@@ -334,11 +321,10 @@ const sections: GuideSection[] = [
   {
     id: 'troubleshooting',
     title: 'Troubleshooting & Best Practices',
-    icon: '🔧',
     content: (
       <div className="space-y-4">
         <Card title="Common Issues">
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
             <table className="guide-table text-sm">
               <thead><tr><th>Problem</th><th>Solution</th></tr></thead>
               <tbody>
@@ -354,8 +340,8 @@ const sections: GuideSection[] = [
         <Card title="Best Practices">
           <ul className="list-disc ml-5 space-y-1">
             <li>Review pending members and service hours <strong>at least weekly</strong></li>
-            <li>Keep events <strong>published</strong> promptly — don&rsquo;t leave them in draft</li>
-            <li>Use <strong>broadcasts</strong> sparingly — only for important club-wide updates</li>
+            <li>Keep events <strong>published</strong> promptly. Don&rsquo;t leave them in draft</li>
+            <li>Use <strong>broadcasts</strong> sparingly, only for important club-wide updates</li>
             <li>Archive old forms after closing them</li>
             <li>Back up reports by exporting CSV files <strong>monthly</strong></li>
             <li>Update site settings when board members change</li>
@@ -386,8 +372,8 @@ export default function AdminGuidePage() {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
         <div className="text-center">
-          <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white mb-2">Access Denied</h1>
-          <p className="text-gray-500 dark:text-gray-400">You need board, treasurer, or president access to view this page.</p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white mb-2">Access Denied</h1>
+          <p className="text-gray-600 dark:text-gray-400">You need board, treasurer, or president access to view this page.</p>
         </div>
       </div>
     );
@@ -397,10 +383,10 @@ export default function AdminGuidePage() {
     <div className="max-w-6xl mx-auto">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-display font-bold text-gray-900 dark:text-white">
-          🛡️ Admin Guide
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
+          Admin Guide
         </h1>
-        <p className="text-gray-500 dark:text-gray-400 mt-1">
+        <p className="text-gray-600 dark:text-gray-400 mt-1">
           Everything board members need to know about managing the Rotaract NYC portal.
         </p>
         <div className="mt-3 print:hidden">
@@ -424,7 +410,7 @@ export default function AdminGuidePage() {
         {/* Sidebar — Table of Contents */}
         <nav className="lg:w-64 shrink-0 print:hidden">
           <div className="lg:sticky lg:top-24 space-y-1">
-            <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-2">
+            <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
               Sections
             </p>
             {sections.map((s) => (
@@ -440,7 +426,6 @@ export default function AdminGuidePage() {
                     : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
                 }`}
               >
-                <span className="mr-2">{s.icon}</span>
                 {s.title}
               </button>
             ))}
@@ -452,7 +437,7 @@ export default function AdminGuidePage() {
           {sections.map((s) => (
             <section key={s.id} id={`section-${s.id}`} className="scroll-mt-24">
               <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                <span>{s.icon}</span> {s.title}
+                {s.title}
               </h2>
               <div className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                 {s.content}
@@ -469,7 +454,7 @@ export default function AdminGuidePage() {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-xl border border-gray-100 dark:border-gray-800 p-4">
+    <div className="bg-white dark:bg-gray-900 rounded-xl p-4">
       <h3 className="font-display font-bold text-gray-900 dark:text-white text-sm mb-2">{title}</h3>
       <div className="text-sm text-gray-600 dark:text-gray-400">{children}</div>
     </div>
@@ -478,8 +463,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
 
 function Tip({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex gap-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 rounded-xl p-3 text-sm text-amber-800 dark:text-amber-300">
-      <span className="shrink-0">💡</span>
+    <div className="flex gap-2 bg-amber-50 dark:bg-amber-900/20 rounded-xl p-3 text-sm text-amber-800 dark:text-amber-300">
       <div>{children}</div>
     </div>
   );
