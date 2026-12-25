@@ -1,3 +1,4 @@
+import { localMediaUrl } from '@/lib/media/localMedia';
 import { cn } from '@/lib/utils/cn';
 
 interface AvatarProps {
@@ -26,7 +27,7 @@ export default function Avatar({ src, alt, size = 'md', className }: AvatarProps
   if (src) {
     return (
       <img
-        src={src}
+        src={localMediaUrl(src)}
         alt={alt}
         className={cn('rounded-full object-cover ring-2 ring-white dark:ring-gray-800', sizes[size], className)}
       />

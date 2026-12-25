@@ -49,17 +49,17 @@ const nextConfig = {
      * this was found: two events reported as "no image" both had valid
      * imageURLs that returned 200 straight from storage.
      *
-     * Unoptimized, next/image emits a plain <img> pointing at the source, so
-     * images come back immediately at no cost. The trade is real: no
-     * resizing and no WebP/AVIF, so phones download the full-size original
-     * (the event covers are 200-400KB). Acceptable for a club site, and far
-     * better than no images at all.
+     * The custom loader below hands back the source untouched, so images load
+     * at no cost. The trade is real: no resizing and no WebP/AVIF. It also
+     * swaps in the copies under public/media when one exists, which keeps
+     * public photos up if Firebase Storage is unavailable (see
+     * lib/media/localMedia.ts).
      *
-     * Remove this line to turn optimization back on once the plan has quota
-     * again. remotePatterns below stays either way — it still governs which
-     * hosts next/image will accept.
+     * Remove loader and loaderFile to turn optimization back on once the plan
+     * has quota again. remotePatterns only applies to the default loader.
      */
-    unoptimized: true,
+    loader: 'custom',
+    loaderFile: './lib/media/imageLoader.ts',
     remotePatterns: [
       { protocol: 'https', hostname: 'firebasestorage.googleapis.com' },
       { protocol: 'https', hostname: 'storage.googleapis.com' },

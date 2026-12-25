@@ -1,5 +1,6 @@
 'use client';
 
+import { localMediaUrl } from '@/lib/media/localMedia';
 import { useState, useEffect, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { apiGet } from '@/hooks/useFirestore';
@@ -64,7 +65,7 @@ export default function PortalArticleDetailPage() {
       {/* Cover */}
       {article.coverImage && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={article.coverImage} alt={article.title} className="rounded-2xl w-full h-64 sm:h-80 object-cover" />
+        <img src={localMediaUrl(article.coverImage)} alt={article.title} className="rounded-2xl w-full h-64 sm:h-80 object-cover" />
       )}
 
       <div className="p-card p-6 sm:p-8">
