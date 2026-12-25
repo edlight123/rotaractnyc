@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import SafeImage from '@/components/ui/SafeImage';
+import { coverImage } from '@/lib/media/covers';
 import { cn } from '@/lib/utils/cn';
 import { toPlainText } from '@/lib/utils/format';
 import { resolveHost } from '@/lib/utils/eventAudience';
@@ -9,7 +10,7 @@ import type { RotaractEvent } from '@/types';
 /** Stand-in when an event has no picture, or the picture can't load. */
 function DrawnPoster({ title }: { title: string }) {
   return (
-    <div aria-hidden="true" className="absolute inset-0 flex items-end bg-cranberry p-4 sm:p-5">
+    <div aria-hidden="true" className="absolute inset-0 flex items-end bg-cranberry-900 p-4 sm:p-5">
       <span className="line-clamp-6 font-display text-xl font-extrabold leading-tight text-white sm:text-2xl">{title}</span>
     </div>
   );
@@ -52,7 +53,7 @@ export default function EventPoster({
       >
         {event.imageURL ? (
           <SafeImage
-            src={event.imageURL}
+            src={coverImage(event.imageURL)}
             alt=""
             fill
             sizes={featured ? '(max-width: 768px) 100vw, 60vw' : '(max-width: 768px) 50vw, 25vw'}

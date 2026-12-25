@@ -121,8 +121,8 @@ export default function FormsPage() {
   if (!isAdmin) {
     return (
       <div className="max-w-2xl mx-auto py-12 text-center">
-        <h1 className="font-display text-2xl font-bold text-gray-900 dark:text-white mb-2">Access Denied</h1>
-        <p className="text-gray-500">You need admin access to manage forms.</p>
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white mb-2">Access Denied</h1>
+        <p className="text-gray-600 dark:text-gray-400">You need admin access to manage forms.</p>
       </div>
     );
   }
@@ -132,11 +132,11 @@ export default function FormsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl font-bold text-gray-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
             Forms & Surveys
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-            Create custom forms, collect responses, and export data — no Google Forms needed.
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+            Create custom forms, collect responses, and export data, no Google Forms needed.
           </p>
         </div>
         <Button onClick={() => setShowCreate(true)}>
@@ -179,11 +179,11 @@ export default function FormsPage() {
                     </Badge>
                   </div>
                   {form.description && (
-                    <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-1 mb-2">
+                    <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-1 mb-2">
                       {form.description}
                     </p>
                   )}
-                  <div className="flex items-center gap-4 text-xs text-gray-400">
+                  <div className="flex items-center gap-4 text-xs text-gray-600 dark:text-gray-400">
                     <span>{form.fields?.length || 0} field{(form.fields?.length || 0) !== 1 ? 's' : ''}</span>
                     <span>•</span>
                     <span>{form.responseCount || 0} response{(form.responseCount || 0) !== 1 ? 's' : ''}</span>
@@ -201,7 +201,7 @@ export default function FormsPage() {
                   {form.status === 'active' && (
                     <button
                       onClick={() => copyLink(form.slug)}
-                      className="p-2 text-gray-400 hover:text-cranberry-600 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+                      className="p-2 text-gray-600 dark:text-gray-400 hover:text-cranberry-600 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
                       title="Copy shareable link"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -218,7 +218,7 @@ export default function FormsPage() {
                   </Button>
                   <button
                     onClick={() => setDeleteId(form.id)}
-                    className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-lg transition-colors"
+                    className="p-2 text-gray-600 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-lg transition-colors"
                     title="Delete form"
                   >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -240,7 +240,7 @@ export default function FormsPage() {
             required
             value={newForm.title}
             onChange={(e) => setNewForm({ ...newForm, title: e.target.value })}
-            placeholder="e.g., Post-Event Survey — Spring Gala 2026"
+            placeholder="e.g., Post-Event Survey, Spring Gala 2026"
             autoFocus
           />
           <Textarea

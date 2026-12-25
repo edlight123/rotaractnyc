@@ -14,18 +14,12 @@ import {
   User,
   UserPlus,
 } from 'lucide-react';
+import { coverImage } from '@/lib/media/covers';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import { formatCurrency, toPlainText } from '@/lib/utils/format';
 import type { RotaractEvent, RSVPStatus, EventType } from '@/types';
 
-/* Gradient placeholder colours per event type (no-image fallback). */
-const typeGradients: Record<EventType, string> = {
-  free: 'from-emerald-500/80 to-teal-600/80',
-  paid: 'from-amber-500/80 to-orange-600/80',
-  service: 'from-azure to-azure-800',
-  hybrid: 'from-cranberry to-cranberry-800',
-};
 
 const typeBadge: Record<EventType, 'green' | 'gold' | 'azure' | 'cranberry'> = {
   free: 'green',
@@ -51,7 +45,7 @@ const rsvpDisplay: Record<
   },
   not_going: {
     label: 'Not going',
-    color: 'text-gray-500 bg-gray-100 dark:text-gray-400 dark:bg-gray-800',
+    color: 'text-gray-600 bg-gray-100 dark:text-gray-400 dark:bg-gray-800',
     Icon: X,
   },
 };
@@ -144,13 +138,13 @@ export default function EventCard({
       {event.imageURL ? (
         <div className={isGrid ? 'relative h-44 w-full' : 'relative h-40 md:h-full w-full'}>
           <Image
-            src={event.imageURL}
+            src={coverImage(event.imageURL)}
             alt={event.title}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-500"
           />
-          <div className="absolute top-3 left-3 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm rounded-xl px-3 py-2 text-center shadow-sm">
-            <p className="text-[10px] font-bold text-cranberry leading-none">{d.month}</p>
+          <div className="absolute top-3 left-3 bg-white dark:bg-gray-900 rounded-xl px-3 py-2 text-center">
+            <p className="text-xs font-bold text-brand leading-none">{d.month}</p>
             <p className="text-xl font-display font-bold text-gray-900 dark:text-white leading-tight">
               {d.day}
             </p>
@@ -160,16 +154,13 @@ export default function EventCard({
         <div
           className={`${
             isGrid ? 'h-44' : 'h-32 md:h-full min-h-[8rem]'
-          } bg-gradient-to-br ${typeGradients[event.type]} flex flex-col items-center justify-center gap-0.5 text-white`}
+          } bg-cranberry-900 flex flex-col items-center justify-center gap-0.5 text-white`}
         >
-          <p className="text-xs font-bold uppercase tracking-wider opacity-90">{d.weekday}</p>
+          <p className="text-xs font-bold opacity-90">{d.weekday}</p>
           <p className="text-4xl font-display font-extrabold leading-none">{d.day}</p>
-          <p className="text-xs font-semibold uppercase tracking-wider opacity-90">{d.month}</p>
+          <p className="text-xs font-semibold opacity-90">{d.month}</p>
         </div>
       )}
-      <span className="absolute bottom-3 right-3 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm text-xs font-semibold rounded-full px-2.5 py-1 shadow-sm capitalize text-gray-700 dark:text-gray-300">
-        {event.type}
-      </span>
     </div>
   );
 
@@ -188,12 +179,12 @@ export default function EventCard({
                   key={tier.id}
                   className={`inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-lg text-sm font-semibold ${
                     expired || soldOut
-                      ? 'bg-gray-100 dark:bg-gray-800 text-gray-400 line-through'
+                      ? 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 line-through'
                       : 'bg-cranberry-50 dark:bg-cranberry-900/30 text-cranberry-700 dark:text-cranberry-300'
                   }`}
                 >
                   {tier.memberPrice === 0 ? 'Free' : formatCurrency(tier.memberPrice)}
-                  <span className="text-[10px] uppercase font-semibold opacity-70">{tier.label}</span>
+                  <span className="text-xs font-semibold opacity-70">{tier.label}</span>
                 </span>
               );
             })}
@@ -207,26 +198,26 @@ export default function EventCard({
             <span className="text-sm font-bold">
               {event.pricing.memberPrice === 0 ? 'Free' : formatCurrency(event.pricing.memberPrice)}
             </span>
-            <span className="text-[10px] uppercase font-semibold text-cranberry-500 dark:text-cranberry-400">
+            <span className="text-xs font-semibold text-cranberry-500 dark:text-cranberry-400">
               Member
             </span>
           </div>
           <div className="inline-flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 pl-1.5 pr-2.5 py-1 rounded-lg">
             <span className="flex items-center justify-center w-5 h-5 rounded-full bg-gray-200 dark:bg-gray-700">
-              <UserPlus className="w-3 h-3 text-gray-500 dark:text-gray-400" />
+              <UserPlus className="w-3 h-3 text-gray-600 dark:text-gray-400" />
             </span>
             <span className="text-sm font-bold">{formatCurrency(event.pricing.guestPrice)}</span>
-            <span className="text-[10px] uppercase font-semibold">Guest</span>
+            <span className="text-xs font-semibold">Guest</span>
           </div>
           {hasEarlyBird && event.pricing.earlyBirdPrice != null && (
-            <span className="inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-lg">
+            <span className="inline-flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-lg">
               Early bird {formatCurrency(event.pricing.earlyBirdPrice)}
             </span>
           )}
         </div>
       )
     ) : (
-      <span className="inline-flex items-center gap-1.5 text-sm text-emerald-600 dark:text-emerald-400 font-semibold">
+      <span className="inline-flex items-center gap-1.5 text-sm text-emerald-700 dark:text-emerald-400 font-semibold">
         <Check className="w-4 h-4" />
         Free event
       </span>
@@ -263,15 +254,15 @@ export default function EventCard({
         >
           {myRsvp === 'going' ? (
             ticketLocked ? (
-              'Buy Another Ticket'
+              'Buy another ticket'
             ) : (
               <>
                 <Check className="w-4 h-4 mr-1.5 inline" />
-                Ticket Purchased
+                Ticket purchased
               </>
             )
           ) : (
-            `Buy Ticket · ${formatCurrency(event.pricing.memberPrice)}`
+            `Buy ticket, ${formatCurrency(event.pricing.memberPrice)}`
           )}
         </Button>
         {myRsvp !== 'going' && (
@@ -310,7 +301,7 @@ export default function EventCard({
               Registered
             </>
           ) : (
-            'Get Free Ticket'
+            'Get free ticket'
           )}
         </Button>
         {myRsvp !== 'going' && (
@@ -341,7 +332,7 @@ export default function EventCard({
               Going
             </>
           ) : (
-            "I'm Going"
+            "I'm going"
           )}
         </Button>
         <Button
@@ -362,10 +353,10 @@ export default function EventCard({
       <div>
         {/* Title + badges */}
         <div className="flex flex-wrap items-center gap-2 mb-2">
-          <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white group-hover:text-cranberry dark:group-hover:text-cranberry-400 transition-colors">
+          <h3 className="text-xl font-display font-bold text-gray-900 dark:text-white group-hover:text-cranberry dark:group-hover:text-cranberry-400 transition-colors">
             {event.title}
           </h3>
-          <Badge variant={typeBadge[event.type]}>{event.type}</Badge>
+          <Badge variant={typeBadge[event.type]} className="capitalize">{event.type}</Badge>
           {event.isRecurring && !event.recurrenceParentId && (
             <Badge variant="azure">
               <Repeat className="w-3 h-3 mr-1 inline" />
@@ -382,7 +373,7 @@ export default function EventCard({
           {event.status === 'cancelled' && <Badge variant="red">Cancelled</Badge>}
           {myRsvp && rsvpDisplay[myRsvp] && (
             <span
-              className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${rsvpDisplay[myRsvp].color}`}
+              className={`inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300`}
             >
               {(() => {
                 const Icon = rsvpDisplay[myRsvp].Icon;
@@ -399,22 +390,22 @@ export default function EventCard({
         </p>
 
         {/* Meta row */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mt-3 text-sm text-gray-500 dark:text-gray-400">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mt-3 text-sm text-gray-600 dark:text-gray-400">
           <span className="inline-flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-gray-400" />
+            <Clock className="w-4 h-4 text-gray-600 dark:text-gray-400" />
             {event.time}
             {event.endTime ? ` – ${event.endTime}` : ''}
           </span>
           {event.location && (
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-gray-400" />
+              <MapPin className="w-4 h-4 text-gray-600 dark:text-gray-400" />
               {event.location.split(',')[0]}
             </span>
           )}
           {spots !== null && (
             <span
               className={`inline-flex items-center gap-1.5 font-medium ${
-                spots <= 5 ? 'text-red-500' : spots <= 15 ? 'text-amber-500' : 'text-gray-500 dark:text-gray-400'
+                spots <= 5 ? 'text-red-700 dark:text-red-400' : spots <= 15 ? 'text-amber-700 dark:text-amber-400' : 'text-gray-600 dark:text-gray-400'
               }`}
             >
               <Users className="w-4 h-4" />
@@ -422,7 +413,7 @@ export default function EventCard({
             </span>
           )}
           {recurLabel && (
-            <span className="inline-flex items-center gap-1.5 text-azure-600 dark:text-azure-400">
+            <span className="inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-400">
               <Repeat className="w-4 h-4" />
               {recurLabel}
             </span>
@@ -431,7 +422,7 @@ export default function EventCard({
       </div>
 
       {/* Pricing + actions */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-3 border-t border-gray-100 dark:border-gray-800">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-1">
         {pricingBlock}
         {actions}
       </div>
@@ -440,11 +431,9 @@ export default function EventCard({
 
   return (
     <div
-      className="group relative p-card shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden animate-in fade-in slide-in-from-bottom-2"
+      className="group relative p-card transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/60 overflow-hidden animate-in fade-in slide-in-from-bottom-2"
       style={{ animationDelay: `${index * 60}ms`, animationFillMode: 'both' }}
     >
-      {/* Coloured top accent bar */}
-      <div className={`h-1 bg-gradient-to-r ${typeGradients[event.type]}`} />
 
       {/* Stretched link overlay — makes the whole card navigable (z-10). */}
       <Link href={href} className="absolute inset-0 z-10" aria-label={`View ${event.title}`} />

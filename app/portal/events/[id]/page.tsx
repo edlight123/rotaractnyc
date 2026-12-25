@@ -32,7 +32,7 @@ export default function PortalEventDetailPage() {
   if (!ev.event) {
     return (
       <div className="text-center py-20">
-        <p className="text-gray-500 mb-4">Event not found.</p>
+        <p className="text-gray-600 dark:text-gray-400 mb-4">Event not found.</p>
         <Button variant="secondary" onClick={ev.goToEvents}>Back to Events</Button>
       </div>
     );
@@ -44,7 +44,7 @@ export default function PortalEventDetailPage() {
     <>
       <div className="max-w-5xl mx-auto space-y-6 page-enter pb-32 lg:pb-6 overflow-hidden">
         {/* Back */}
-        <button onClick={ev.goBack} className="group inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-cranberry dark:text-gray-400 dark:hover:text-cranberry-400 transition-colors">
+        <button onClick={ev.goBack} className="group inline-flex items-center gap-1.5 text-sm text-gray-600 hover:text-cranberry dark:text-gray-400 dark:hover:text-cranberry-400 transition-colors">
           <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
           Back to events
         </button>

@@ -7,14 +7,6 @@ import { useAuth } from '@/hooks/useAuth';
 import Spinner from '@/components/ui/Spinner';
 import { formatDate } from '@/lib/utils/format';
 
-const gradients = [
-  'from-cranberry-400 to-cranberry-700',
-  'from-gold-400 to-amber-700',
-  'from-azure-400 to-blue-700',
-  'from-emerald-400 to-emerald-700',
-  'from-purple-400 to-purple-700',
-];
-
 export default function PortalGalleryPage() {
   const { member, loading: authLoading } = useAuth();
   const [albums, setAlbums] = useState<any[]>([]);
@@ -48,10 +40,10 @@ export default function PortalGalleryPage() {
     <div className="container-page py-8">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 dark:text-white">
-            📸 Photo Gallery
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
+            Photo Gallery
           </h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1 text-sm">
+          <p className="text-gray-600 dark:text-gray-400 mt-1 text-sm">
             Browse photos from our events and activities
           </p>
         </div>
@@ -59,9 +51,8 @@ export default function PortalGalleryPage() {
 
       {albums.length === 0 ? (
         <div className="text-center py-20 bg-gray-50 dark:bg-gray-900 rounded-2xl">
-          <p className="text-5xl mb-4">📷</p>
-          <p className="text-gray-500 dark:text-gray-400 text-lg">No albums yet</p>
-          <p className="text-gray-400 dark:text-gray-500 text-sm mt-2">
+          <p className="text-gray-600 dark:text-gray-400 text-lg">No albums yet</p>
+          <p className="text-gray-600 dark:text-gray-400 text-sm mt-2">
             Check back after our next event!
           </p>
         </div>
@@ -84,9 +75,8 @@ export default function PortalGalleryPage() {
                   />
                 ) : (
                   <div
-                    className={`w-full h-full bg-gradient-to-br ${gradients[i % gradients.length]} flex items-center justify-center`}
+                    className={`w-full h-full bg-cranberry-900 flex items-center justify-center`}
                   >
-                    <span className="text-5xl opacity-50">📸</span>
                   </div>
                 )}
                 <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-full">
@@ -97,7 +87,7 @@ export default function PortalGalleryPage() {
                 <h3 className="font-display font-bold text-gray-900 dark:text-white group-hover:text-cranberry transition-colors text-lg">
                   {album.title}
                 </h3>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
                   {formatDate(album.date)}
                 </p>
                 {album.description && (

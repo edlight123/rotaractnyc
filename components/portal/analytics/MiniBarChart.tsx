@@ -18,7 +18,7 @@ interface MiniBarChartProps {
 export default function MiniBarChart({ data }: MiniBarChartProps) {
   if (data.length === 0) {
     return (
-      <div className="flex items-center justify-center text-gray-400 dark:text-gray-600 py-8">
+      <div className="flex items-center justify-center text-gray-600 dark:text-gray-400 py-8">
         No data available
       </div>
     );
@@ -27,7 +27,7 @@ export default function MiniBarChart({ data }: MiniBarChartProps) {
   const barHeight = 28;
   const gap = 16;
   const labelWidth = 100;
-  const valueWidth = 60;
+  const valueWidth = 88; // room for "100/120 (100%)"
   const padding = { top: 8, right: 12, bottom: 8, left: 8 };
   const totalHeight = padding.top + padding.bottom + data.length * (barHeight + gap) - gap;
   const innerWidth = 500;

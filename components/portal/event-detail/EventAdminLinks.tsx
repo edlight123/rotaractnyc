@@ -16,9 +16,9 @@ export default function EventAdminLinks({ eventId }: EventAdminLinksProps) {
       >
         <div className="min-w-0">
           <p className="font-semibold text-gray-900 dark:text-white text-sm">View All Attendees</p>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Full roster · export PDF or Excel</p>
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Full roster, export PDF or Excel</p>
         </div>
-        <div className="shrink-0 w-9 h-9 rounded-xl bg-cranberry/10 text-cranberry flex items-center justify-center group-hover:bg-cranberry group-hover:text-white transition-colors">
+        <div className="shrink-0 w-9 h-9 rounded-xl bg-cranberry/10 text-brand flex items-center justify-center group-hover:bg-cranberry group-hover:text-white transition-colors">
           <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
           </svg>
@@ -26,8 +26,8 @@ export default function EventAdminLinks({ eventId }: EventAdminLinksProps) {
       </a>
       <div className="bg-cranberry/5 dark:bg-cranberry/10 rounded-2xl border border-cranberry/20 p-4 flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <p className="font-semibold text-cranberry text-sm">Scan Attendee Tickets</p>
-          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Camera scanner for door check-in</p>
+          <p className="font-semibold text-brand text-sm">Scan Attendee Tickets</p>
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Camera scanner for door check-in</p>
         </div>
         <a
           href={`/portal/events/${eventId}/scan`}

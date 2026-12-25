@@ -75,14 +75,19 @@ export default function PortalLoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cranberry-950 via-cranberry-900 to-cranberry-800 px-4">
-      {/* Background pattern */}
-      <div className="absolute inset-0 opacity-[0.05]" style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-      }} />
+    <div className="min-h-screen flex items-center justify-center relative bg-gray-950 px-4 py-10">
+      <Image
+        src="/media/albums/pickleball-2025/photo_0029.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-black/60" />
 
       <div className="relative z-10 w-full max-w-md">
-        <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl p-8 sm:p-10">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl p-8 sm:p-10">
           {/* Logo */}
           <div className="text-center mb-8">
             <Image
@@ -93,8 +98,8 @@ export default function PortalLoginPage() {
               className="h-12 w-auto mx-auto mb-5"
               priority
             />
-            <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">Member Portal</h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1.5">Sign in to access your account</p>
+            <h1 className="text-3xl font-display font-extrabold tracking-tight text-gray-900 dark:text-white">Member portal</h1>
+            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1.5">Sign in to access your account</p>
           </div>
 
           {loading ? (
@@ -104,12 +109,12 @@ export default function PortalLoginPage() {
           ) : signedInWithoutMembership ? (
             <div className="space-y-4">
               {error && (
-                <div className="p-3 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800 rounded-xl">
+                <div className="p-3 bg-red-50 dark:bg-red-900/10 rounded-xl">
                   <p className="text-sm text-red-700 dark:text-red-400 text-center">{error}</p>
                 </div>
               )}
 
-              <div className="p-4 bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800 rounded-xl">
+              <div className="p-4 bg-amber-50 dark:bg-amber-900/10 rounded-xl">
                 <p className="text-sm font-semibold text-amber-900 dark:text-amber-300">
                   {memberAccountMismatch ? 'Continue to your membership' : 'No member access yet'}
                 </p>
@@ -153,9 +158,9 @@ export default function PortalLoginPage() {
                 Use a different account
               </Button>
 
-              <p className="text-xs text-gray-500 dark:text-gray-400 text-center leading-relaxed">
+              <p className="text-xs text-gray-600 dark:text-gray-400 text-center leading-relaxed">
                 Not a member? You can still{' '}
-                <a href="/account" className="text-cranberry hover:underline">
+                <a href="/account" className="text-brand hover:underline">
                   visit your supporter account
                 </a>
                 .
@@ -164,7 +169,7 @@ export default function PortalLoginPage() {
           ) : (
             <>
               {error && (
-                <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800 rounded-xl">
+                <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/10 rounded-xl">
                   <p className="text-sm text-red-700 dark:text-red-400 text-center">{error}</p>
                 </div>
               )}
@@ -190,7 +195,7 @@ export default function PortalLoginPage() {
               </Button>
 
               <div className="mt-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl">
-                <p className="text-xs text-gray-500 dark:text-gray-400 text-center leading-relaxed">
+                <p className="text-xs text-gray-600 dark:text-gray-400 text-center leading-relaxed">
                   Sign in with your Google account. If you&apos;re a new member, your account will be created automatically and pending approval.
                 </p>
               </div>
@@ -198,8 +203,8 @@ export default function PortalLoginPage() {
           )}
 
           <div className="mt-6 text-center">
-            <a href="/" className="text-sm text-gray-500 hover:text-cranberry transition-colors">
-              ← Back to {SITE.shortName} website
+            <a href="/" className="text-sm text-gray-600 dark:text-gray-400 hover:text-cranberry transition-colors">
+              Back to {SITE.shortName} website
             </a>
           </div>
         </div>

@@ -25,10 +25,10 @@ export default function EventAttendeesPanel({
   return (
     <div className="p-card p-4 sm:p-6">
       <h3 className="font-display font-semibold text-gray-900 dark:text-white mb-3 text-base">
-        Attendees <span className="text-gray-400 dark:text-gray-500 font-normal text-sm">({distinctAttendeeCount})</span>
+        Attendees <span className="text-gray-600 dark:text-gray-400 font-normal text-sm">({distinctAttendeeCount})</span>
         {goingCount > distinctAttendeeCount && (
-          <span className="text-gray-400 dark:text-gray-500 font-normal text-xs ml-1">
-            · {goingCount} ticket{goingCount !== 1 ? 's' : ''}
+          <span className="text-gray-600 dark:text-gray-400 font-normal text-xs ml-1">
+           , {goingCount} ticket{goingCount !== 1 ? 's' : ''}
           </span>
         )}
       </h3>

@@ -24,7 +24,7 @@ import { cn } from '@/lib/utils/cn';
 /* ── Nav structure with grouped sections ── */
 const navSections = [
   {
-    title: null, // ungrouped — primary
+    title: null, // ungrouped, primary
     items: [
       {
         label: 'Dashboard',
@@ -238,7 +238,10 @@ export default function PortalShell({ children }: { children: React.ReactNode })
     },
   });
 
-  const isActive = (href: string) => href === '/portal' ? pathname === '/portal' : pathname.startsWith(href);
+  /* Pages with their own menu item light up that item only, not their parent's too. */
+  const ownItem = ['/portal/service-hours/analytics', '/portal/finance/donors'].find((h) => pathname.startsWith(h));
+  const isActive = (href: string) =>
+    href === '/portal' ? pathname === '/portal' : ownItem ? href === ownItem : pathname.startsWith(href);
 
   /* Close sidebar on Escape key */
   useEffect(() => {
@@ -290,7 +293,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
               <div className="w-5 h-5 rounded-full bg-cranberry/10" />
             </div>
           </div>
-          <p className="text-sm text-gray-400 font-medium">Loading portal…</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">Loading portal…</p>
         </div>
       </div>
     );
@@ -311,10 +314,10 @@ export default function PortalShell({ children }: { children: React.ReactNode })
       <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-950 px-4">
         <div className="text-center max-w-sm">
           <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-cranberry-50 dark:bg-cranberry-900/20 flex items-center justify-center">
-            <svg aria-hidden="true" className="w-8 h-8 text-cranberry" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
+            <svg aria-hidden="true" className="w-8 h-8 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>
           </div>
           <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">Not authenticated</h2>
-          <p className="text-gray-500 dark:text-gray-400 mb-6 text-sm">Please sign in to access the member portal.</p>
+          <p className="text-gray-600 dark:text-gray-400 mb-6 text-sm">Please sign in to access the member portal.</p>
           <Link href="/portal/login" className="btn-md btn-primary">Sign In</Link>
         </div>
       </div>
@@ -340,7 +343,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
             </svg>
           </div>
           <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">Account Pending Approval</h2>
-          <p className="text-gray-500 dark:text-gray-400 mb-6">Your account is being reviewed by our team. You&apos;ll receive access once approved.</p>
+          <p className="text-gray-600 dark:text-gray-400 mb-6">Your account is being reviewed by our team. You&apos;ll receive access once approved.</p>
           <button onClick={signOut} className="btn-sm btn-ghost">Sign Out</button>
         </div>
       </div>
@@ -362,13 +365,13 @@ export default function PortalShell({ children }: { children: React.ReactNode })
       <aside
         ref={sidebarRef}
         className={cn(
-          'fixed top-0 left-0 z-50 h-full w-[272px] bg-paper dark:bg-[#1c1613] border-r border-black/[0.06] dark:border-white/[0.07] transform transition-transform duration-300 ease-out lg:translate-x-0 flex flex-col',
+          'fixed top-0 left-0 z-50 h-full w-[272px] bg-white dark:bg-gray-900 transform transition-transform duration-300 ease-out lg:translate-x-0 flex flex-col',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         )}
         aria-label="Portal navigation"
       >
         {/* Logo header */}
-        <div className="h-20 flex items-center justify-between pl-10 pr-4 border-b border-gray-100 dark:border-gray-800/60 shrink-0">
+        <div className="h-20 flex items-center justify-between pl-10 pr-4 shrink-0">
           <Link href="/portal" className="flex items-center ml-auto" onClick={() => setSidebarOpen(false)}>
             <Image
               src="/rotaract-logo.png"
@@ -381,7 +384,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
           <button
             onClick={() => setSidebarOpen(false)}
             aria-label="Close navigation menu"
-            className="lg:hidden ml-2 p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="lg:hidden ml-2 p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
           >
             <svg className="w-5 h-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
@@ -402,7 +405,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
             return (
               <div key={si} className={cn(si > 0 && 'mt-5')} {...(section.title ? { 'data-tutorial': `section-${section.title.toLowerCase()}` } : {})}>
                 {section.title && (
-                  <p className="px-2.5 mb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500">
+                  <p className="px-2.5 mb-1.5 text-xs font-semibold text-gray-600 dark:text-gray-400">
                     {section.title}
                   </p>
                 )}
@@ -415,24 +418,24 @@ export default function PortalShell({ children }: { children: React.ReactNode })
                       aria-current={isActive(item.href) ? 'page' : undefined}
                       {...((item as any).tutorialId ? { 'data-tutorial': (item as any).tutorialId } : {})}
                       className={cn(
-                        'flex items-center gap-3 px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors duration-150',
+                        'flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors duration-150',
                         isActive(item.href)
-                          ? 'bg-cranberry text-white shadow-tile'
-                          : 'text-gray-600 hover:text-gray-900 hover:bg-black/[0.04] dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/[0.06]'
+                          ? 'bg-cranberry text-white'
+                          : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800'
                       )}
                     >
                       <span aria-hidden="true" className={cn(
                         'shrink-0 transition-colors',
                         isActive(item.href)
                           ? 'text-white'
-                          : 'text-gray-400 dark:text-gray-500'
+                          : 'text-gray-600 dark:text-gray-400'
                       )}>
                         {item.icon}
                       </span>
                       <span className="flex-1 truncate">{item.label}</span>
                       {item.href === '/portal/directory' && pendingCount > 0 && (
                         <span
-                          className="shrink-0 inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-gold text-[#3a2c06] text-[11px] font-bold tabular-nums"
+                          className="shrink-0 inline-flex items-center justify-center min-w-[1.25rem] h-5 px-1.5 rounded-full bg-gold text-gray-900 text-[11px] font-bold tabular-nums"
                           aria-label={`${pendingCount} member${pendingCount !== 1 ? 's' : ''} pending approval`}
                         >
                           {pendingCount > 99 ? '99+' : pendingCount}
@@ -447,7 +450,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
         </nav>
 
         {/* Sidebar footer — user card + actions */}
-        <div className="shrink-0 border-t border-gray-100 dark:border-gray-800/60 p-3 space-y-2">
+        <div className="shrink-0 p-3 space-y-2">
           {/* Install-app CTA (only renders if installable & not yet installed) */}
           <InstallPrompt />
           {/* User profile card */}
@@ -461,9 +464,8 @@ export default function PortalShell({ children }: { children: React.ReactNode })
               <p className="text-sm font-semibold text-gray-900 dark:text-white group-hover:text-cranberry dark:group-hover:text-cranberry-400 transition-colors leading-tight truncate">
                 {member.firstName || member.displayName?.split(' ')[0]}
               </p>
-              <p className="text-[11px] text-gray-400 capitalize leading-tight">{member.role}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 capitalize leading-tight">{member.role}</p>
             </div>
-            <span className="p-pill-gold shrink-0">Member</span>
           </Link>
 
           {/* Bottom actions row */}
@@ -471,7 +473,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
             <DarkModeToggle />
             <Link
               href="/"
-              className="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl text-[13px] text-gray-500 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60 transition-colors font-medium"
+              className="flex-1 flex items-center gap-2 px-3 py-2 rounded-xl text-[13px] text-gray-600 hover:text-gray-900 hover:bg-gray-50 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-800/60 transition-colors font-medium"
             >
               <svg aria-hidden="true" className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
               Website
@@ -480,7 +482,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
               <button
                 ref={signOutTriggerRef}
                 onClick={handleSignOut}
-                className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors"
+                className="p-2.5 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl text-gray-600 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors"
                 title="Sign out"
                 aria-label="Sign out"
                 aria-haspopup="dialog"
@@ -494,7 +496,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
                   role="dialog"
                   aria-modal="true"
                   aria-label="Confirm sign out"
-                  className="absolute left-0 bottom-full mb-2 w-56 rounded-xl border border-gray-200 bg-white shadow-xl dark:bg-gray-900 dark:border-gray-700 p-4 animate-scale-in origin-bottom-left z-50"
+                  className="absolute left-0 bottom-full mb-2 w-56 rounded-xl bg-white shadow-xl dark:bg-gray-900 p-4 animate-scale-in origin-bottom-left z-50"
                 >
                   <p className="text-sm font-medium text-gray-900 dark:text-white mb-3">Sign out of the portal?</p>
                   <div className="flex gap-2">
@@ -538,7 +540,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
           {/* Pull-to-refresh indicator */}
           <div style={indicatorStyle} className="lg:hidden">
             {(pullDistance > 0 || isPullRefreshing) && (
-              <Spinner className="w-5 h-5 text-cranberry" />
+              <Spinner className="w-5 h-5 text-brand" />
             )}
           </div>
           {/* Constrain the banners to the same max-w-5xl content column the

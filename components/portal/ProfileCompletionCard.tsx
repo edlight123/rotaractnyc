@@ -115,7 +115,7 @@ function ProfileCompletionCard({ member, className }: ProfileCompletionCardProps
   return (
     <div
       className={cn(
-        'relative bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-4 sm:p-5 transition-all duration-300',
+        'relative bg-white dark:bg-gray-900 rounded-xl p-4 sm:p-5 transition-all duration-300',
         className,
       )}
     >
@@ -124,7 +124,7 @@ function ProfileCompletionCard({ member, className }: ProfileCompletionCardProps
         <button
           onClick={handleDismiss}
           aria-label="Dismiss profile completion prompt"
-          className="absolute top-3 right-3 p-1.5 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors"
+          className="absolute top-3 right-3 p-1.5 rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors"
         >
           <XIcon />
         </button>
@@ -138,9 +138,9 @@ function ProfileCompletionCard({ member, className }: ProfileCompletionCardProps
           </div>
           <div>
             <p className="text-sm font-semibold text-gray-900 dark:text-white">
-              Profile 100% complete — nice work! 🎉
+              Profile 100% complete. Nice work!
             </p>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-gray-600 dark:text-gray-400">
               You&apos;re all set. Your profile is visible to fellow members in the directory.
             </p>
           </div>
@@ -158,7 +158,7 @@ function ProfileCompletionCard({ member, className }: ProfileCompletionCardProps
               <p className="text-sm font-semibold text-gray-900 dark:text-white">
                 {isAlmostThere ? 'Almost there!' : 'Complete your profile'}
               </p>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
                 {isAlmostThere
                   ? `Just a few more details to finish your profile.`
                   : `A complete profile helps fellow Rotaractors connect with you.`}
@@ -174,7 +174,7 @@ function ProfileCompletionCard({ member, className }: ProfileCompletionCardProps
             </div>
             <div className="h-2 w-full rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-cranberry to-cranberry-600 transition-all duration-500 ease-out"
+                className="h-full rounded-full bg-cranberry transition-all duration-500 ease-out"
                 style={{ width: `${percentage}%` }}
               />
             </div>

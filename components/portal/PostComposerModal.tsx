@@ -285,7 +285,7 @@ export default function PostComposerModal({ open, onClose, onSubmit }: PostCompo
               <button
                 type="button"
                 onClick={() => setAudience((a) => (a === 'all' ? 'board' : 'all'))}
-                className="inline-flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-cranberry dark:hover:text-cranberry-400 transition-colors mt-0.5"
+                className="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400 hover:text-cranberry dark:hover:text-cranberry-400 transition-colors mt-0.5"
               >
                 {audience === 'all' ? (
                   <><GlobeIcon className="w-3 h-3" /> All Members</>
@@ -300,7 +300,7 @@ export default function PostComposerModal({ open, onClose, onSubmit }: PostCompo
             type="button"
             onClick={handleClose}
             aria-label="Close"
-            className="p-2 rounded-xl text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors"
+            className="p-2 rounded-xl text-gray-600 dark:text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors"
           >
             <XIcon className="w-5 h-5" />
           </button>
@@ -399,12 +399,12 @@ export default function PostComposerModal({ open, onClose, onSubmit }: PostCompo
                 <p className="text-xs font-semibold text-gray-700 dark:text-gray-300 truncate">
                   {(() => { try { return new URL(linkURL).hostname.replace('www.', ''); } catch { return 'Link'; } })()}
                 </p>
-                <p className="text-xs text-gray-400 truncate">{linkURL}</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400 truncate">{linkURL}</p>
               </div>
               <button
                 type="button"
                 onClick={removeLink}
-                className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                className="p-1.5 rounded-lg text-gray-600 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
                 aria-label="Remove link"
               >
                 <XIcon className="w-4 h-4" />
@@ -418,7 +418,7 @@ export default function PostComposerModal({ open, onClose, onSubmit }: PostCompo
           <div className="px-5 sm:px-6 pb-3 shrink-0">
             <div className="flex items-center gap-2">
               <div className="flex-1 relative">
-                <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 dark:text-gray-400" />
                 <input
                   type="url"
                   placeholder="Paste a URL…"
@@ -433,7 +433,7 @@ export default function PostComposerModal({ open, onClose, onSubmit }: PostCompo
               <button
                 type="button"
                 onClick={() => { setShowLinkInput(false); setLinkURL(''); }}
-                className="p-2 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className="p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
               >
                 <XIcon className="w-4 h-4" />
               </button>
@@ -505,7 +505,7 @@ export default function PostComposerModal({ open, onClose, onSubmit }: PostCompo
 
               {/* Character counter */}
               <span className={`text-xs tabular-nums font-semibold ${
-                isOverLimit ? 'text-red-500' : charsLeft <= 100 ? 'text-amber-600' : 'text-gray-400'
+                isOverLimit ? 'text-red-500' : charsLeft <= 100 ? 'text-amber-600' : 'text-gray-600 dark:text-gray-400'
               }`}>
                 {charsLeft}
               </span>
@@ -543,8 +543,8 @@ function ToolbarBtn({ icon, label, active, disabled, onClick }: {
       title={label}
       className={`p-2.5 rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
         active
-          ? 'text-cranberry bg-cranberry-50 dark:bg-cranberry-900/20'
-          : 'text-gray-500 dark:text-gray-400 hover:text-cranberry hover:bg-cranberry-50 dark:hover:bg-cranberry-900/10'
+          ? 'text-brand bg-cranberry-50 dark:bg-cranberry-900/20'
+          : 'text-gray-600 dark:text-gray-400 hover:text-cranberry hover:bg-cranberry-50 dark:hover:bg-cranberry-900/10'
       }`}
     >
       {icon}

@@ -123,7 +123,7 @@ export default function CalendarView({ events, initialMonth }: CalendarViewProps
         {WEEKDAYS.map((w) => (
           <div
             key={w}
-            className="py-2 text-center text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500"
+            className="py-2 text-center text-xs font-semibold text-gray-600 dark:text-gray-400"
           >
             <span className="hidden sm:inline">{w}</span>
             <span className="sm:hidden">{w[0]}</span>
@@ -170,9 +170,9 @@ export default function CalendarView({ events, initialMonth }: CalendarViewProps
                   <Link
                     key={e.id}
                     href={`/portal/events/${e.id}`}
-                    title={`${e.time ? e.time + ' · ' : ''}${e.title}`}
+                    title={`${e.time ? e.time + ', ' : ''}${e.title}`}
                     className={cn(
-                      'group flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium truncate transition-colors',
+                      'group flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs font-medium truncate transition-colors',
                       typePill[e.type],
                     )}
                   >
@@ -181,7 +181,7 @@ export default function CalendarView({ events, initialMonth }: CalendarViewProps
                   </Link>
                 ))}
                 {overflow > 0 && (
-                  <span className="px-1.5 text-[10px] font-medium text-gray-400 dark:text-gray-500">
+                  <span className="px-1.5 text-xs font-medium text-gray-600 dark:text-gray-400">
                     +{overflow} more
                   </span>
                 )}
@@ -192,7 +192,7 @@ export default function CalendarView({ events, initialMonth }: CalendarViewProps
       </div>
 
       {/* ── Legend ── */}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 p-3 text-xs text-gray-500 dark:text-gray-400">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 p-3 text-xs text-gray-600 dark:text-gray-400">
         {(['free', 'paid', 'service', 'hybrid'] as EventType[]).map((t) => (
           <span key={t} className="inline-flex items-center gap-1.5 capitalize">
             <span className={cn('w-2 h-2 rounded-full', typeDot[t])} />

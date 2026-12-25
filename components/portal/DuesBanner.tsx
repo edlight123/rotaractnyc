@@ -28,10 +28,10 @@ export default function DuesBanner({ status, cycleName = '2025-2026', memberType
         </div>
         <div>
           <p className="text-sm font-semibold text-gray-900 dark:text-white">
-            Dues Unpaid — {cycleName}
+            Dues unpaid: {cycleName}
           </p>
           <p className="text-xs text-gray-600 dark:text-gray-400">
-            Please pay your annual dues ({formatCurrency(amount)} — {resolvedType}) to maintain active status.
+            Please pay your annual dues ({formatCurrency(amount)}, {resolvedType}) to maintain active status.
           </p>
         </div>
       </div>

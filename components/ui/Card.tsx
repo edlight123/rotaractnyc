@@ -22,7 +22,7 @@ export default function Card({ children, className, interactive = false, padding
     <Component
       onClick={onClick}
       className={cn(
-        'bg-white rounded-xl border border-gray-200 dark:bg-gray-900 dark:border-gray-800',
+        'bg-white rounded-xl dark:bg-gray-900 ',
         interactive && 'hover:border-gray-300 dark:hover:border-gray-700 hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors duration-150 cursor-pointer',
         paddings[padding],
         className

@@ -61,7 +61,7 @@ const PREFERENCE_ITEMS: PreferenceItem[] = [
     key: 'boardEventDigest',
     label: 'Weekly Event Digest (Board only)',
     description:
-      'Mondays — upcoming events, RSVP deltas, and PDF attendee rosters. Only sent to board members.',
+      'Mondays: upcoming events, RSVP deltas, and PDF attendee rosters. Only sent to board members.',
   },
 ];
 
@@ -304,7 +304,7 @@ export default function NotificationPreferences() {
 
   if (!preferences) {
     return (
-      <p className="text-sm text-gray-500 dark:text-gray-400 py-4">
+      <p className="text-sm text-gray-600 dark:text-gray-400 py-4">
         Unable to load notification preferences. Please try again later.
       </p>
     );
@@ -314,7 +314,7 @@ export default function NotificationPreferences() {
     <div className="space-y-8">
       {/* ── Email channel ── */}
       <section>
-        <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-3">
+        <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-3">
           Email Notifications
         </h3>
         <div className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -327,7 +327,7 @@ export default function NotificationPreferences() {
                 <p className="text-sm font-medium text-gray-900 dark:text-white">
                   {item.label}
                 </p>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-0.5">
                   {item.description}
                 </p>
               </div>
@@ -345,16 +345,16 @@ export default function NotificationPreferences() {
       <section>
         <div className="flex items-start justify-between mb-3">
           <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+            <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400">
               Push Notifications
             </h3>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 max-w-md">
+            <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 max-w-md">
               Get real-time alerts on your phone or desktop. Requires installing
               the Rotaract NYC app from your browser&apos;s install prompt.
             </p>
           </div>
           {!pushSupported ? (
-            <span className="text-xs text-gray-400 italic shrink-0">Not supported</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 italic shrink-0">Not supported</span>
           ) : pushPermission === 'denied' ? (
             <span className="text-xs text-red-500 shrink-0">Blocked in browser</span>
           ) : preferences.pushEnabled && pushPermission === 'granted' ? (
@@ -388,7 +388,7 @@ export default function NotificationPreferences() {
                 <p className="text-sm font-medium text-gray-900 dark:text-white">
                   {item.label}
                 </p>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                <p className="text-sm text-gray-600 dark:text-gray-400 mt-0.5">
                   {item.description}
                 </p>
               </div>
@@ -403,7 +403,7 @@ export default function NotificationPreferences() {
       </section>
 
       {saving && (
-        <p className="text-xs text-gray-400 dark:text-gray-500 pt-3 text-right">
+        <p className="text-xs text-gray-600 dark:text-gray-400 pt-3 text-right">
           Saving…
         </p>
       )}

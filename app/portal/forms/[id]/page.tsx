@@ -17,19 +17,19 @@ import { useToast } from '@/hooks/useToast';
 import type { CustomForm, FormField, FormFieldType, FormResponse } from '@/types';
 
 // ─── Constants ───
-const FIELD_TYPES: { value: FormFieldType; label: string; icon: string }[] = [
-  { value: 'text', label: 'Short Text', icon: '✏️' },
-  { value: 'textarea', label: 'Long Text', icon: '📝' },
-  { value: 'email', label: 'Email', icon: '📧' },
-  { value: 'phone', label: 'Phone', icon: '📱' },
-  { value: 'number', label: 'Number', icon: '🔢' },
-  { value: 'select', label: 'Dropdown', icon: '📋' },
-  { value: 'multiselect', label: 'Multi-select', icon: '☑️' },
-  { value: 'radio', label: 'Single Choice', icon: '🔘' },
-  { value: 'checkbox', label: 'Checkboxes', icon: '✅' },
-  { value: 'date', label: 'Date', icon: '📅' },
-  { value: 'rating', label: 'Star Rating', icon: '⭐' },
-  { value: 'scale', label: 'Scale (1–10)', icon: '📊' },
+const FIELD_TYPES: { value: FormFieldType; label: string }[] = [
+  { value: 'text', label: 'Short Text' },
+  { value: 'textarea', label: 'Long Text' },
+  { value: 'email', label: 'Email' },
+  { value: 'phone', label: 'Phone' },
+  { value: 'number', label: 'Number' },
+  { value: 'select', label: 'Dropdown' },
+  { value: 'multiselect', label: 'Multi-select' },
+  { value: 'radio', label: 'Single Choice' },
+  { value: 'checkbox', label: 'Checkboxes' },
+  { value: 'date', label: 'Date' },
+  { value: 'rating', label: 'Star Rating' },
+  { value: 'scale', label: 'Scale (1–10)' },
 ];
 
 const STATUS_COLORS: Record<string, 'green' | 'gold' | 'gray'> = {
@@ -71,7 +71,7 @@ function FieldEditor({
       <div className="flex items-center gap-3">
         <button
           type="button"
-          className="text-gray-400 hover:text-gray-600 cursor-grab"
+          className="text-gray-600 dark:text-gray-400 hover:text-gray-600 cursor-grab"
           title="Drag to reorder"
         >
           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -80,22 +80,21 @@ function FieldEditor({
             <circle cx="9" cy="19" r="1.5" /><circle cx="15" cy="19" r="1.5" />
           </svg>
         </button>
-        <span className="text-sm">{typeInfo?.icon}</span>
         <button
           type="button"
           className="flex-1 text-left text-sm font-medium text-gray-900 dark:text-white truncate"
           onClick={() => setExpanded(!expanded)}
         >
-          {field.label || <span className="text-gray-400 italic">Untitled field</span>}
+          {field.label || <span className="text-gray-600 dark:text-gray-400 italic">Untitled field</span>}
           {field.required && <span className="text-red-500 ml-1">*</span>}
         </button>
-        <span className="text-xs text-gray-400 shrink-0">{typeInfo?.label}</span>
+        <span className="text-xs text-gray-600 dark:text-gray-400 shrink-0">{typeInfo?.label}</span>
         <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
             onClick={onMoveUp}
             disabled={index === 0}
-            className="p-1 text-gray-400 hover:text-gray-600 disabled:opacity-30"
+            className="p-1 text-gray-600 dark:text-gray-400 hover:text-gray-600 disabled:opacity-30"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
@@ -105,7 +104,7 @@ function FieldEditor({
             type="button"
             onClick={onMoveDown}
             disabled={index === total - 1}
-            className="p-1 text-gray-400 hover:text-gray-600 disabled:opacity-30"
+            className="p-1 text-gray-600 dark:text-gray-400 hover:text-gray-600 disabled:opacity-30"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -114,7 +113,7 @@ function FieldEditor({
           <button
             type="button"
             onClick={onDelete}
-            className="p-1 text-gray-400 hover:text-red-600 transition-colors"
+            className="p-1 text-gray-600 dark:text-gray-400 hover:text-red-600 transition-colors"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -155,7 +154,7 @@ function FieldEditor({
               >
                 {FIELD_TYPES.map((t) => (
                   <option key={t.value} value={t.value}>
-                    {t.icon} {t.label}
+                    {t.label}
                   </option>
                 ))}
               </select>
@@ -200,7 +199,7 @@ function FieldEditor({
                         const updated = (field.options || []).filter((_, j) => j !== i);
                         onChange({ ...field, options: updated });
                       }}
-                      className="p-1.5 text-gray-400 hover:text-red-500"
+                      className="p-1.5 text-gray-600 dark:text-gray-400 hover:text-red-500"
                     >
                       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -216,7 +215,7 @@ function FieldEditor({
                       options: [...(field.options || []), `Option ${(field.options || []).length + 1}`],
                     })
                   }
-                  className="text-sm text-cranberry-600 hover:text-cranberry-700 font-medium"
+                  className="text-sm text-brand hover:text-cranberry-700 font-medium"
                 >
                   + Add option
                 </button>
@@ -248,7 +247,7 @@ function FieldEditor({
               type="checkbox"
               checked={field.required}
               onChange={(e) => onChange({ ...field, required: e.target.checked })}
-              className="w-4 h-4 rounded border-gray-300 text-cranberry focus:ring-cranberry"
+              className="w-4 h-4 rounded border-gray-300 text-brand focus:ring-cranberry"
             />
             <span className="text-sm text-gray-700 dark:text-gray-300">Required</span>
           </label>
@@ -354,7 +353,7 @@ function ResponsesView({ formId, fields }: { formId: string; fields: FormField[]
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-gray-600 dark:text-gray-400">
           {responses.length} response{responses.length !== 1 ? 's' : ''}
         </p>
         <Button size="sm" variant="secondary" onClick={exportCSV}>
@@ -366,14 +365,14 @@ function ResponsesView({ formId, fields }: { formId: string; fields: FormField[]
       </div>
 
       {/* Table view */}
-      <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
+      <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 dark:bg-gray-800">
             <tr>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">When</th>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Respondent</th>
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 dark:text-gray-400 ">When</th>
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-600 dark:text-gray-400 ">Respondent</th>
               {fields.map((f) => (
-                <th key={f.id} className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase max-w-[200px] truncate">
+                <th key={f.id} className="px-4 py-3 text-left text-xs font-medium text-gray-600 dark:text-gray-400 max-w-[200px] truncate">
                   {f.label}
                 </th>
               ))}
@@ -383,7 +382,7 @@ function ResponsesView({ formId, fields }: { formId: string; fields: FormField[]
           <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
             {responses.map((r) => (
               <tr key={r.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50">
-                <td className="px-4 py-3 text-gray-500 whitespace-nowrap">
+                <td className="px-4 py-3 text-gray-600 dark:text-gray-400 whitespace-nowrap">
                   {new Date(r.submittedAt).toLocaleDateString()}
                 </td>
                 <td className="px-4 py-3">
@@ -391,7 +390,7 @@ function ResponsesView({ formId, fields }: { formId: string; fields: FormField[]
                     {r.respondentName || '—'}
                   </div>
                   {r.respondentEmail && (
-                    <div className="text-xs text-gray-400">{r.respondentEmail}</div>
+                    <div className="text-xs text-gray-600 dark:text-gray-400">{r.respondentEmail}</div>
                   )}
                 </td>
                 {fields.map((f) => {
@@ -411,7 +410,7 @@ function ResponsesView({ formId, fields }: { formId: string; fields: FormField[]
                 <td className="px-4 py-3">
                   <button
                     onClick={() => handleDeleteResponse(r.id)}
-                    className="p-1 text-gray-400 hover:text-red-500 transition-colors"
+                    className="p-1 text-gray-600 dark:text-gray-400 hover:text-red-500 transition-colors"
                     title="Delete response"
                   >
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -571,7 +570,7 @@ export default function FormBuilderPage() {
   if (!form) {
     return (
       <div className="max-w-2xl mx-auto py-12 text-center">
-        <h1 className="font-display text-2xl font-bold text-gray-900 dark:text-white mb-2">Form Not Found</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white mb-2">Form Not Found</h1>
         <Button variant="ghost" onClick={() => router.push('/portal/forms')}>
           ← Back to Forms
         </Button>
@@ -586,7 +585,7 @@ export default function FormBuilderPage() {
         <div className="flex items-center gap-3">
           <button
             onClick={() => router.push('/portal/forms')}
-            className="p-2 text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
+            className="p-2 text-gray-600 dark:text-gray-400 hover:text-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -605,7 +604,7 @@ export default function FormBuilderPage() {
             {form.status === 'active' && (
               <button
                 onClick={copyLink}
-                className="text-xs text-cranberry-600 hover:text-cranberry-700 flex items-center gap-1 mt-0.5"
+                className="text-xs text-brand hover:text-cranberry-700 flex items-center gap-1 mt-0.5"
               >
                 <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
@@ -628,7 +627,7 @@ export default function FormBuilderPage() {
             variant={form.status === 'active' ? 'secondary' : 'primary'}
             onClick={toggleStatus}
           >
-            {form.status === 'active' ? '⏸ Close' : '🚀 Publish'}
+            {form.status === 'active' ? 'Close' : 'Publish'}
           </Button>
           <Button size="sm" onClick={handleSave} loading={saving} disabled={!hasChanges}>
             Save
@@ -664,7 +663,7 @@ export default function FormBuilderPage() {
           {/* Fields */}
           {form.fields.length === 0 ? (
             <Card className="p-8 text-center">
-              <p className="text-gray-500 mb-3">No fields yet. Add your first field to get started.</p>
+              <p className="text-gray-600 dark:text-gray-400 mb-3">No fields yet. Add your first field to get started.</p>
               <Button onClick={() => setShowAddField(true)}>
                 + Add Field
               </Button>
@@ -685,7 +684,7 @@ export default function FormBuilderPage() {
               ))}
               <button
                 onClick={() => setShowAddField(true)}
-                className="w-full py-3 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl text-sm text-gray-500 hover:border-cranberry-400 hover:text-cranberry-600 transition-colors"
+                className="w-full py-3 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:border-cranberry-400 hover:text-cranberry-600 transition-colors"
               >
                 + Add Field
               </button>
@@ -706,7 +705,7 @@ export default function FormBuilderPage() {
             {form.title}
           </h2>
           {form.description && (
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">{form.description}</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">{form.description}</p>
           )}
           <div className="space-y-5">
             {form.fields.map((field) => (
@@ -730,7 +729,6 @@ export default function FormBuilderPage() {
               onClick={() => addField(type.value)}
               className="p-4 rounded-xl border-2 border-gray-200 dark:border-gray-700 hover:border-cranberry-400 hover:bg-cranberry-50/50 dark:hover:bg-cranberry-900/10 transition-all text-left"
             >
-              <span className="text-2xl block mb-1">{type.icon}</span>
               <span className="text-sm font-medium text-gray-900 dark:text-white">{type.label}</span>
             </button>
           ))}
@@ -743,7 +741,7 @@ export default function FormBuilderPage() {
           <label className="flex items-center justify-between gap-3 cursor-pointer">
             <div>
               <p className="text-sm font-medium text-gray-900 dark:text-white">Require login to submit</p>
-              <p className="text-xs text-gray-500">Respondents must sign in with their member account</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400">Respondents must sign in with their member account</p>
             </div>
             <input
               type="checkbox"
@@ -758,7 +756,7 @@ export default function FormBuilderPage() {
                   },
                 })
               }
-              className="w-4 h-4 rounded border-gray-300 text-cranberry focus:ring-cranberry"
+              className="w-4 h-4 rounded border-gray-300 text-brand focus:ring-cranberry"
             />
           </label>
 
@@ -766,7 +764,7 @@ export default function FormBuilderPage() {
             <label className="flex items-center justify-between gap-3 cursor-pointer">
               <div>
                 <p className="text-sm font-medium text-gray-900 dark:text-white">Allow anonymous responses</p>
-                <p className="text-xs text-gray-500">Don&apos;t require name/email to submit</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">Don&apos;t require name/email to submit</p>
               </div>
               <input
                 type="checkbox"
@@ -776,7 +774,7 @@ export default function FormBuilderPage() {
                     settings: { ...form.settings, allowAnonymous: e.target.checked },
                   })
                 }
-                className="w-4 h-4 rounded border-gray-300 text-cranberry focus:ring-cranberry"
+                className="w-4 h-4 rounded border-gray-300 text-brand focus:ring-cranberry"
               />
             </label>
           )}
@@ -784,7 +782,7 @@ export default function FormBuilderPage() {
           <label className="flex items-center justify-between gap-3 cursor-pointer">
             <div>
               <p className="text-sm font-medium text-gray-900 dark:text-white">Limit one response per person</p>
-              <p className="text-xs text-gray-500">{form.settings.requireLogin ? 'Based on member account' : 'Based on email address'}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400">{form.settings.requireLogin ? 'Based on member account' : 'Based on email address'}</p>
             </div>
             <input
               type="checkbox"
@@ -794,14 +792,14 @@ export default function FormBuilderPage() {
                   settings: { ...form.settings, limitOneResponse: e.target.checked },
                 })
               }
-              className="w-4 h-4 rounded border-gray-300 text-cranberry focus:ring-cranberry"
+              className="w-4 h-4 rounded border-gray-300 text-brand focus:ring-cranberry"
             />
           </label>
 
           <label className="flex items-center justify-between gap-3 cursor-pointer">
             <div>
               <p className="text-sm font-medium text-gray-900 dark:text-white">Show progress bar</p>
-              <p className="text-xs text-gray-500">Show respondents how many fields remain</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400">Show respondents how many fields remain</p>
             </div>
             <input
               type="checkbox"
@@ -811,7 +809,7 @@ export default function FormBuilderPage() {
                   settings: { ...form.settings, showProgressBar: e.target.checked },
                 })
               }
-              className="w-4 h-4 rounded border-gray-300 text-cranberry focus:ring-cranberry"
+              className="w-4 h-4 rounded border-gray-300 text-brand focus:ring-cranberry"
             />
           </label>
 
@@ -867,7 +865,7 @@ function PreviewField({ field }: { field: FormField }) {
   );
 
   const helperEl = field.description ? (
-    <p className="text-xs text-gray-400 mt-1">{field.description}</p>
+    <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">{field.description}</p>
   ) : null;
 
   switch (field.type) {
@@ -966,7 +964,7 @@ function PreviewField({ field }: { field: FormField }) {
         <div>
           {labelEl}
           <div className="flex items-center gap-2">
-            <span className="text-xs text-gray-400">{field.min || 1}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{field.min || 1}</span>
             <div className="flex-1 flex gap-1">
               {Array.from(
                 { length: (field.max || 10) - (field.min || 1) + 1 },
@@ -981,7 +979,7 @@ function PreviewField({ field }: { field: FormField }) {
                 ),
               )}
             </div>
-            <span className="text-xs text-gray-400">{field.max || 10}</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">{field.max || 10}</span>
           </div>
           {helperEl}
         </div>

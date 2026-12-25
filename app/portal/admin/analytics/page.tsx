@@ -110,7 +110,7 @@ function KpiSkeleton() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className="bg-white dark:bg-gray-900 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800 animate-pulse">
+        <div key={i} className="bg-white dark:bg-gray-900 rounded-2xl p-5 animate-pulse">
           <div className="h-4 w-20 bg-gray-200 dark:bg-gray-700 rounded mb-3" />
           <div className="h-8 w-24 bg-gray-200 dark:bg-gray-700 rounded mb-2" />
           <div className="h-3 w-16 bg-gray-100 dark:bg-gray-800 rounded" />
@@ -122,7 +122,7 @@ function KpiSkeleton() {
 
 function ChartSkeleton({ h = 'h-56' }: { h?: string }) {
   return (
-    <div className={`bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 animate-pulse ${h}`}>
+    <div className={`bg-white dark:bg-gray-900 rounded-2xl p-6 animate-pulse ${h}`}>
       <div className="h-4 w-40 bg-gray-200 dark:bg-gray-700 rounded mb-4" />
       <div className="h-full w-full bg-gray-100 dark:bg-gray-800 rounded-xl" />
     </div>
@@ -166,7 +166,7 @@ function ProgressRing({ value, label, color = '#9B1B30' }: { value: number; labe
       <span className="text-xl font-bold text-gray-900 dark:text-white -mt-[68px] mb-8">
         {Math.round(value)}%
       </span>
-      <p className="text-sm text-gray-500 dark:text-gray-400 text-center font-medium">{label}</p>
+      <p className="text-sm text-gray-600 dark:text-gray-400 text-center font-medium">{label}</p>
     </div>
   );
 }
@@ -222,7 +222,7 @@ export default function AnalyticsDashboard() {
     return (
       <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
         <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Access Restricted</h2>
-        <p className="text-gray-500 dark:text-gray-400">
+        <p className="text-gray-600 dark:text-gray-400">
           Only board members, the president, and the treasurer can view analytics.
         </p>
       </div>
@@ -254,10 +254,10 @@ export default function AnalyticsDashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white font-display">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white font-display">
             Analytics Dashboard
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
             Club performance at a glance
           </p>
         </div>
@@ -280,7 +280,7 @@ export default function AnalyticsDashboard() {
                 <Badge variant={growthIsPositive ? 'green' : 'red'}>
                   {growthIsPositive ? '↑' : '↓'} {Math.abs(overview.memberGrowthPercent).toFixed(1)}%
                 </Badge>
-                <span className="text-gray-400 dark:text-gray-500">vs last month</span>
+                <span className="text-gray-600 dark:text-gray-400">vs last month</span>
               </span>
             }
           />
@@ -303,7 +303,7 @@ export default function AnalyticsDashboard() {
             label="Avg Event Attendance"
             value={events.avgAttendance}
             footer={
-              <span className="text-xs text-gray-400 dark:text-gray-500">
+              <span className="text-xs text-gray-600 dark:text-gray-400">
                 {events.totalEventsThisYear} events this year
               </span>
             }
@@ -315,7 +315,7 @@ export default function AnalyticsDashboard() {
             label="Service Hours"
             value={serviceHours.totalApprovedHours.toLocaleString()}
             footer={
-              <span className="text-xs text-gray-400 dark:text-gray-500">
+              <span className="text-xs text-gray-600 dark:text-gray-400">
                 {serviceHours.avgHoursPerMember.toFixed(1)} avg per member
               </span>
             }
@@ -353,12 +353,12 @@ export default function AnalyticsDashboard() {
         <section aria-label="Top service contributors">
           <SectionCard title="Top Service Contributors" subtitle="Hours logged (top 5)">
             {topContributors.length === 0 ? (
-              <p className="text-sm text-gray-400 dark:text-gray-500 py-4">No contributors yet</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400 py-4">No contributors yet</p>
             ) : (
               <div className="space-y-3">
                 {topContributors.map((c, i) => (
                   <div key={c.memberId} className="flex items-center gap-3">
-                    <span className="text-xs font-bold text-gray-400 dark:text-gray-500 w-5 text-right">
+                    <span className="text-xs font-bold text-gray-600 dark:text-gray-400 w-5 text-right">
                       {i + 1}
                     </span>
                     <div className="flex-1 min-w-0">
@@ -366,7 +366,7 @@ export default function AnalyticsDashboard() {
                         <span className="text-sm font-medium text-gray-700 dark:text-gray-300 truncate">
                           {c.memberName}
                         </span>
-                        <span className="text-xs font-semibold text-gray-500 dark:text-gray-400 ml-2">
+                        <span className="text-xs font-semibold text-gray-600 dark:text-gray-400 ml-2">
                           {c.hours} hrs
                         </span>
                       </div>
@@ -425,10 +425,10 @@ function KpiCard({
   footer?: React.ReactNode;
 }) {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl p-5 shadow-sm border border-gray-100 dark:border-gray-800 flex flex-col gap-2">
-      <div className="flex items-center gap-2 text-gray-400 dark:text-gray-500">
+    <div className="bg-white dark:bg-gray-900 rounded-2xl p-5 flex flex-col gap-2">
+      <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
         {icon}
-        <span className="text-xs font-medium uppercase tracking-wide">{label}</span>
+        <span className="text-xs font-medium ">{label}</span>
       </div>
       <p className="text-3xl font-bold text-gray-900 dark:text-white font-display">{value}</p>
       {footer && <div>{footer}</div>}
@@ -446,10 +446,10 @@ function SectionCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+    <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 ">
       <div className="mb-4">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{title}</h2>
-        {subtitle && <p className="text-sm text-gray-400 dark:text-gray-500">{subtitle}</p>}
+        {subtitle && <p className="text-sm text-gray-600 dark:text-gray-400">{subtitle}</p>}
       </div>
       {children}
     </div>

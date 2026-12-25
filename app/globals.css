@@ -158,85 +158,56 @@
            dark:hover:border-cranberry-800;
   }
 
-  /* ══════════════════════════════════════════════════
-     Civic Editorial — portal-scoped surfaces
-     Warm "annual-report" canvas, soft halo shadows,
-     editorial serif headings. Applied only under
-     .portal-theme so the public site is unaffected.
-     ══════════════════════════════════════════════════ */
+  /* ── Member portal surfaces ──
+     Same type and colour as the public site. A surface is a white fill on a
+     light grey page: no outline, no shadow. */
   .portal-theme {
-    @apply bg-cream text-ink dark:bg-[#17120f] dark:text-gray-100;
+    @apply bg-gray-100 text-gray-900 dark:bg-gray-950 dark:text-gray-100;
   }
-  /* Route the shared .card utility through the warm treatment inside the portal */
-  .portal-theme .card {
-    @apply rounded-card border-black/[0.06] dark:border-white/[0.07] shadow-soft dark:bg-[#211a16];
-  }
-  /* Elevated surface (replaces flat 1px-border cards inside the portal) */
-  .p-card {
-    @apply bg-white dark:bg-[#211a16] rounded-card border border-black/[0.06] dark:border-white/[0.07] shadow-soft;
-  }
+  .portal-theme .card,
+  .p-card,
   .p-tile {
-    @apply bg-white dark:bg-[#211a16] rounded-tile border border-black/[0.05] dark:border-white/[0.06] shadow-tile;
+    @apply bg-white dark:bg-gray-900 rounded-card border-0 shadow-none;
   }
-  /* Branded dashboard hero */
-  .p-hero {
-    @apply relative overflow-hidden rounded-card text-white shadow-lift;
-    background: linear-gradient(135deg, #3d0a14 0%, #5e0f28 46%, #9b1b30 108%);
+  .portal-theme .card-interactive {
+    @apply hover:bg-gray-50 dark:hover:bg-gray-800;
   }
-  /* Quick-action tile */
+  /* Quick link on the dashboard */
   .p-qa {
-    @apply flex flex-col gap-2.5 p-tile p-4
-           transition-transform transition-shadow duration-150
-           hover:-translate-y-0.5 hover:shadow-soft;
-  }
-  .p-ic {
-    @apply w-9 h-9 rounded-[11px] grid place-items-center text-white shrink-0;
-  }
-  /* Status chips */
-  .p-chip {
-    @apply inline-flex items-center gap-1.5 rounded-full text-xs font-bold px-2.5 py-1;
-  }
-  .p-chip-good {
-    @apply p-chip bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300;
-  }
-  .p-chip-bad {
-    @apply p-chip bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300;
-  }
-  /* Gold "premium" pill (member badge, highlights) */
-  .p-pill-gold {
-    @apply inline-flex items-center rounded-full text-[10px] font-extrabold uppercase tracking-[0.08em]
-           text-gold-800 border border-gold px-2 py-0.5 dark:text-gold-300;
+    @apply flex items-center gap-3 p-tile p-4 transition-colors duration-150
+           hover:bg-cranberry-50 dark:hover:bg-gray-800
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500;
   }
 
-  /* Badges */
+  /* Status words: coloured text, no pill */
   .badge {
-    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    @apply inline-flex items-center gap-1 text-xs font-semibold;
   }
   .badge-cranberry {
-    @apply badge bg-cranberry-100 text-cranberry-800 dark:bg-cranberry-900/40 dark:text-cranberry-300;
+    @apply badge text-cranberry-700 dark:text-cranberry-300;
   }
   .badge-gold {
-    @apply badge bg-gold-100 text-gold-800 dark:bg-gold-900/40 dark:text-gold-300;
+    @apply badge text-gold-900 dark:text-gold-300;
   }
   .badge-azure {
-    @apply badge bg-azure-100 text-azure-900 dark:bg-azure-950/40 dark:text-azure-300;
+    @apply badge text-azure-900 dark:text-azure-300;
   }
   .badge-green {
-    @apply badge bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300;
+    @apply badge text-emerald-700 dark:text-emerald-300;
   }
   .badge-amber {
-    @apply badge bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300;
+    @apply badge text-amber-800 dark:text-amber-300;
   }
   .badge-blue {
-    @apply badge bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300;
+    @apply badge text-blue-700 dark:text-blue-300;
   }
   .badge-gray {
-    @apply badge bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300;
+    @apply badge text-gray-600 dark:text-gray-300;
   }
 
   /* Guide page prose cards & tables */
   .prose-card {
-    @apply bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6;
+    @apply bg-white dark:bg-gray-900 rounded-2xl p-6;
   }
   .prose-card h3 {
     @apply font-display font-bold text-gray-900 dark:text-white text-lg mb-2;

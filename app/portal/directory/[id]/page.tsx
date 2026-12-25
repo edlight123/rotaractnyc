@@ -100,14 +100,14 @@ function PropertyRow({
 
   return (
     <div className="flex items-start gap-3 py-2.5">
-      <span className="mt-0.5 shrink-0 text-gray-400 dark:text-gray-500">
+      <span className="mt-0.5 shrink-0 text-gray-600 dark:text-gray-400">
         <Icon className="w-4 h-4" />
       </span>
       <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-baseline sm:gap-3">
-        <dt className="w-36 shrink-0 text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
+        <dt className="w-36 shrink-0 text-xs font-medium text-gray-600 dark:text-gray-400 flex items-center gap-1.5">
           {label}
           {adminOnly && (
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-gold-100 text-gold-700 dark:bg-gold-900/30 dark:text-gold-400 uppercase tracking-wide">
+            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold bg-gold-100 text-gold-700 dark:bg-gold-900/30 dark:text-gold-400 ">
               Admin
             </span>
           )}
@@ -423,7 +423,7 @@ export default function PortalMemberDetailPage() {
     return (
       <PageContainer width="narrow">
         <div className="text-center py-20">
-          <p className="text-gray-500 mb-4">Member not found.</p>
+          <p className="text-gray-600 dark:text-gray-400 mb-4">Member not found.</p>
           <Button variant="secondary" onClick={() => router.push('/portal/directory')}>
             Back to Directory
           </Button>
@@ -443,7 +443,7 @@ export default function PortalMemberDetailPage() {
       <div className="flex items-center justify-between gap-3">
         <Link
           href="/portal/directory"
-          className="group inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-cranberry dark:text-gray-400 dark:hover:text-cranberry-400 transition-colors"
+          className="group inline-flex items-center gap-1.5 text-sm text-gray-600 hover:text-cranberry dark:text-gray-400 dark:hover:text-cranberry-400 transition-colors"
         >
           <ChevronLeft className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
           Directory
@@ -508,7 +508,7 @@ export default function PortalMemberDetailPage() {
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
               {member.displayName || `${member.firstName || ''} ${member.lastName || ''}`.trim() || 'Member'}
             </h1>
             <div className="flex flex-wrap items-center gap-2 mt-2">
@@ -680,9 +680,9 @@ export default function PortalMemberDetailPage() {
 
       {/* Self-edit hint (incl. profile photo) */}
       {isSelf && (
-        <div className="bg-gradient-to-br from-cranberry-50 to-gold-50 dark:from-cranberry-900/20 dark:to-gold-900/10 border border-cranberry-100 dark:border-cranberry-900/40 rounded-2xl p-5 flex items-start gap-4">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl p-5 flex items-start gap-4">
           <div className="shrink-0 w-10 h-10 rounded-full bg-white/70 dark:bg-gray-900/40 flex items-center justify-center">
-            <Pencil className="w-5 h-5 text-cranberry" />
+            <Pencil className="w-5 h-5 text-brand" />
           </div>
           <div className="flex-1">
             <p className="font-semibold text-gray-900 dark:text-white">This is your profile</p>
@@ -702,7 +702,7 @@ export default function PortalMemberDetailPage() {
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div>
               <h3 className="font-display font-bold text-gray-900 dark:text-white">Edit Profile</h3>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
                 Update this member&apos;s name, bio, contact info, and committee on their behalf.
               </p>
             </div>
@@ -810,7 +810,7 @@ export default function PortalMemberDetailPage() {
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div>
               <h3 className="font-display font-bold text-gray-900 dark:text-white">Admin Actions</h3>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
                 {isPresident
                   ? 'You can change role, status, board title, or remove this member.'
                   : 'You can promote a member to Board, or change their status. Only the President can change other roles or delete members.'}
@@ -883,8 +883,8 @@ export default function PortalMemberDetailPage() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Org email created</h3>
-              <p className="text-xs text-gray-500 mt-0.5">
-                This temporary password is shown only once — copy it now.
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
+                This temporary password is shown only once. Copy it now.
               </p>
             </div>
             <Button
@@ -899,7 +899,7 @@ export default function PortalMemberDetailPage() {
           <div className="divide-y divide-gray-100 dark:divide-gray-800">
             <div className="flex items-center justify-between gap-3 py-2.5">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500">Org Email</p>
+                <p className="text-xs font-semibold text-gray-600 dark:text-gray-400">Org Email</p>
                 <p className="text-sm font-medium text-gray-900 dark:text-white break-all">
                   {provisionResult.orgEmail}
                 </p>
@@ -914,7 +914,7 @@ export default function PortalMemberDetailPage() {
             </div>
             <div className="flex items-center justify-between gap-3 py-2.5">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500">
+                <p className="text-xs font-semibold text-gray-600 dark:text-gray-400">
                   Temporary Password
                 </p>
                 <p className="text-sm font-medium font-mono text-gray-900 dark:text-white break-all">
@@ -933,7 +933,7 @@ export default function PortalMemberDetailPage() {
 
           <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
             {provisionResult.paused
-              ? 'Email delivery is currently paused — share these sign-in details with the member manually.'
+              ? 'Email delivery is currently paused. Share these sign-in details with the member manually.'
               : provisionResult.emailed
                 ? 'Sign-in details were emailed to their personal address.'
                 : 'Share these sign-in details with the member.'}
@@ -945,7 +945,7 @@ export default function PortalMemberDetailPage() {
       {sameCommittee.length > 0 && (
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-gray-400" />
+            <Users className="w-4 h-4 text-gray-600 dark:text-gray-400" />
             <h3 className="font-display font-bold text-gray-900 dark:text-white">
               More from {member.committee}
             </h3>

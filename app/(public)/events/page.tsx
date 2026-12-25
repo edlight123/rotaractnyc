@@ -26,9 +26,14 @@ export default async function EventsPage({
 
   return (
     <>
-      <HeroSection title="Events" subtitle="Service days, meetings and socials. Guests are welcome, no membership needed." size="sm" />
+      <HeroSection
+        title="Events"
+        subtitle="Service days, meetings and socials. Guests are welcome, no membership needed."
+        image="/media/albums/pickleball-2025/photo_0029.jpg"
+        imagePosition="50% 45%"
+      />
 
-      <section className="bg-white pb-20 pt-8 dark:bg-gray-950">
+      <section className="bg-white pb-24 pt-10 dark:bg-gray-950">
         <div className="container-page">
           <EventsFilter events={events} initialHost={initialHost} />
         </div>

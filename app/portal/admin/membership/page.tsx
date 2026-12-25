@@ -164,7 +164,7 @@ export default function MembershipAdminPage() {
         setCopiedKey(key);
         setTimeout(() => setCopiedKey((k) => (k === key ? null : k)), 1500);
       } catch {
-        toast('Copy failed — select and copy manually', 'error');
+        toast('Copy failed. Select and copy manually', 'error');
       }
     },
     [toast],
@@ -243,7 +243,7 @@ export default function MembershipAdminPage() {
       toast(
         data.emailed
           ? `New password emailed to ${nameOf(m)}`
-          : `Password reset — copy and share the details below`,
+          : `Password reset. Copy and share the details below`,
       );
     } catch {
       toast(`Failed to reset the password for ${nameOf(m)}`, 'error');
@@ -294,7 +294,7 @@ export default function MembershipAdminPage() {
   };
 
   if (authLoading || (allowed && loading)) {
-    return <div className="flex justify-center py-24"><Spinner className="w-8 h-8 text-cranberry" /></div>;
+    return <div className="flex justify-center py-24"><Spinner className="w-8 h-8 text-brand" /></div>;
   }
   if (!allowed) return null;
 
@@ -302,9 +302,9 @@ export default function MembershipAdminPage() {
     <div className="max-w-4xl mx-auto space-y-8 pb-16">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">Membership</h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
-          Applications, onboarding progress, and membership health — the Membership Chair&apos;s workspace.
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Membership</h1>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
+          Applications, onboarding progress, and membership health, the Membership Chair&apos;s workspace.
         </p>
       </div>
 
@@ -322,8 +322,8 @@ export default function MembershipAdminPage() {
           { label: 'Incomplete profiles', value: incompleteProfiles },
         ].map((s) => (
           <div key={s.label} className="p-card p-4">
-            <p className={`text-2xl font-display font-bold ${s.highlight ? 'text-cranberry' : 'text-gray-900 dark:text-white'}`}>{s.value}</p>
-            <p className="text-xs text-gray-500 mt-0.5">{s.label}</p>
+            <p className={`text-2xl font-display font-bold ${s.highlight ? 'text-brand' : 'text-gray-900 dark:text-white'}`}>{s.value}</p>
+            <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{s.label}</p>
           </div>
         ))}
       </div>
@@ -335,7 +335,7 @@ export default function MembershipAdminPage() {
         </h2>
         {pending.length === 0 ? (
           <div className="text-center py-8 bg-white dark:bg-gray-900 rounded-xl border border-dashed border-gray-200 dark:border-gray-800">
-            <p className="text-sm text-gray-400">No pending applications — all caught up! 🎉</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">No pending applications. You&apos;re all caught up.</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -344,7 +344,7 @@ export default function MembershipAdminPage() {
                 <Avatar src={m.photoURL} alt={nameOf(m)} size="sm" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{nameOf(m)}</p>
-                  <p className="text-xs text-gray-400 truncate">{m.email}</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 truncate">{m.email}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   <Button size="sm" onClick={() => setStatus(m, 'active')} loading={actingId === m.id}>Approve</Button>
@@ -361,12 +361,12 @@ export default function MembershipAdminPage() {
       {/* Onboarding pipeline */}
       <section>
         <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white mb-1">Onboarding Pipeline</h2>
-        <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+        <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
           Members who joined in the last 60 days and how complete their profile is.
         </p>
         {recentJoiners.length === 0 ? (
           <div className="text-center py-8 bg-white dark:bg-gray-900 rounded-xl border border-dashed border-gray-200 dark:border-gray-800">
-            <p className="text-sm text-gray-400">No new members in the last 60 days.</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">No new members in the last 60 days.</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -377,14 +377,14 @@ export default function MembershipAdminPage() {
                   <Avatar src={m.photoURL} alt={nameOf(m)} size="sm" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{nameOf(m)}</p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-gray-600 dark:text-gray-400">
                       Joined {m.joinedAt || m.createdAt ? formatDate(m.joinedAt || m.createdAt!, { month: 'short' }) : '—'}
                     </p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
                     {m.onboardingComplete && <Badge variant="green">Onboarded</Badge>}
                     <div className="w-24">
-                      <div className="flex justify-between text-[10px] text-gray-400 mb-0.5">
+                      <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400 mb-0.5">
                         <span>Profile</span>
                         <span className={pct === 100 ? 'text-emerald-500 font-semibold' : ''}>{pct}%</span>
                       </div>
@@ -424,14 +424,14 @@ export default function MembershipAdminPage() {
             ) : undefined
           }
         />
-        <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+        <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
           Active members without an @rotaractnyc.org address. Emails are paused, so the temporary
           password shown here is the primary way to hand off credentials.
         </p>
 
         {needsOrgEmail.length === 0 && Object.keys(provisionResults).length === 0 ? (
           <div className="text-center py-8 bg-white dark:bg-gray-900 rounded-xl border border-dashed border-gray-200 dark:border-gray-800">
-            <p className="text-sm text-gray-400">Every active member has an org email 🎉</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">Every active member has an org email</p>
           </div>
         ) : (
           <div className="p-card divide-y divide-gray-100 dark:divide-gray-800">
@@ -441,7 +441,7 @@ export default function MembershipAdminPage() {
                 <Avatar src={m.photoURL} alt={nameOf(m)} size="sm" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{nameOf(m)}</p>
-                  <p className="text-xs text-gray-500 truncate">{m.personalEmail || m.email || 'No email on file'}</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 truncate">{m.personalEmail || m.email || 'No email on file'}</p>
                 </div>
                 <div className="shrink-0">
                   <Button
@@ -469,7 +469,7 @@ export default function MembershipAdminPage() {
                       <Avatar src={m.photoURL} alt={nameOf(m)} size="sm" />
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{nameOf(m)}</p>
-                        <p className="text-xs text-gray-500 truncate">
+                        <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
                           {/* Credential emails send with ignorePause=true, so a
                               successful send is real even when bulk emails are
                               paused — check `emailed` first. */}
@@ -477,7 +477,7 @@ export default function MembershipAdminPage() {
                             ? r.reset
                               ? '✓ New password emailed to their personal address'
                               : '✓ Login details emailed to their personal address'
-                            : 'Couldn’t auto-email — copy & share the details below'}
+                            : 'Couldn’t auto-email. Copy & share the details below'}
                         </p>
                       </div>
                       <Badge variant={r.reset ? 'azure' : 'green'} className="shrink-0">
@@ -486,20 +486,20 @@ export default function MembershipAdminPage() {
                     </div>
                     {r.suspended && (
                       <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
-                        This Workspace account is suspended — the new password won’t work until
+                        This Workspace account is suspended. The new password won’t work until
                         it’s re-enabled in Google Admin.
                       </p>
                     )}
                     <div className="mt-3 rounded-lg bg-gray-50 dark:bg-gray-800/50 p-3 space-y-2">
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500 w-20 shrink-0">Email</span>
+                        <span className="text-xs font-semibold text-gray-600 dark:text-gray-400 w-20 shrink-0">Email</span>
                         <code className="flex-1 min-w-0 truncate text-sm text-gray-900 dark:text-gray-100">{r.orgEmail}</code>
                         <Button size="sm" variant="ghost" onClick={() => copy(emailKey, r.orgEmail)}>
                           {copiedKey === emailKey ? 'Copied' : 'Copy'}
                         </Button>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gray-500 w-20 shrink-0">Password</span>
+                        <span className="text-xs font-semibold text-gray-600 dark:text-gray-400 w-20 shrink-0">Password</span>
                         <code className="flex-1 min-w-0 truncate text-sm font-semibold text-gray-900 dark:text-gray-100">{r.temporaryPassword}</code>
                         <Button size="sm" onClick={() => copy(pwKey, r.temporaryPassword)}>
                           {copiedKey === pwKey ? 'Copied' : 'Copy'}
@@ -516,7 +516,7 @@ export default function MembershipAdminPage() {
         {hasOrgEmail.length > 0 && (
           <div className="mt-6">
             <SectionHeader title="Provisioned accounts" count={hasOrgEmail.length} />
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+            <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
               Active members with an @rotaractnyc.org address. Suspending is reversible in Google Admin.
             </p>
             <div className="p-card divide-y divide-gray-100 dark:divide-gray-800">
@@ -525,7 +525,7 @@ export default function MembershipAdminPage() {
                   <Avatar src={m.photoURL} alt={nameOf(m)} size="sm" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{nameOf(m)}</p>
-                    <code className="text-xs text-gray-500 truncate block">{m.orgEmail}</code>
+                    <code className="text-xs text-gray-600 dark:text-gray-400 truncate block">{m.orgEmail}</code>
                   </div>
                   <div className="shrink-0 flex items-center gap-1">
                     <Button

@@ -143,7 +143,7 @@ function DateTimeInput({
               ref.current?.click();
             }
           }}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-cranberry transition-colors pointer-events-auto z-10"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 dark:text-gray-400 hover:text-cranberry transition-colors pointer-events-auto z-10"
         >
           {isDate ? (
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -169,10 +169,10 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
 
   // Steps configuration
   const STEPS = [
-    { id: 'basics', label: 'Basics', icon: '📝' },
-    { id: 'datetime', label: 'When', icon: '📅' },
-    { id: 'location', label: 'Where', icon: '📍' },
-    { id: 'details', label: 'Details', icon: '⚙️' },
+    { id: 'basics', label: 'Basics' },
+    { id: 'datetime', label: 'When' },
+    { id: 'location', label: 'Where' },
+    { id: 'details', label: 'Details' },
   ];
 
   // Basic info
@@ -659,7 +659,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
           <h3 className="text-lg font-bold text-gray-900 dark:text-white">
             {isEdit ? 'Event Updated!' : 'Event Created!'}
           </h3>
-          <p className="text-sm text-gray-500 dark:text-gray-400">{title}</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">{title}</p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-6">
@@ -675,15 +675,15 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                 >
                   <div className={`relative flex items-center justify-center w-9 h-9 rounded-full text-sm font-medium transition-all duration-300 ${
                     i === activeStep
-                      ? 'bg-cranberry text-white shadow-md shadow-cranberry/25 scale-110'
+                      ? 'bg-cranberry text-white '
                       : i < activeStep
                       ? 'bg-cranberry/10 text-cranberry dark:bg-cranberry-900/30 dark:text-cranberry-400'
-                      : 'bg-gray-100 text-gray-400 dark:bg-gray-800 dark:text-gray-500'
+                      : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'
                   }`}>
-                    {step.icon}
+                    {i + 1}
                   </div>
                   <span className={`text-xs sm:text-sm font-medium transition-colors ${
-                    i === activeStep ? 'text-cranberry' : 'text-gray-400 dark:text-gray-500'
+                    i === activeStep ? 'text-brand' : 'text-gray-600 dark:text-gray-400'
                   }`}>
                     {step.label}
                   </span>
@@ -696,7 +696,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
             {/* Step progress bar */}
             <div className="h-1 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden mt-2">
               <div
-                className="h-full bg-gradient-to-r from-cranberry to-cranberry-600 rounded-full transition-all duration-500 ease-out"
+                className="h-full bg-cranberry rounded-full transition-all duration-500 ease-out"
                 style={{ width: `${((activeStep + 1) / STEPS.length) * 100}%` }}
               />
             </div>
@@ -704,7 +704,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
 
           {/* Autosave indicator */}
           {!isEdit && (title || description || date) && (
-            <div className="flex items-center gap-1.5 text-[10px] text-gray-400 dark:text-gray-500">
+            <div className="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-400">
               <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
@@ -713,14 +713,14 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
           )}
 
           {error && (
-            <div className="rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 px-4 py-3 text-sm text-red-700 dark:text-red-300">
+            <div className="rounded-xl bg-red-50 dark:bg-red-900/20 px-4 py-3 text-sm text-red-700 dark:text-red-300">
               {error}
             </div>
           )}
 
           {/* ── Section: Basic Info ── */}
           <div className={activeStep === 0 ? 'animate-in fade-in slide-in-from-right-2 duration-300' : 'hidden'}>
-            <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
+            <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-3">
               Basic Information
             </h3>
             <div className="space-y-4">
@@ -760,7 +760,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
 
               <Textarea
                 label="Description"
-                placeholder="Full event description — include agenda, what to bring, dress code, etc."
+                placeholder="Full event description, including agenda, what to bring, dress code, etc."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows={5}
@@ -771,7 +771,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
 
           {/* ── Section: Date & Time ── */}
           <div className={activeStep === 1 ? 'animate-in fade-in slide-in-from-right-2 duration-300' : 'hidden'}>
-            <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
+            <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-3">
               Date &amp; Time
             </h3>
             <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-4">
@@ -807,7 +807,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
           {/* ── Section: Recurrence ── */}
           {showRecurrence && (
             <div className={activeStep === 1 ? 'animate-in fade-in slide-in-from-right-2 duration-300' : 'hidden'}>
-              <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
+              <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-3">
                 Recurrence
               </h3>
               <div className="space-y-4">
@@ -858,7 +858,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                             </button>
                           ))}
                         </div>
-                        <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                        <p className="mt-1.5 text-xs text-gray-600 dark:text-gray-400">
                           Leave empty to use the start date&apos;s day of week.
                         </p>
                       </div>
@@ -876,7 +876,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                             name="recurrenceEnd"
                             checked={recurrenceEndType === 'occurrences'}
                             onChange={() => setRecurrenceEndType('occurrences')}
-                            className="text-cranberry-600 focus:ring-cranberry-500"
+                            className="text-brand focus:ring-cranberry-500"
                           />
                           <span className="text-sm text-gray-700 dark:text-gray-300">After # occurrences</span>
                         </label>
@@ -886,7 +886,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                             name="recurrenceEnd"
                             checked={recurrenceEndType === 'date'}
                             onChange={() => setRecurrenceEndType('date')}
-                            className="text-cranberry-600 focus:ring-cranberry-500"
+                            className="text-brand focus:ring-cranberry-500"
                           />
                           <span className="text-sm text-gray-700 dark:text-gray-300">On date</span>
                         </label>
@@ -916,7 +916,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
 
                     {/* Preview */}
                     <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-xl text-sm text-blue-700 dark:text-blue-300">
-                      <p className="font-medium">🔁 This will create multiple events:</p>
+                      <p className="font-medium">This will create multiple events:</p>
                       <p className="text-xs mt-1">
                         {recurrenceFrequency === 'daily' && 'One event per day'}
                         {recurrenceFrequency === 'weekly' && `Every week${recurrenceDays.length > 0 ? ` on ${recurrenceDays.map(d => DAYS_OF_WEEK[d].label).join(', ')}` : ''}`}
@@ -935,7 +935,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
 
           {/* ── Section: Location ── */}
           <div className={activeStep === 2 ? 'animate-in fade-in slide-in-from-right-2 duration-300' : 'hidden'}>
-            <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
+            <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-3">
               Location
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -959,11 +959,11 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
           {showPricing && (
             <div className={activeStep === 3 ? 'animate-in fade-in slide-in-from-right-2 duration-300' : 'hidden'}>
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 ">
                   Pricing
                 </h3>
                 <label className="inline-flex items-center gap-2 cursor-pointer">
-                  <span className="text-xs text-gray-500 dark:text-gray-400">{useTiers ? 'Tier Pricing' : 'Simple Pricing'}</span>
+                  <span className="text-xs text-gray-600 dark:text-gray-400">{useTiers ? 'Tier Pricing' : 'Simple Pricing'}</span>
                   <div className="relative">
                     <input
                       type="checkbox"
@@ -988,7 +988,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
               {useTiers ? (
                 /* ── Tier Builder ── */
                 <div className="space-y-3">
-                  <p className="text-xs text-gray-500 dark:text-gray-400">
+                  <p className="text-xs text-gray-600 dark:text-gray-400">
                     Create multiple pricing tiers (e.g. Early Bird, General, VIP). Each tier can have its own price, capacity, and deadline.
                   </p>
 
@@ -997,7 +997,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                       {/* Tier header */}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className="flex items-center justify-center w-6 h-6 rounded-full bg-cranberry-100 dark:bg-cranberry-900/40 text-cranberry text-xs font-bold">
+                          <span className="flex items-center justify-center w-6 h-6 rounded-full bg-cranberry-100 dark:bg-cranberry-900/40 text-brand text-xs font-bold">
                             {i + 1}
                           </span>
                           <input
@@ -1012,7 +1012,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                           <button
                             type="button"
                             onClick={() => removeTier(i)}
-                            className="p-1 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
+                            className="p-1 rounded-lg text-gray-600 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                             title="Remove tier"
                           >
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1086,7 +1086,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                   <button
                     type="button"
                     onClick={addTier}
-                    className="w-full py-2.5 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl text-sm text-gray-500 dark:text-gray-400 hover:border-cranberry hover:text-cranberry transition-colors flex items-center justify-center gap-2"
+                    className="w-full py-2.5 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:border-cranberry hover:text-cranberry transition-colors flex items-center justify-center gap-2"
                   >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -1106,11 +1106,11 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                               <span className="text-cranberry-700 dark:text-cranberry-300">
                                 {parseFloat(t.memberPrice || '0') === 0 ? 'Free' : `$${parseFloat(t.memberPrice || '0').toFixed(2)}`} member
                               </span>
-                              <span className="text-gray-500">
+                              <span className="text-gray-600 dark:text-gray-400">
                                 ${parseFloat(t.guestPrice || '0').toFixed(2)} guest
                               </span>
-                              {t.capacity && <span className="text-gray-400">{t.capacity} spots</span>}
-                              {t.deadline && <span className="text-gray-400">until {new Date(t.deadline).toLocaleDateString()}</span>}
+                              {t.capacity && <span className="text-gray-600 dark:text-gray-400">{t.capacity} spots</span>}
+                              {t.deadline && <span className="text-gray-600 dark:text-gray-400">until {new Date(t.deadline).toLocaleDateString()}</span>}
                             </div>
                           </div>
                         ))}
@@ -1121,7 +1121,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
               ) : (
                 /* ── Legacy Simple Pricing ── */
                 <>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
                     Enter prices in dollars (e.g. 15.00). Set member price to 0 for free member admission.
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -1191,7 +1191,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
 
           {/* ── Section: Additional Details ── */}
           <div className={activeStep === 3 ? 'animate-in fade-in slide-in-from-right-2 duration-300' : 'hidden'}>
-            <h3 className="text-sm font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
+            <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-3">
               Additional Details
             </h3>
             <div className="space-y-4">
@@ -1252,12 +1252,12 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                   onChange={(e) => setCommitteeId(e.target.value)}
                   className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3.5 py-2.5 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cranberry-500"
                 >
-                  <option value="">— None (board-run event) —</option>
+                  <option value="">None (board-run event)</option>
                   {committeeOptions.map((c) => (
                     <option key={c.id} value={c.id}>{c.name}</option>
                   ))}
                 </select>
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
                   The committee&apos;s team can run this event: check-in, attendee roster.
                 </p>
               </div>
@@ -1296,7 +1296,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                       </option>
                     ))}
                   </select>
-                  <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                  <p className="mt-1.5 text-xs text-gray-600 dark:text-gray-400">
                     Only published events appear on the public site.
                   </p>
                 </div>
@@ -1310,11 +1310,11 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                     onChange={(e) => setAudience(e.target.value as EventAudience)}
                     className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm text-gray-900 dark:text-white"
                   >
-                    <option value="public">Public — anyone can see it</option>
+                    <option value="public">Public: anyone can see it</option>
                     <option value="members">Members only</option>
                     <option value="board">Board only</option>
                   </select>
-                  <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                  <p className="mt-1.5 text-xs text-gray-600 dark:text-gray-400">
                     Partner events default to members only. Choose Public only when the host has told us it&rsquo;s open to everyone.
                   </p>
                 </div>
@@ -1353,7 +1353,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                     onChange={(e) => setExternalUrl(e.target.value)}
                     placeholder="https://rotarymetronyc.org/event/..."
                   />
-                  <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                  <p className="mt-1.5 text-xs text-gray-600 dark:text-gray-400">
                     Leave empty to take RSVPs on our site. Set it to send people to the host&rsquo;s own registration page instead.
                   </p>
                 </div>
@@ -1366,23 +1366,23 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                     className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm text-gray-900 dark:text-white"
                   >
                     <option value="public">Show publicly</option>
-                    <option value="members">Members only — sign in to see it</option>
+                    <option value="members">Members only: sign in to see it</option>
                   </select>
-                  <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                  <p className="mt-1.5 text-xs text-gray-600 dark:text-gray-400">
                     Volunteering events show the venue by default; socials hide it.
                   </p>
                   {venueVisibility === 'members' && (
-                    <div className="mt-3 rounded-lg border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
+                    <div className="mt-3 rounded-lg bg-amber-50 dark:bg-amber-900/20 p-3">
                       <p className="text-xs text-amber-800 dark:text-amber-300">
                         <strong>The description is still shown publicly.</strong> Keep the address in
-                        the Location field above, not in the description — or write a public blurb
+                        the Location field above, not in the description. Or write a public blurb
                         below, which replaces the description for non-members.
                       </p>
                       <textarea
                         value={publicDescription}
                         onChange={(e) => setPublicDescription(e.target.value)}
                         rows={3}
-                        placeholder="Public blurb (optional) — shown instead of the description while the venue is hidden."
+                        placeholder="Public blurb (optional), shown instead of the description while the venue is hidden."
                         className="mt-2 w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm text-gray-900 dark:text-white"
                       />
                     </div>
@@ -1397,10 +1397,10 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                       onChange={(e) => setMemberPriceVisibility(e.target.value as DetailVisibility)}
                       className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-2 text-sm text-gray-900 dark:text-white"
                     >
-                      <option value="members">Members only — sign in to see it</option>
+                      <option value="members">Members only: sign in to see it</option>
                       <option value="public">Show publicly</option>
                     </select>
-                    <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                    <p className="mt-1.5 text-xs text-gray-600 dark:text-gray-400">
                       The guest price is always public. Hiding the member price makes the discount a
                       reason to join.
                     </p>
@@ -1417,7 +1417,7 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                   />
                   <label htmlFor="counts-service-hours">
                     <p className="text-sm font-medium text-gray-700 dark:text-gray-300">Counts toward service hours</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                    <p className="text-xs text-gray-600 dark:text-gray-400">
                       Tick for partner volunteering that Rotaract NYC sponsors.
                     </p>
                   </label>
@@ -1438,8 +1438,8 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
                   </label>
                   <div className="flex-1">
                     <p className="text-sm font-medium text-gray-700 dark:text-gray-300">Accept Donations</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
-                      Show a “Donate to this event” button on the event page — useful for fundraisers or when guests want to give beyond a ticket.
+                    <p className="text-xs text-gray-600 dark:text-gray-400">
+                      Show a “Donate to this event” button on the event page, useful for fundraisers or when guests want to give beyond a ticket.
                     </p>
                   </div>
                 </div>
@@ -1477,8 +1477,8 @@ export default function CreateEventModal({ open, onClose, onSaved, event }: Crea
               )}
             </div>
             <div className="flex items-center gap-3">
-              <p className="text-[10px] text-gray-400 hidden sm:block">
-                {showPricing ? 'Stripe checkout for paid tickets' : 'Free — direct RSVP'}
+              <p className="text-xs text-gray-600 dark:text-gray-400 hidden sm:block">
+                {showPricing ? 'Stripe checkout for paid tickets' : 'Free, direct RSVP'}
               </p>
               {activeStep < STEPS.length - 1 ? (
                 // Distinct keys stop React reusing this DOM node as the submit button,

@@ -101,7 +101,7 @@ export default function CommitteeGroupEmailsModal({
         .slice(0, 4);
       setSyncSummary(
         `Added ${added}, removed ${removed}, ${unchanged} already in sync` +
-          (failed ? ` — ${failed} committee(s) had errors: ${detailErrors.join('; ')}` : '.'),
+          (failed ? `. ${failed} committee(s) had errors: ${detailErrors.join('; ')}` : '.'),
       );
       toast(
         failed ? 'Member sync finished with some errors.' : 'Group members synced with committee rosters.',
@@ -122,12 +122,12 @@ export default function CommitteeGroupEmailsModal({
       <div className="p-1 space-y-4">
         {loading ? (
           <div className="flex justify-center py-12">
-            <Spinner className="w-8 h-8 text-cranberry" />
+            <Spinner className="w-8 h-8 text-brand" />
           </div>
         ) : !status ? (
-          <p className="text-sm text-gray-500">Unable to load status.</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">Unable to load status.</p>
         ) : !status.configured ? (
-          <div className="rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-800 p-4 text-sm text-amber-800 dark:text-amber-300">
+          <div className="rounded-xl bg-amber-50 dark:bg-amber-900/20 p-4 text-sm text-amber-800 dark:text-amber-300">
             <p className="font-medium">Workspace groups aren&rsquo;t configured yet</p>
             <p className="mt-1">
               Set the Google Workspace environment variables on the server to enable
@@ -135,7 +135,7 @@ export default function CommitteeGroupEmailsModal({
             </p>
           </div>
         ) : !status.connected ? (
-          <div className="rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-800 p-4 text-sm text-amber-800 dark:text-amber-300">
+          <div className="rounded-xl bg-amber-50 dark:bg-amber-900/20 p-4 text-sm text-amber-800 dark:text-amber-300">
             <p className="font-medium">Group permissions need authorizing</p>
             <p className="mt-1">
               The service account isn&rsquo;t authorized for the group scopes yet. In the
@@ -168,19 +168,19 @@ export default function CommitteeGroupEmailsModal({
                     <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
                       {c.name}
                       {c.status !== 'active' && (
-                        <span className="ml-2 text-xs text-gray-400">(inactive)</span>
+                        <span className="ml-2 text-xs text-gray-600 dark:text-gray-400">(inactive)</span>
                       )}
                     </p>
-                    <p className="text-xs font-mono text-gray-500 dark:text-gray-400 truncate">
+                    <p className="text-xs font-mono text-gray-600 dark:text-gray-400 truncate">
                       {c.groupEmail || c.proposedGroupEmail}
                     </p>
                   </div>
                   {c.groupEmail ? (
-                    <span className="shrink-0 inline-flex items-center rounded-full bg-green-100 dark:bg-green-900/30 px-2 py-0.5 text-xs font-medium text-green-700 dark:text-green-400">
+                    <span className="shrink-0 inline-flex items-center text-xs font-medium text-green-700 dark:text-green-400">
                       Ready
                     </span>
                   ) : (
-                    <span className="shrink-0 inline-flex items-center rounded-full bg-gray-100 dark:bg-gray-800 px-2 py-0.5 text-xs font-medium text-gray-500">
+                    <span className="shrink-0 inline-flex items-center text-xs font-medium text-gray-600 dark:text-gray-400">
                       Not created
                     </span>
                   )}
@@ -188,15 +188,15 @@ export default function CommitteeGroupEmailsModal({
               ))}
             </div>
 
-            <p className="text-xs text-gray-400">
-              &ldquo;Sync members&rdquo; makes each group mirror its committee roster —
+            <p className="text-xs text-gray-600 dark:text-gray-400">
+              &ldquo;Sync members&rdquo; makes each group mirror its committee roster,
               roster members are added silently (no invitation email), chairs become group
               managers, and portal members who left the committee are removed. Addresses
               added by hand in Google Admin are never touched.
             </p>
 
             {syncSummary && (
-              <div className="rounded-xl border border-azure-200 dark:border-azure-800 bg-azure-50 dark:bg-azure-900/20 px-4 py-2.5 text-xs text-azure-800 dark:text-azure-300">
+              <div className="rounded-xl bg-azure-50 dark:bg-azure-900/20 px-4 py-2.5 text-xs text-azure-800 dark:text-azure-300">
                 {syncSummary}
               </div>
             )}

@@ -50,14 +50,14 @@ export default function PortalArticleDetailPage() {
   if (loading) return <div className="flex justify-center py-20"><Spinner size="lg" /></div>;
   if (!article) return (
     <div className="text-center py-20">
-      <p className="text-gray-500 mb-4">Article not found.</p>
+      <p className="text-gray-600 dark:text-gray-400 mb-4">Article not found.</p>
       <Button variant="secondary" onClick={() => router.push('/portal/articles')}>Back to Articles</Button>
     </div>
   );
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 page-enter">
-      <button onClick={() => router.back()} className="group text-sm text-gray-500 hover:text-cranberry transition-colors flex items-center gap-1.5">
+      <button onClick={() => router.back()} className="group text-sm text-gray-600 dark:text-gray-400 hover:text-cranberry transition-colors flex items-center gap-1.5">
         <svg aria-hidden="true" className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
         Back to articles
       </button>
@@ -74,11 +74,11 @@ export default function PortalArticleDetailPage() {
           <Badge variant={categoryColors[article.category] || 'gray'}>{article.category}</Badge>
           {!article.isPublished && <Badge variant="gold">Draft</Badge>}
           {article.publishedAt && (
-            <span className="text-sm text-gray-400">{formatDate(article.publishedAt)}</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">{formatDate(article.publishedAt)}</span>
           )}
         </div>
 
-        <h1 className="text-3xl font-display font-bold text-gray-900 dark:text-white leading-tight">{article.title}</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white leading-tight">{article.title}</h1>
 
         {/* Author */}
         {article.author && (
@@ -87,7 +87,7 @@ export default function PortalArticleDetailPage() {
             <div>
               <p className="font-semibold text-gray-900 dark:text-white text-sm">{article.author.name}</p>
               {article.publishedAt && (
-                <p className="text-xs text-gray-500">{formatDate(article.publishedAt)}</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">{formatDate(article.publishedAt)}</p>
               )}
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function PortalArticleDetailPage() {
         </div>
 
         {/* Stats */}
-        <div className="mt-8 pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center gap-4 text-sm text-gray-500">
+        <div className="mt-8 pt-4 border-t border-gray-100 dark:border-gray-800 flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
           {article.viewCount != null && <span>{article.viewCount} views</span>}
           {article.likeCount != null && <span>{article.likeCount} likes</span>}
         </div>

@@ -13,7 +13,7 @@ export default function SearchInput({ value, onChange, placeholder = 'Search...'
   return (
     <div className={cn('relative', className)}>
       <svg aria-hidden="true"
-        className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400"
+        className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-600 dark:text-gray-400"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -31,7 +31,7 @@ export default function SearchInput({ value, onChange, placeholder = 'Search...'
       {value && (
         <button
           onClick={() => onChange('')}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 dark:text-gray-400 hover:text-gray-600"
         >
           <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

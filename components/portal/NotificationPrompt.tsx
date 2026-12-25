@@ -69,7 +69,7 @@ export default function NotificationPrompt() {
     try {
       const token = await enablePushNotifications();
       if (token) {
-        toast("Notifications on — we'll keep you posted!", 'success');
+        toast("Notifications on. We'll keep you posted!", 'success');
         // Let PushManager start surfacing foreground toasts immediately.
         window.dispatchEvent(new Event('rotaract:push-enabled'));
         setShow(false);
@@ -102,7 +102,7 @@ export default function NotificationPrompt() {
       aria-label="Enable notifications"
       className="fixed bottom-4 left-4 right-4 z-[9998] mx-auto flex max-w-md items-start gap-3 rounded-2xl border border-cranberry-100 bg-white p-4 shadow-2xl animate-slide-up dark:border-gray-700 dark:bg-gray-900 sm:left-auto sm:right-6 sm:bottom-6"
     >
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cranberry-50 text-cranberry dark:bg-cranberry-950">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cranberry-50 text-brand dark:bg-cranberry-950">
         <svg aria-hidden="true" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
         </svg>
@@ -112,8 +112,8 @@ export default function NotificationPrompt() {
         <p className="text-sm font-semibold text-gray-900 dark:text-white">
           Turn on notifications
         </p>
-        <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-          Get alerts for new events, announcements, and club news — even when the app is closed.
+        <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-400">
+          Get alerts for new events, announcements, and club news, even when the app is closed.
         </p>
 
         <div className="mt-3 flex items-center gap-2">
@@ -129,7 +129,7 @@ export default function NotificationPrompt() {
             type="button"
             onClick={handleDismiss}
             disabled={busy}
-            className="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-sm font-medium text-gray-500 transition-colors hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
+            className="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800"
           >
             Not now
           </button>
@@ -140,7 +140,7 @@ export default function NotificationPrompt() {
         type="button"
         onClick={handleDismiss}
         aria-label="Dismiss"
-        className="shrink-0 text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-gray-200"
+        className="shrink-0 text-gray-600 dark:text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-gray-200"
       >
         <svg aria-hidden="true" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
           <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />

@@ -73,7 +73,7 @@ export default function EventQRCode({ eventId }: EventQRCodeProps) {
   return (
     <>
       <div className="space-y-3">
-        <p className="text-xs text-gray-500 dark:text-gray-400 text-center">
+        <p className="text-xs text-gray-600 dark:text-gray-400 text-center">
           Show this at the event to check in
         </p>
 
@@ -112,7 +112,7 @@ export default function EventQRCode({ eventId }: EventQRCodeProps) {
           <div className="flex flex-col items-center gap-3">
             <button
               onClick={() => setFullScreen(true)}
-              className="rounded-xl border border-gray-100 dark:border-gray-700 bg-white p-2 hover:shadow-lg transition-shadow cursor-pointer group relative"
+              className="rounded-xl bg-white p-2 hover:shadow-lg transition-shadow cursor-pointer group relative"
               aria-label="View full screen"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -168,7 +168,7 @@ export default function EventQRCode({ eventId }: EventQRCodeProps) {
           <p className="mt-6 text-lg font-display font-semibold text-gray-700 dark:text-gray-300">
             Scan to check in
           </p>
-          <p className="mt-2 text-sm text-gray-400">Tap anywhere to close</p>
+          <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">Tap anywhere to close</p>
         </div>
       )}
     </>

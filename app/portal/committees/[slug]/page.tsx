@@ -103,18 +103,18 @@ function OverviewTab({
   return (
     <div className="space-y-6 max-w-2xl">
       {/* Committee info */}
-      <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 space-y-5">
+      <div className="rounded-2xl bg-white dark:bg-gray-900 p-6 space-y-5">
         {/* Chair / Co-Chair */}
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1">Chair</p>
+            <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Chair</p>
             <p className="text-sm font-medium text-gray-900 dark:text-white">
-              {committee.chairName || <span className="text-gray-400">Not assigned</span>}
+              {committee.chairName || <span className="text-gray-600 dark:text-gray-400">Not assigned</span>}
             </p>
           </div>
           {committee.coChairName && (
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1">Co-Chair</p>
+              <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Co-Chair</p>
               <p className="text-sm font-medium text-gray-900 dark:text-white">{committee.coChairName}</p>
             </div>
           )}
@@ -122,7 +122,7 @@ function OverviewTab({
 
         {/* Capacity */}
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1">Capacity</p>
+          <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Capacity</p>
           {!editing ? (
             <p className="text-sm text-gray-700 dark:text-gray-300">
               {capacity === 0 ? 'Unlimited' : `${committee.memberIds?.length ?? 0} / ${capacity} members`}
@@ -140,10 +140,10 @@ function OverviewTab({
 
         {/* Description */}
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1">About</p>
+          <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">About</p>
           {!editing ? (
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              {committee.description || <span className="text-gray-400 italic">No description yet.</span>}
+              {committee.description || <span className="text-gray-600 dark:text-gray-400 italic">No description yet.</span>}
             </p>
           ) : (
             <textarea
@@ -158,10 +158,10 @@ function OverviewTab({
 
         {/* Meeting cadence */}
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1">Meeting Schedule</p>
+          <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Meeting Schedule</p>
           {!editing ? (
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              {committee.meetingCadence || <span className="text-gray-400 italic">Not set.</span>}
+              {committee.meetingCadence || <span className="text-gray-600 dark:text-gray-400 italic">Not set.</span>}
             </p>
           ) : (
             <Input
@@ -174,7 +174,7 @@ function OverviewTab({
 
         {/* Google Drive */}
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1">Google Drive Folder</p>
+          <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1">Google Drive Folder</p>
           {!editing ? (
             committee.driveURL ? (
               <a
@@ -188,7 +188,7 @@ function OverviewTab({
                 <ExternalLink className="w-3 h-3" />
               </a>
             ) : (
-              <span className="text-sm text-gray-400 italic">No Drive link set.</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400 italic">No Drive link set.</span>
             )
           ) : (
             <Input
@@ -217,7 +217,7 @@ function OverviewTab({
                 variant="ghost"
                 loading={toggling}
                 onClick={handleToggleStatus}
-                className={committee.status === 'inactive' ? 'text-emerald-600 hover:text-emerald-700' : 'text-gray-400 hover:text-amber-600'}
+                className={committee.status === 'inactive' ? 'text-emerald-600 hover:text-emerald-700' : 'text-gray-600 dark:text-gray-400 hover:text-amber-600'}
               >
                 {committee.status === 'inactive'
                   ? <><Eye className="w-4 h-4" /> Reactivate</>  
@@ -313,25 +313,25 @@ function RosterTab({
         <div className="flex items-center gap-2">
           <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{m.displayName}</p>
           {m.id === committee.chairId && (
-            <span className="flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-cranberry/10 text-cranberry dark:bg-cranberry/20">
+            <span className="flex items-center gap-0.5 text-xs font-bold text-brand ">
               <Crown className="w-2.5 h-2.5" /> Chair
             </span>
           )}
           {m.id === committee.coChairId && (
-            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-azure-100 dark:bg-azure-900/30 text-azure-600 dark:text-azure-400">
+            <span className="text-xs font-bold text-azure-700 dark:text-azure-400">
               Co-Chair
             </span>
           )}
           {isWaiting && (
-            <span className="flex items-center gap-0.5 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400">
+            <span className="flex items-center gap-0.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
               <Clock className="w-2.5 h-2.5" /> Waitlist
             </span>
           )}
           {m.id === currentMemberId && (
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-500">You</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400">You</span>
           )}
         </div>
-        <p className="text-xs text-gray-400 dark:text-gray-500 truncate">
+        <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
           {m.occupation || m.role}
         </p>
       </div>
@@ -342,8 +342,8 @@ function RosterTab({
             disabled={settingChairId === m.id}
             className={`opacity-0 group-hover:opacity-100 p-1.5 rounded-lg transition-all ${
               committee.chairId === m.id
-                ? 'text-cranberry opacity-100 hover:bg-cranberry/10'
-                : 'text-gray-400 hover:text-cranberry hover:bg-cranberry/10'
+                ? 'text-brand opacity-100 hover:bg-cranberry/10'
+                : 'text-gray-600 dark:text-gray-400 hover:text-cranberry hover:bg-cranberry/10'
             }`}
             title={committee.chairId === m.id ? 'Remove as chair' : 'Make chair'}
           >
@@ -352,10 +352,10 @@ function RosterTab({
           <button
             onClick={() => handleSetChair(m, 'coChair')}
             disabled={settingChairId === m.id}
-            className={`opacity-0 group-hover:opacity-100 px-1.5 py-0.5 rounded-lg text-[10px] font-bold transition-all ${
+            className={`opacity-0 group-hover:opacity-100 px-1.5 py-0.5 rounded-lg text-xs font-bold transition-all ${
               committee.coChairId === m.id
                 ? 'text-azure-600 opacity-100 hover:bg-azure-100 dark:hover:bg-azure-900/30'
-                : 'text-gray-400 hover:text-azure-600 hover:bg-azure-100 dark:hover:bg-azure-900/30'
+                : 'text-gray-600 dark:text-gray-400 hover:text-azure-600 hover:bg-azure-100 dark:hover:bg-azure-900/30'
             }`}
             title={committee.coChairId === m.id ? 'Remove as co-chair' : 'Make co-chair'}
           >
@@ -367,7 +367,7 @@ function RosterTab({
         <button
           onClick={() => handleRemove(m.id)}
           disabled={removingId === m.id}
-          className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
+          className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg text-gray-600 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all"
           title="Remove from committee"
         >
           {removingId === m.id ? <Spinner className="w-3.5 h-3.5" /> : <UserMinus className="w-3.5 h-3.5" />}
@@ -379,16 +379,16 @@ function RosterTab({
   return (
     <div className="max-w-xl space-y-6">
       {/* Active members */}
-      <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+      <div className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden">
         <div className="px-5 py-3 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
           <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
-            Members <span className="text-gray-400 font-normal">({committeeMembers.length}
+            Members <span className="text-gray-600 dark:text-gray-400 font-normal">({committeeMembers.length}
               {(committee.capacity ?? 5) > 0 && ` / ${committee.capacity}`})</span>
           </h3>
         </div>
         <div className="px-5 divide-y divide-gray-100 dark:divide-gray-800">
           {committeeMembers.length === 0 ? (
-            <p className="py-6 text-center text-sm text-gray-400">No members yet.</p>
+            <p className="py-6 text-center text-sm text-gray-600 dark:text-gray-400">No members yet.</p>
           ) : (
             committeeMembers.map((m) => <MemberRow key={m.id} m={m} />)
           )}
@@ -397,7 +397,7 @@ function RosterTab({
 
       {/* Waitlist — visible to board/chair */}
       {canManage && waitlistMembers.length > 0 && (
-        <div className="rounded-2xl border border-amber-200 dark:border-amber-800/40 bg-amber-50 dark:bg-amber-900/10 overflow-hidden">
+        <div className="rounded-2xl bg-amber-50 dark:bg-amber-900/10 overflow-hidden">
           <div className="px-5 py-3 border-b border-amber-200 dark:border-amber-800/40">
             <h3 className="text-sm font-semibold text-amber-700 dark:text-amber-400">
               Waitlist ({waitlistMembers.length})
@@ -478,7 +478,7 @@ function UpdatesTab({
   return (
     <div className="space-y-4 max-w-2xl">
       {/* Composer */}
-      <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-4">
+      <div className="rounded-2xl bg-white dark:bg-gray-900 p-4">
         <div className="flex gap-3">
           <Avatar src={currentMember.photoURL} alt={currentMember.displayName} size="sm" />
           <div className="flex-1">
@@ -491,9 +491,9 @@ function UpdatesTab({
               maxLength={1000}
             />
             <div className="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
-              <span className="text-xs text-gray-400">{content.length}/1000</span>
+              <span className="text-xs text-gray-600 dark:text-gray-400">{content.length}/1000</span>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-cranberry-50 dark:bg-cranberry-900/20 text-cranberry text-xs font-medium">
+                <span className="text-xs text-brand text-xs font-medium">
                   Committee only
                 </span>
                 <Button
@@ -514,10 +514,10 @@ function UpdatesTab({
       {/* Feed */}
       {loading ? (
         <div className="flex justify-center py-12">
-          <Spinner className="w-7 h-7 text-cranberry" />
+          <Spinner className="w-7 h-7 text-brand" />
         </div>
       ) : (posts as CommunityPost[]).length === 0 ? (
-        <div className="text-center py-12 text-sm text-gray-400">
+        <div className="text-center py-12 text-sm text-gray-600 dark:text-gray-400">
           No updates yet. Be the first to post!
         </div>
       ) : (
@@ -530,7 +530,7 @@ function UpdatesTab({
                 <button
                   onClick={() => handlePromote(post.id)}
                   disabled={promoteId === post.id}
-                  className="text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400 hover:text-cranberry hover:border-cranberry/30 transition-colors shadow-sm"
+                  className="text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:text-cranberry hover:border-cranberry/30 transition-colors shadow-sm"
                   title="Promote to club-wide feed"
                 >
                   {promoteId === post.id ? 'Promoting…' : '↑ Promote to club'}
@@ -593,34 +593,34 @@ function DocumentsTab({
 
       {loading ? (
         <div className="flex justify-center py-10">
-          <Spinner className="w-6 h-6 text-cranberry" />
+          <Spinner className="w-6 h-6 text-brand" />
         </div>
       ) : (docs as PortalDocument[]).length === 0 ? (
-        <div className="text-center py-10 text-sm text-gray-400">
+        <div className="text-center py-10 text-sm text-gray-600 dark:text-gray-400">
           No documents tagged to this committee yet.
           {canManage && (
             <p className="mt-1">
               Upload a document in{' '}
-              <a href="/portal/documents" className="text-cranberry hover:underline">Documents</a>{' '}
+              <a href="/portal/documents" className="text-brand hover:underline">Documents</a>{' '}
               and select this committee.
             </p>
           )}
         </div>
       ) : (
-        <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden divide-y divide-gray-100 dark:divide-gray-800">
+        <div className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden divide-y divide-gray-100 dark:divide-gray-800">
           {(docs as PortalDocument[]).map((doc) => (
             <div key={doc.id} className="flex items-center gap-3 px-5 py-3.5">
-              <BookOpen className="w-4 h-4 text-gray-400 shrink-0" />
+              <BookOpen className="w-4 h-4 text-gray-600 dark:text-gray-400 shrink-0" />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{doc.title}</p>
-                <p className="text-xs text-gray-400 capitalize">{doc.category}</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400 capitalize">{doc.category}</p>
               </div>
               {(doc.fileURL || doc.linkURL) && (
                 <a
                   href={doc.fileURL || doc.linkURL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-1.5 rounded-lg text-gray-400 hover:text-cranberry hover:bg-cranberry-50 dark:hover:bg-cranberry-900/20 transition-colors"
+                  className="p-1.5 rounded-lg text-gray-600 dark:text-gray-400 hover:text-cranberry hover:bg-cranberry-50 dark:hover:bg-cranberry-900/20 transition-colors"
                 >
                   {doc.fileURL ? <Download className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
                 </a>
@@ -697,10 +697,10 @@ function HistoryTab({
       {history.length === 0 ? (
         <div className="text-center py-14">
           <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-            <History className="w-6 h-6 text-gray-400" />
+            <History className="w-6 h-6 text-gray-600 dark:text-gray-400" />
           </div>
           <p className="text-sm font-medium text-gray-600 dark:text-gray-400">No history yet.</p>
-          <p className="text-xs text-gray-400 mt-0.5">
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
             Term archives will appear here after each year is closed out.
           </p>
         </div>
@@ -709,25 +709,25 @@ function HistoryTab({
           {history.map((term, i) => (
             <div
               key={i}
-              className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-5"
+              className="rounded-2xl bg-white dark:bg-gray-900 p-5"
             >
               <div className="flex items-start justify-between mb-3">
                 <div>
                   <h4 className="text-sm font-bold text-gray-900 dark:text-white">
                     {term.year} Term
                   </h4>
-                  <p className="text-xs text-gray-400 mt-0.5">
-                    Chair: {term.chairName} · {term.memberCount} member{term.memberCount !== 1 ? 's' : ''}
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
+                    Chair: {term.chairName}, {term.memberCount} member{term.memberCount !== 1 ? 's' : ''}
                   </p>
                 </div>
-                <span className="text-[10px] text-gray-400">
+                <span className="text-xs text-gray-600 dark:text-gray-400">
                   Archived {formatRelativeTime(term.closedAt)}
                 </span>
               </div>
 
               {term.handoffNote && (
-                <div className="rounded-xl bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/30 p-3">
-                  <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-400 mb-1">
+                <div className="rounded-xl bg-amber-50 dark:bg-amber-900/10 p-3">
+                  <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-1">
                     Handoff Note from {term.chairName}
                   </p>
                   <p className="text-sm text-amber-900 dark:text-amber-200 whitespace-pre-wrap">
@@ -737,7 +737,7 @@ function HistoryTab({
               )}
 
               {term.memberNames?.length > 0 && (
-                <p className="text-xs text-gray-400 dark:text-gray-500 mt-3">
+                <p className="text-xs text-gray-600 dark:text-gray-400 mt-3">
                   Members: {term.memberNames.join(', ')}
                 </p>
               )}
@@ -749,7 +749,7 @@ function HistoryTab({
       {/* Close Year Modal */}
       <Modal open={showCloseModal} onClose={() => setShowCloseModal(false)} title="Archive This Year">
         <div className="space-y-4 p-1">
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
             This will snapshot the current roster and save it as institutional history.
             Future chairs can read this archive.
           </p>
@@ -761,7 +761,7 @@ function HistoryTab({
           />
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Handoff Note <span className="text-gray-400 font-normal">(optional)</span>
+              Handoff Note <span className="text-gray-600 dark:text-gray-400 font-normal">(optional)</span>
             </label>
             <textarea
               className="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cranberry/30 focus:border-cranberry resize-none"
@@ -823,7 +823,7 @@ export default function CommitteeWorkspacePage({
   if (committeesLoading) {
     return (
       <div className="flex justify-center py-24">
-        <Spinner className="w-8 h-8 text-cranberry" />
+        <Spinner className="w-8 h-8 text-brand" />
       </div>
     );
   }
@@ -832,7 +832,7 @@ export default function CommitteeWorkspacePage({
     return (
       <div className="text-center py-24">
         <p className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Committee not found</p>
-        <p className="text-sm text-gray-500 mb-6">This committee may have been removed.</p>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">This committee may have been removed.</p>
         <Button variant="ghost" onClick={() => router.push('/portal/committees')}>
           Back to Committees
         </Button>
@@ -854,16 +854,16 @@ export default function CommitteeWorkspacePage({
       <div>
         <button
           onClick={() => router.push('/portal/committees')}
-          className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors mb-4"
+          className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors mb-4"
         >
           <ChevronLeft className="w-4 h-4" /> All Committees
         </button>
 
         {/* Inactive banner */}
         {committee.status === 'inactive' && (
-          <div className="flex items-center gap-2 mb-4 px-4 py-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 text-sm text-amber-700 dark:text-amber-400">
+          <div className="flex items-center gap-2 mb-4 px-4 py-3 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-sm text-amber-700 dark:text-amber-400">
             <EyeOff className="w-4 h-4 shrink-0" />
-            <span>This committee is <strong>inactive</strong> — members cannot join until it is reactivated.</span>
+            <span>This committee is <strong>inactive</strong>: members cannot join until it is reactivated.</span>
           </div>
         )}
 
@@ -873,28 +873,28 @@ export default function CommitteeWorkspacePage({
               <Users className="w-6 h-6 text-cranberry dark:text-cranberry-400" />
             </div>
             <div>
-              <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
                 {committee.name}
               </h1>
               <div className="flex items-center gap-2 mt-0.5 flex-wrap">
                 {isMember && (
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-cranberry/10 text-cranberry">
+                  <span className="text-xs font-semibold text-brand">
                     Your Committee
                   </span>
                 )}
                 {onWaitlist && (
-                  <span className="flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400">
+                  <span className="flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
                     <Clock className="w-3 h-3" /> Waitlisted
                   </span>
                 )}
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-gray-600 dark:text-gray-400">
                   {(committee.capacity ?? 5) > 0
                     ? `${committee.memberIds?.length ?? 0} / ${committee.capacity} members`
                     : `${committee.memberIds?.length ?? 0} members`}
                 </span>
                 {(committee.capacity ?? 5) > 0 &&
                   (committee.memberIds?.length ?? 0) >= (committee.capacity ?? 5) && (
-                    <span className="flex items-center gap-1 text-xs text-cranberry font-semibold">
+                    <span className="flex items-center gap-1 text-xs text-brand font-semibold">
                       <Lock className="w-3 h-3" /> Full
                     </span>
                   )}
@@ -914,7 +914,7 @@ export default function CommitteeWorkspacePage({
               'flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all',
               activeTab === tab.id
                 ? 'bg-white dark:bg-gray-900 text-gray-900 dark:text-white shadow-sm'
-                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300',
+                : 'text-gray-600 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300',
             )}
           >
             {tab.icon}

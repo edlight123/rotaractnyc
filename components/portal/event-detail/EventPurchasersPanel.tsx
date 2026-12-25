@@ -83,9 +83,9 @@ export default function EventPurchasersPanel({ eventId, purchasers, summary, onR
         <h3 className="font-display font-semibold text-gray-900 dark:text-white text-lg">
           Ticket Purchasers
           {summary && (
-            <span className="text-gray-400 dark:text-gray-500 font-normal text-sm ml-2">
+            <span className="text-gray-600 dark:text-gray-400 font-normal text-sm ml-2">
               ({summary.orderCount ?? purchasers.length} order{(summary.orderCount ?? purchasers.length) !== 1 ? 's' : ''}
-              {' · '}
+              {', '}
               {summary.totalTickets} ticket{summary.totalTickets !== 1 ? 's' : ''})
             </span>
           )}
@@ -93,7 +93,7 @@ export default function EventPurchasersPanel({ eventId, purchasers, summary, onR
         <div className="flex items-center gap-3">
           <a
             href={`/portal/events/${eventId}/attendees`}
-            className="text-xs font-semibold text-cranberry hover:text-cranberry/80 inline-flex items-center gap-1"
+            className="text-xs font-semibold text-brand hover:text-cranberry/80 inline-flex items-center gap-1"
           >
             Full roster
             <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -102,8 +102,8 @@ export default function EventPurchasersPanel({ eventId, purchasers, summary, onR
           </a>
           {summary && summary.totalRevenueCents > 0 && (
             <div className="text-right">
-              <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Revenue</p>
-              <p className="text-lg font-display font-bold text-cranberry">
+              <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 ">Revenue</p>
+              <p className="text-lg font-display font-bold text-brand">
                 {formatCurrency(summary.totalRevenueCents)}
               </p>
             </div>
@@ -113,23 +113,23 @@ export default function EventPurchasersPanel({ eventId, purchasers, summary, onR
 
       {/* Pending notice */}
       {pendingCount > 0 && (
-        <div className="mb-4 p-2.5 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/40 text-xs text-amber-800 dark:text-amber-300">
-          <strong>{pendingCount}</strong> pending payment{pendingCount !== 1 ? 's' : ''} — not counted in total revenue until confirmed.
+        <div className="mb-4 p-2.5 rounded-lg bg-amber-50 dark:bg-amber-900/20 text-xs text-amber-800 dark:text-amber-300">
+          <strong>{pendingCount}</strong> pending payment{pendingCount !== 1 ? 's' : ''}, not counted in total revenue until confirmed.
         </div>
       )}
 
       {summary && (
         <div className="grid grid-cols-3 gap-2 mb-4">
           <div className="bg-gray-50 dark:bg-gray-800/60 rounded-lg p-2.5 text-center">
-            <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium">Members</p>
+            <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">Members</p>
             <p className="text-lg font-display font-bold text-gray-900 dark:text-white">{summary.memberCount}</p>
           </div>
           <div className="bg-gray-50 dark:bg-gray-800/60 rounded-lg p-2.5 text-center">
-            <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium">Guests</p>
+            <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">Guests</p>
             <p className="text-lg font-display font-bold text-gray-900 dark:text-white">{summary.guestCount}</p>
           </div>
           <div className="bg-gray-50 dark:bg-gray-800/60 rounded-lg p-2.5 text-center">
-            <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium">Tickets</p>
+            <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">Tickets</p>
             <p className="text-lg font-display font-bold text-gray-900 dark:text-white">{summary.totalTickets}</p>
           </div>
         </div>
@@ -148,26 +148,26 @@ export default function EventPurchasersPanel({ eventId, purchasers, summary, onR
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <p className="text-sm font-medium text-gray-900 dark:text-white truncate">{p.name}</p>
-                    <span className={`text-[9px] font-bold uppercase px-1 py-0.5 rounded ${
+                    <span className={`text-[9px] font-bold px-1 py-0.5 rounded ${
                       p.kind === 'member'
-                        ? 'text-cranberry bg-cranberry-50 dark:bg-cranberry-900/20'
+                        ? 'text-brand bg-cranberry-50 dark:bg-cranberry-900/20'
                         : 'text-azure-700 bg-azure-50 dark:bg-azure-900/20'
                     }`}>
                       {p.kind === 'member' ? 'M' : 'G'}
                     </span>
                     {p.source === 'offline_payment' && (
-                      <span className="text-[9px] font-bold uppercase px-1 py-0.5 rounded text-amber-700 bg-amber-50 dark:bg-amber-900/20">
+                      <span className="text-[9px] font-bold px-1 py-0.5 rounded text-amber-700 bg-amber-50 dark:bg-amber-900/20">
                         offline
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-gray-500 dark:text-gray-400 truncate">
-                    {p.email}{p.createdAt ? ` · ${formatDate(p.createdAt)}` : ''}
+                  <p className="text-xs text-gray-600 dark:text-gray-400 truncate">
+                    {p.email}{p.createdAt ? `, ${formatDate(p.createdAt)}` : ''}
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {p.quantity > 1 && (
-                    <span className="text-xs text-gray-400">×{p.quantity}</span>
+                    <span className="text-xs text-gray-600 dark:text-gray-400">×{p.quantity}</span>
                   )}
                   {p.amountCents > 0 && (
                     <span className="text-xs font-semibold text-gray-900 dark:text-white">
@@ -175,18 +175,18 @@ export default function EventPurchasersPanel({ eventId, purchasers, summary, onR
                     </span>
                   )}
                   {p.paymentStatus === 'paid' ? (
-                    <span className="text-[9px] font-bold uppercase text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 px-1.5 py-0.5 rounded-full">Paid</span>
+                    <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 ">Paid</span>
                   ) : p.paymentStatus === 'free' ? (
-                    <span className="text-[9px] font-bold uppercase text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-1.5 py-0.5 rounded-full">Free</span>
+                    <span className="text-xs font-bold text-blue-700 dark:text-blue-400 ">Free</span>
                   ) : (
-                    <span className="text-[9px] font-bold uppercase text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 px-1.5 py-0.5 rounded-full">Pending</span>
+                    <span className="text-xs font-bold text-amber-700 dark:text-amber-400 ">Pending</span>
                   )}
                   {/* Action dots menu for pending rows */}
                   {isPending && !isMarkingThis && !isRemovingThis && (
                     <div className="flex items-center gap-1 ml-1">
                       <button
                         onClick={() => { setMarkingPaid(p.id); setConfirmRemove(null); }}
-                        className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
+                        className="inline-flex items-center gap-0.5 text-xs font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400"
                         title="Mark as paid"
                       >
                         <Check className="w-3 h-3" />
@@ -228,7 +228,7 @@ export default function EventPurchasersPanel({ eventId, purchasers, summary, onR
                     placeholder="Optional note (e.g., Zelle confirmation #)"
                     value={auditNote}
                     onChange={(e) => setAuditNote(e.target.value)}
-                    className="w-full text-xs px-2.5 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400"
+                    className="w-full text-xs px-2.5 py-1.5 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400"
                   />
                   <div className="flex items-center gap-2">
                     <Button
@@ -242,7 +242,7 @@ export default function EventPurchasersPanel({ eventId, purchasers, summary, onR
                     </Button>
                     <button
                       onClick={() => { setMarkingPaid(null); setSelectedMethod(''); setAuditNote(''); }}
-                      className="text-xs text-gray-500 hover:text-gray-700 dark:text-gray-400"
+                      className="text-xs text-gray-600 hover:text-gray-700 dark:text-gray-400"
                     >
                       Cancel
                     </button>
@@ -265,7 +265,7 @@ export default function EventPurchasersPanel({ eventId, purchasers, summary, onR
                     </Button>
                     <button
                       onClick={() => setConfirmRemove(null)}
-                      className="text-xs text-gray-500 hover:text-gray-700 dark:text-gray-400"
+                      className="text-xs text-gray-600 hover:text-gray-700 dark:text-gray-400"
                     >
                       Cancel
                     </button>

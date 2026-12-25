@@ -36,7 +36,7 @@ export default function IncompleteProfilesPanel() {
 
   if (chaseable.length === 0) {
     return (
-      <p className="text-sm text-gray-500 dark:text-gray-400">
+      <p className="text-sm text-gray-600 dark:text-gray-400">
         Everyone&rsquo;s profile is complete.
       </p>
     );
@@ -44,7 +44,7 @@ export default function IncompleteProfilesPanel() {
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-gray-500 dark:text-gray-400">
+      <p className="text-sm text-gray-600 dark:text-gray-400">
         {chaseable.length} {chaseable.length === 1 ? 'member has' : 'members have'} not finished
         their profile. Newest first, so the people closest to induction are at the top.
       </p>
@@ -58,13 +58,13 @@ export default function IncompleteProfilesPanel() {
                 {member.displayName}
                 {member.status === 'pending' && <Badge variant="gold">Pending</Badge>}
               </p>
-              <p className="truncate text-xs text-gray-400">{member.email}</p>
+              <p className="truncate text-xs text-gray-600 dark:text-gray-400">{member.email}</p>
               <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
                 Missing: {missing.map((f) => PROFILE_FIELD_LABELS[f]).join(', ')}
               </p>
             </div>
             {member.joinedAt && (
-              <span className="hidden shrink-0 text-xs text-gray-400 sm:block">
+              <span className="hidden shrink-0 text-xs text-gray-600 dark:text-gray-400 sm:block">
                 Joined {formatDate(member.joinedAt)}
               </span>
             )}

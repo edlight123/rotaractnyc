@@ -61,15 +61,14 @@ export default function ContactForm() {
 
   return (
     <div>
-      <h2 className="text-2xl font-display font-bold text-gray-900 dark:text-white mb-6">Send a Message</h2>
+      <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white mb-6">Send a message</h2>
       {sent ? (
-        <div role="status" className="bg-emerald-50 dark:bg-emerald-900/10 rounded-2xl p-8 text-center border border-emerald-200 dark:border-emerald-800">
-          <div className="text-4xl mb-3">✉️</div>
-          <h3 className="font-display font-bold text-emerald-800 dark:text-emerald-300 mb-2">Message Sent!</h3>
+        <div role="status" className="bg-emerald-50 dark:bg-emerald-900/10 rounded-2xl p-8">
+          <h3 className="font-display font-bold text-emerald-800 dark:text-emerald-300 mb-2">Message sent</h3>
           <p className="text-sm text-emerald-700 dark:text-emerald-400">
             Thank you for reaching out. We&apos;ll get back to you within 48 hours.
           </p>
-          <Button variant="ghost" className="mt-4" onClick={() => setSent(false)}>
+          <Button variant="ghost" className="-ml-3.5 mt-4" onClick={() => setSent(false)}>
             Send another message
           </Button>
         </div>
@@ -115,7 +114,7 @@ export default function ContactForm() {
             rows={5}
           />
           <Button type="submit" loading={sending} size="lg" className="w-full sm:w-auto">
-            Send Message
+            Send message
           </Button>
         </form>
       )}

@@ -81,7 +81,7 @@ const placeholder = Placeholder.configure({
 
 const tiptapLink = TiptapLink.configure({
   HTMLAttributes: {
-    class: 'text-cranberry underline underline-offset-4 hover:text-cranberry-800 transition-colors cursor-pointer',
+    class: 'text-brand underline underline-offset-4 hover:text-cranberry-800 transition-colors cursor-pointer',
   },
 });
 
@@ -209,7 +209,7 @@ const suggestionItems = createSuggestionItems([
     title: 'Quote',
     description: 'Block quote.',
     searchTerms: ['blockquote', 'cite'],
-    icon: <span className="text-base font-serif">&ldquo;</span>,
+    icon: <span className="text-base font-display">&ldquo;</span>,
     command: ({ editor, range }) => {
       editor.chain().focus().deleteRange(range).toggleBlockquote().run();
     },
@@ -291,7 +291,7 @@ export default function ArticleEditor({ initialContent, onUpdate }: ArticleEdito
         <EditorContent
           initialContent={defaultContent}
           extensions={extensions}
-          className="relative min-h-[400px] w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-sm"
+          className="relative min-h-[400px] w-full rounded-xl bg-white dark:bg-gray-900 "
           editorProps={{
             handleDOMEvents: {
               keydown: (_view, event) => handleCommandNavigation(event),
@@ -312,8 +312,8 @@ export default function ArticleEditor({ initialContent, onUpdate }: ArticleEdito
           }}
         >
           {/* Slash command menu */}
-          <EditorCommand className="z-50 h-auto max-h-[330px] overflow-y-auto rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-1 py-2 shadow-xl transition-all">
-            <EditorCommandEmpty className="px-3 py-2 text-sm text-gray-400">No results</EditorCommandEmpty>
+          <EditorCommand className="z-50 h-auto max-h-[330px] overflow-y-auto rounded-xl bg-white dark:bg-gray-900 px-1 py-2 shadow-xl transition-all">
+            <EditorCommandEmpty className="px-3 py-2 text-sm text-gray-600 dark:text-gray-400">No results</EditorCommandEmpty>
             <EditorCommandList>
               {suggestionItems.map((item) => (
                 <EditorCommandItem
@@ -327,7 +327,7 @@ export default function ArticleEditor({ initialContent, onUpdate }: ArticleEdito
                   </div>
                   <div>
                     <p className="font-medium text-gray-900 dark:text-white">{item.title}</p>
-                    <p className="text-xs text-gray-400">{item.description}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400">{item.description}</p>
                   </div>
                 </EditorCommandItem>
               ))}
@@ -335,7 +335,7 @@ export default function ArticleEditor({ initialContent, onUpdate }: ArticleEdito
           </EditorCommand>
 
           {/* Bubble menu on text selection */}
-          <EditorBubble className="flex items-center gap-0.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-xl px-1 py-1">
+          <EditorBubble className="flex items-center gap-0.5 rounded-xl bg-white dark:bg-gray-900 shadow-xl px-1 py-1">
             <EditorBubbleItem
               onSelect={(editor) => editor.chain().focus().toggleBold().run()}
               className="rounded-lg p-2 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"

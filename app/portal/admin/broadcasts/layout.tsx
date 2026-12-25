@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Email Broadcasts — Rotaract Portal',
+  title: 'Email Broadcasts | Rotaract Portal',
   description: 'Send email broadcasts to club members.',
 };
 

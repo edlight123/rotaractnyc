@@ -29,16 +29,16 @@ export default function SettingsPage() {
   return (
     <div className="max-w-3xl mx-auto space-y-8 page-enter">
       <div>
-        <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
           Settings
         </h1>
-        <p className="text-gray-500 dark:text-gray-400 mt-1">
+        <p className="text-gray-600 dark:text-gray-400 mt-1">
           Manage your account preferences and security.
         </p>
       </div>
 
       {/* ── Account Info ── */}
-      <section className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+      <section className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
           <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Account</h2>
         </div>
@@ -53,7 +53,7 @@ export default function SettingsPage() {
               <p className="font-semibold text-gray-900 dark:text-white truncate">
                 {member?.displayName || user?.displayName || 'Member'}
               </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400 truncate">
+              <p className="text-sm text-gray-600 dark:text-gray-400 truncate">
                 {member?.email || user?.email}
               </p>
             </div>
@@ -61,7 +61,7 @@ export default function SettingsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
             <div>
-              <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+              <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">
                 Role
               </span>
               <p className="mt-0.5 text-sm text-gray-900 dark:text-white capitalize">
@@ -69,7 +69,7 @@ export default function SettingsPage() {
               </p>
             </div>
             <div>
-              <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+              <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">
                 Status
               </span>
               <p className="mt-0.5 text-sm text-gray-900 dark:text-white capitalize">
@@ -77,7 +77,7 @@ export default function SettingsPage() {
               </p>
             </div>
             <div>
-              <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+              <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">
                 Member Since
               </span>
               <p className="mt-0.5 text-sm text-gray-900 dark:text-white">
@@ -88,7 +88,7 @@ export default function SettingsPage() {
             </div>
             {member?.status === 'alumni' && (
               <div>
-                <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">
                   Alumni Since
                 </span>
                 <p className="mt-0.5 text-sm text-gray-900 dark:text-white">
@@ -99,7 +99,7 @@ export default function SettingsPage() {
               </div>
             )}
             <div>
-              <span className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+              <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">
                 Auth Provider
               </span>
               <p className="mt-0.5 text-sm text-gray-900 dark:text-white">
@@ -111,7 +111,7 @@ export default function SettingsPage() {
       </section>
 
       {/* ── Profile ── */}
-      <section className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+      <section className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
           <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Profile</h2>
         </div>
@@ -128,7 +128,7 @@ export default function SettingsPage() {
       </section>
 
       {/* ── Notifications ── */}
-      <section className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+      <section className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
           <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Notifications</h2>
         </div>
@@ -139,7 +139,7 @@ export default function SettingsPage() {
 
       {/* ── Zoom Background (board only) ── */}
       {(member?.role === 'board' || member?.role === 'president' || member?.role === 'treasurer') && (
-        <section id="zoom-background" className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden scroll-mt-20">
+        <section id="zoom-background" className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden scroll-mt-20">
           <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
             <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Zoom Background</h2>
           </div>
@@ -166,7 +166,7 @@ export default function SettingsPage() {
       )}
 
       {/* ── Tutorial ── */}
-      <section className="rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+      <section className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
           <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Portal Tour</h2>
         </div>
@@ -196,7 +196,7 @@ export default function SettingsPage() {
       </section>
 
       {/* ── Danger Zone ── */}
-      <section className="rounded-xl border border-red-200 dark:border-red-900/50 bg-white dark:bg-gray-900 overflow-hidden">
+      <section className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden">
         <div className="px-6 py-4 border-b border-red-100 dark:border-red-900/50">
           <h2 className="text-sm font-semibold text-red-700 dark:text-red-400">Sign Out</h2>
         </div>

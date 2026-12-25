@@ -74,7 +74,7 @@ export function TutorialTooltip({ step, stepIndex, totalSteps, targetRect }: Too
         <div className="w-10 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto mb-4" />
         <div className="flex items-start gap-3 mb-3">
           <div className="w-8 h-8 rounded-lg bg-cranberry/10 flex items-center justify-center shrink-0 mt-0.5">
-            <span className="text-cranberry font-bold text-sm">{stepIndex + 1}</span>
+            <span className="text-brand font-bold text-sm">{stepIndex + 1}</span>
           </div>
           <div>
             <h3 className="font-display font-bold text-gray-900 dark:text-white text-base">
@@ -97,7 +97,7 @@ export function TutorialTooltip({ step, stepIndex, totalSteps, targetRect }: Too
           )}
           <button
             onClick={skip}
-            className="px-4 py-2 text-sm font-medium text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors ml-auto"
+            className="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors ml-auto"
           >
             Skip
           </button>
@@ -122,7 +122,7 @@ export function TutorialTooltip({ step, stepIndex, totalSteps, targetRect }: Too
         <div className="p-card dark:border-gray-700 shadow-2xl p-5 animate-scale-in">
           <div className="flex items-start gap-3 mb-3">
             <div className="w-8 h-8 rounded-lg bg-cranberry/10 flex items-center justify-center shrink-0 mt-0.5">
-              <span className="text-cranberry font-bold text-sm">{stepIndex + 1}</span>
+              <span className="text-brand font-bold text-sm">{stepIndex + 1}</span>
             </div>
             <div>
               <h3 className="font-display font-bold text-gray-900 dark:text-white text-base leading-tight">
@@ -147,7 +147,7 @@ export function TutorialTooltip({ step, stepIndex, totalSteps, targetRect }: Too
             )}
             <button
               onClick={skip}
-              className="px-3 py-1.5 text-sm font-medium text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors ml-auto"
+              className="px-3 py-1.5 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors ml-auto"
             >
               Skip tour
             </button>

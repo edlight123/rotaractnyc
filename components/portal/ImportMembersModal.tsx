@@ -39,7 +39,7 @@ const TEMPLATE_EXAMPLE = [
   'Acme Corp',
   'https://linkedin.com/in/janesmith',
   '2023-09-01',  // YYYY-MM-DD (join date)
-  '2025-06-30',  // YYYY-MM-DD (alumni only — when they left)
+  '2025-06-30',  // YYYY-MM-DD (alumni only, when they left)
   '1995-07-15',  // YYYY-MM-DD
 ];
 
@@ -232,11 +232,11 @@ export default function ImportMembersModal({ open, onClose, onImported }: Import
         {step === 'upload' && (
           <div className="space-y-5">
             {/* Instructions */}
-            <div className="bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 rounded-xl p-4 space-y-2">
+            <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl p-4 space-y-2">
               <p className="text-sm font-semibold text-blue-800 dark:text-blue-300">How to use</p>
               <ol className="text-sm text-blue-700 dark:text-blue-400 space-y-1 list-decimal list-inside">
                 <li>Download the CSV template below.</li>
-                <li>Fill it in with your members. You can do this in Excel or Google Sheets — just export/save as <strong>.csv</strong> when done.</li>
+                <li>Fill it in with your members. You can do this in Excel or Google Sheets. Just export/save as <strong>.csv</strong> when done.</li>
                 <li>Upload the CSV file here.</li>
                 <li>Review the preview, then click Import.</li>
               </ol>
@@ -244,8 +244,8 @@ export default function ImportMembersModal({ open, onClose, onImported }: Import
 
             {/* Column reference */}
             <div>
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Column Reference</p>
-              <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
+              <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">Column Reference</p>
+              <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
                 <table className="w-full text-xs">
                   <thead className="bg-gray-50 dark:bg-gray-800">
                     <tr>
@@ -259,9 +259,9 @@ export default function ImportMembersModal({ open, onClose, onImported }: Import
                       { col: 'firstName', req: true, vals: 'Any text' },
                       { col: 'lastName', req: true, vals: 'Any text' },
                       { col: 'email', req: true, vals: 'Valid email' },
-                      { col: 'status', req: false, vals: 'active · alumni · pending · inactive  (default: active)' },
-                      { col: 'role', req: false, vals: 'member · board · treasurer · president  (default: member)' },
-                      { col: 'memberType', req: false, vals: 'professional · student' },
+                      { col: 'status', req: false, vals: 'active, alumni, pending, inactive  (default: active)' },
+                      { col: 'role', req: false, vals: 'member, board, treasurer, president  (default: member)' },
+                      { col: 'memberType', req: false, vals: 'professional, student' },
                       { col: 'committee', req: false, vals: 'Any text' },
                       { col: 'phone', req: false, vals: 'Any text' },
                       { col: 'occupation', req: false, vals: 'Any text' },
@@ -275,10 +275,10 @@ export default function ImportMembersModal({ open, onClose, onImported }: Import
                         <td className="px-3 py-1.5 font-mono text-gray-800 dark:text-gray-200">{col}</td>
                         <td className="px-3 py-1.5">
                           {req
-                            ? <span className="text-cranberry font-semibold">Yes</span>
-                            : <span className="text-gray-400">No</span>}
+                            ? <span className="text-brand font-semibold">Yes</span>
+                            : <span className="text-gray-600 dark:text-gray-400">No</span>}
                         </td>
-                        <td className="px-3 py-1.5 text-gray-500 dark:text-gray-400">{vals}</td>
+                        <td className="px-3 py-1.5 text-gray-600 dark:text-gray-400">{vals}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -321,26 +321,26 @@ export default function ImportMembersModal({ open, onClose, onImported }: Import
             {/* Summary bar */}
             <div className="flex flex-wrap gap-3 text-sm">
               <span className="px-3 py-1.5 bg-gray-100 dark:bg-gray-800 rounded-lg font-medium text-gray-700 dark:text-gray-300">
-                📄 {fileName}
+                {fileName}
               </span>
               <span className="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 rounded-lg font-medium">
-                ✅ {validRows.length} valid
+                {validRows.length} valid
               </span>
               {invalidRows.length > 0 && (
                 <span className="px-3 py-1.5 bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 rounded-lg font-medium">
-                  ❌ {invalidRows.length} with errors (will be skipped)
+                  {invalidRows.length} with errors (will be skipped)
                 </span>
               )}
             </div>
 
             {/* Invalid rows callout */}
             {invalidRows.length > 0 && (
-              <div className="bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-xl p-3">
+              <div className="bg-red-50 dark:bg-red-950/20 rounded-xl p-3">
                 <p className="text-xs font-semibold text-red-700 dark:text-red-400 mb-1">Rows with errors (will not be imported)</p>
                 <div className="space-y-0.5 max-h-28 overflow-y-auto">
                   {invalidRows.map((r) => (
                     <p key={r.rowNum} className="text-xs text-red-600 dark:text-red-400">
-                      Row {r.rowNum} — {r.email || '(no email)'}: {r._errors.join(', ')}
+                      Row {r.rowNum}: {r.email || '(no email)'}: {r._errors.join(', ')}
                     </p>
                   ))}
                 </div>
@@ -348,7 +348,7 @@ export default function ImportMembersModal({ open, onClose, onImported }: Import
             )}
 
             {/* Preview table */}
-            <div className="overflow-x-auto max-h-72 rounded-xl border border-gray-200 dark:border-gray-700">
+            <div className="overflow-x-auto max-h-72 rounded-xl border border-gray-200 dark:border-gray-700" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
               <table className="w-full text-xs">
                 <thead className="bg-gray-50 dark:bg-gray-800 sticky top-0">
                   <tr>
@@ -363,13 +363,13 @@ export default function ImportMembersModal({ open, onClose, onImported }: Import
                       key={r.rowNum}
                       className={r._errors.length > 0 ? 'bg-red-50/60 dark:bg-red-950/10' : 'hover:bg-gray-50 dark:hover:bg-gray-800/40'}
                     >
-                      <td className="px-3 py-1.5 text-gray-400">{r.rowNum}</td>
+                      <td className="px-3 py-1.5 text-gray-600 dark:text-gray-400">{r.rowNum}</td>
                       <td className="px-3 py-1.5 whitespace-nowrap text-gray-900 dark:text-white">{r.firstName} {r.lastName}</td>
                       <td className="px-3 py-1.5 whitespace-nowrap text-gray-600 dark:text-gray-300">{r.email}</td>
                       <td className="px-3 py-1.5">{r.status || 'active'}</td>
                       <td className="px-3 py-1.5">{r.role || 'member'}</td>
-                      <td className="px-3 py-1.5 text-gray-500">{r.committee || '—'}</td>
-                      <td className="px-3 py-1.5 text-gray-500">{r.occupation || '—'}</td>
+                      <td className="px-3 py-1.5 text-gray-600 dark:text-gray-400">{r.committee || '—'}</td>
+                      <td className="px-3 py-1.5 text-gray-600 dark:text-gray-400">{r.occupation || '—'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -414,7 +414,7 @@ export default function ImportMembersModal({ open, onClose, onImported }: Import
             </div>
 
             {/* Per-row result list */}
-            <div className="overflow-x-auto max-h-64 rounded-xl border border-gray-200 dark:border-gray-700">
+            <div className="overflow-x-auto max-h-64 rounded-xl border border-gray-200 dark:border-gray-700" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
               <table className="w-full text-xs">
                 <thead className="bg-gray-50 dark:bg-gray-800 sticky top-0">
                   <tr>
@@ -428,11 +428,11 @@ export default function ImportMembersModal({ open, onClose, onImported }: Import
                     <tr key={r.email} className="hover:bg-gray-50 dark:hover:bg-gray-800/40">
                       <td className="px-3 py-1.5 font-mono text-gray-700 dark:text-gray-300">{r.email}</td>
                       <td className="px-3 py-1.5">
-                        {r.status === 'created' && <span className="text-emerald-600 dark:text-emerald-400 font-semibold">✅ Created</span>}
-                        {r.status === 'skipped' && <span className="text-amber-600 dark:text-amber-400 font-semibold">⚠️ Skipped</span>}
-                        {r.status === 'error' && <span className="text-red-600 dark:text-red-400 font-semibold">❌ Error</span>}
+                        {r.status === 'created' && <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Created</span>}
+                        {r.status === 'skipped' && <span className="text-amber-600 dark:text-amber-400 font-semibold">Skipped</span>}
+                        {r.status === 'error' && <span className="text-red-600 dark:text-red-400 font-semibold">Error</span>}
                       </td>
-                      <td className="px-3 py-1.5 text-gray-500 dark:text-gray-400">{r.reason || ''}</td>
+                      <td className="px-3 py-1.5 text-gray-600 dark:text-gray-400">{r.reason || ''}</td>
                     </tr>
                   ))}
                 </tbody>

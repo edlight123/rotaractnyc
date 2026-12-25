@@ -82,7 +82,7 @@ function CreateCommitteeModal({
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Capacity <span className="text-gray-400 font-normal">(0 = unlimited)</span>
+            Capacity <span className="text-gray-600 dark:text-gray-400 font-normal">(0 = unlimited)</span>
           </label>
           <Input
             type="number"
@@ -138,39 +138,35 @@ function CommitteeCard({
       ? 'bg-cranberry'
       : fillPct >= 80
       ? 'bg-amber-400'
-      : 'bg-emerald-400';
+      : 'bg-emerald-600';
 
   return (
     <div
       className={cn(
-        'relative group flex flex-col rounded-2xl border bg-white dark:bg-gray-900 shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden',
-        isMember
-          ? 'border-cranberry/30 dark:border-cranberry/30 ring-1 ring-cranberry/10'
-          : isInactive
-          ? 'border-gray-200 dark:border-gray-800 opacity-60'
-          : 'border-gray-200/80 dark:border-gray-800/80',
+        'relative group flex flex-col p-card overflow-hidden',
+        isInactive && !isMember && 'opacity-60',
       )}
     >
       {/* Inactive badge */}
       {isInactive && (
-        <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400">
+        <div className="absolute top-5 right-5 flex items-center gap-1 text-xs font-bold text-gray-600 dark:text-gray-400">
           <EyeOff className="w-2.5 h-2.5" /> Inactive
         </div>
       )}
       {/* Your committee badge */}
       {!isInactive && isMember && (
-        <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-cranberry text-white">
-          Your Committee
+        <div className="absolute top-5 right-5 text-xs font-bold text-brand">
+          Your committee
         </div>
       )}
       {onWaitlist && (
-        <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400">
+        <div className="absolute top-5 right-5 flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400">
           <Clock className="w-2.5 h-2.5" />
           Waitlisted
         </div>
       )}
       {isPending && !isMember && !onWaitlist && (
-        <div className="absolute top-3 right-3 flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400">
+        <div className="absolute top-5 right-5 flex items-center gap-1 text-xs font-bold text-purple-700 dark:text-purple-400">
           <Clock className="w-2.5 h-2.5" />
           Pending Approval
         </div>
@@ -179,15 +175,12 @@ function CommitteeCard({
       {/* Card body */}
       <div className="p-5 flex-1">
         <div className="flex items-start gap-3 mb-3">
-          <div className="shrink-0 w-10 h-10 rounded-xl bg-cranberry-50 dark:bg-cranberry-900/20 flex items-center justify-center">
-            <Users className="w-5 h-5 text-cranberry dark:text-cranberry-400" />
-          </div>
           <div className="min-w-0">
-            <h3 className="font-semibold text-gray-900 dark:text-white text-[15px] leading-tight truncate pr-16">
+            <h3 className="font-semibold text-gray-900 dark:text-white text-lg font-display leading-tight pr-28">
               {committee.name}
             </h3>
             {committee.chairName && (
-              <p className="text-[12px] text-gray-400 dark:text-gray-500 mt-0.5">
+              <p className="text-[12px] text-gray-600 dark:text-gray-400 mt-0.5">
                 Chair: {committee.chairName}
               </p>
             )}
@@ -195,7 +188,7 @@ function CommitteeCard({
         </div>
 
         {committee.description && (
-          <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2 mb-4">
+          <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 mb-4">
             {committee.description}
           </p>
         )}
@@ -203,20 +196,20 @@ function CommitteeCard({
         {/* Capacity bar */}
         <div className="mt-auto">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[11px] text-gray-400 dark:text-gray-500">
+            <span className="text-xs text-gray-600 dark:text-gray-400">
               {capacity === 0 ? (
-                <>{memberIds.length} members · unlimited</>
+                <>{memberIds.length} members, no limit</>
               ) : (
                 <>{memberIds.length} / {capacity} members</>
               )}
             </span>
             {atCapacity && capacity > 0 && (
-              <span className="flex items-center gap-1 text-[10px] font-semibold text-cranberry">
+              <span className="flex items-center gap-1 text-xs font-semibold text-brand">
                 <Lock className="w-2.5 h-2.5" /> Full
               </span>
             )}
             {waitlistIds.length > 0 && (
-              <span className="text-[11px] text-amber-500 dark:text-amber-400">
+              <span className="text-xs text-amber-800 dark:text-amber-400">
                 {waitlistIds.length} on waitlist
               </span>
             )}
@@ -245,7 +238,7 @@ function CommitteeCard({
           <button
             onClick={() => onLeave(committee.id)}
             disabled={isLoading || isInactive}
-            className="flex-1 flex items-center justify-center px-3 py-2 rounded-xl text-sm font-medium text-cranberry border border-cranberry/30 hover:bg-cranberry-50 dark:hover:bg-cranberry-900/20 transition-colors disabled:opacity-50"
+            className="flex-1 flex items-center justify-center px-3 py-2 rounded-xl text-sm font-medium text-brand hover:bg-cranberry-50 dark:hover:bg-cranberry-900/20 transition-colors disabled:opacity-50"
           >
             {isLoading ? <Spinner className="w-4 h-4" /> : 'Leave'}
           </button>
@@ -253,7 +246,7 @@ function CommitteeCard({
           <button
             onClick={() => onLeave(committee.id)}
             disabled={isLoading}
-            className="flex-1 flex items-center justify-center px-3 py-2 rounded-xl text-sm font-medium text-amber-600 border border-amber-300 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors disabled:opacity-50"
+            className="flex-1 flex items-center justify-center px-3 py-2 rounded-xl text-sm font-medium text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors disabled:opacity-50"
           >
             {isLoading ? <Spinner className="w-4 h-4" /> : 'Leave Waitlist'}
           </button>
@@ -261,12 +254,12 @@ function CommitteeCard({
           <button
             onClick={() => onLeave(committee.id)}
             disabled={isLoading}
-            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-purple-600 border border-purple-300 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors disabled:opacity-50"
+            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors disabled:opacity-50"
           >
             {isLoading ? <Spinner className="w-4 h-4" /> : 'Withdraw'}
           </button>
         ) : isInactive ? (
-          <span className="flex-1 flex items-center justify-center px-3 py-2 rounded-xl text-sm font-medium text-gray-400 bg-gray-100 dark:bg-gray-800 cursor-not-allowed">
+          <span className="flex-1 flex items-center justify-center px-3 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 cursor-not-allowed">
             Not accepting members
           </span>
         ) : (
@@ -290,7 +283,7 @@ function CommitteeCard({
         {isBoard && (
           <button
             onClick={() => router.push(`/portal/committees/${committee.slug}?tab=overview&edit=1`)}
-            className="p-2 rounded-xl text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+            className="p-2 rounded-xl text-gray-600 dark:text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
             title="Edit committee"
           >
             <Pencil className="w-4 h-4" />
@@ -375,18 +368,18 @@ export default function CommitteesPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
             Committees
           </h1>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
             {myCommittees.length === 0
               ? 'Join a committee to get involved and help lead the club.'
               : myCommittees.length === 1
               ? `You're on the ${myCommittees[0].name} committee.`
               : `You're on ${myCommittees.length} committees.`}
             {myCommitteeCount >= 2 && (
-              <span className="ml-1.5 inline-flex items-center gap-1 text-amber-500 dark:text-amber-400">
-                · A 3rd committee requires board approval.
+              <span className="ml-1.5 inline-flex items-center gap-1 text-amber-800 dark:text-amber-400">
+                A 3rd committee requires board approval.
               </span>
             )}
           </p>
@@ -400,7 +393,7 @@ export default function CommitteesPage() {
                   'flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors',
                   showInactive
                     ? 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200'
-                    : 'text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800',
+                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800',
                 )}
               >
                 <EyeOff className="w-3.5 h-3.5" />
@@ -426,17 +419,17 @@ export default function CommitteesPage() {
       {/* Committees grid */}
       {loading ? (
         <div className="flex justify-center py-16">
-          <Spinner className="w-8 h-8 text-cranberry" />
+          <Spinner className="w-8 h-8 text-brand" />
         </div>
       ) : visibleCommittees.length === 0 ? (
         <div className="text-center py-20">
           <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-            <Users className="w-8 h-8 text-gray-400" />
+            <Users className="w-8 h-8 text-gray-600 dark:text-gray-400" />
           </div>
           <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-1">
             No committees yet
           </h3>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
             {isBoard
               ? 'Create the first committee to get started.'
               : "Committees will appear here once they\u2019re set up by the board."}

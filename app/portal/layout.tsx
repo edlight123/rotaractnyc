@@ -72,7 +72,7 @@ function PortalContent({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const match = PORTAL_TITLES.find(([prefix]) => pathname.startsWith(prefix));
     const pageLabel = match ? match[1] : 'Portal';
-    document.title = `${pageLabel} — Rotaract NYC`;
+    document.title = `${pageLabel} | Rotaract NYC`;
   }, [pathname]);
 
   return (

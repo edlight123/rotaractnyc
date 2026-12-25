@@ -32,23 +32,20 @@ interface GalleryImage {
 const SECTIONS = [
   {
     key: 'hero',
-    label: 'Home Page — Hero Carousel',
-    icon: '🏠',
+    label: 'Home page: hero Carousel',
     description: 'These photos cycle on the public homepage background. Recommended size: 1920×1080 (landscape). Max 10 MB per image.',
     hint: 'Upload 3–6 high-quality landscape photos.',
   },
   {
     key: 'gallery',
     label: 'Public Gallery',
-    icon: '🖼️',
     description: 'Photos shown on the public /gallery page. Square crops look best. Max 10 MB per image.',
     hint: 'You can add an optional caption and event name for each photo.',
   },
   {
     key: 'albums',
     label: 'Photo Albums',
-    icon: '📸',
-    description: 'Organize photos into albums. Public albums are shown on the /gallery page with a preview — full access requires sign-in.',
+    description: 'Organize photos into albums. Public albums are shown on the /gallery page with a preview. Full access requires sign-in.',
     hint: 'Create albums for events and activities, then upload photos to each album.',
   },
 ];
@@ -152,8 +149,7 @@ function HeroSection() {
         <>
           {slides.length === 0 ? (
             <div className="text-center py-10 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl">
-              <p className="text-4xl mb-3">📷</p>
-              <p className="text-gray-500 dark:text-gray-400 text-sm">No slides yet. Upload your first photo below.</p>
+              <p className="text-gray-600 dark:text-gray-400 text-sm">No slides yet. Upload your first photo below.</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-4">
@@ -167,10 +163,10 @@ function HeroSection() {
                       disabled={deletingId === slide.id}
                       className="opacity-0 group-hover:opacity-100 transition-opacity bg-red-600 hover:bg-red-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 disabled:opacity-50"
                     >
-                      {deletingId === slide.id ? <Spinner size="sm" /> : '🗑️'} Delete
+                      {deletingId === slide.id && <Spinner size="sm" />} Delete
                     </button>
                   </div>
-                  <div className="absolute top-2 left-2 bg-black/50 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                  <div className="absolute top-2 left-2 bg-black/50 text-white text-xs font-bold px-1.5 py-0.5 rounded">
                     #{idx + 1}
                   </div>
                 </div>
@@ -343,8 +339,7 @@ function GallerySection() {
         <>
           {images.length === 0 ? (
             <div className="text-center py-10 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl">
-              <p className="text-4xl mb-3">🖼️</p>
-              <p className="text-gray-500 dark:text-gray-400 text-sm">No photos yet. Upload your first photo below.</p>
+              <p className="text-gray-600 dark:text-gray-400 text-sm">No photos yet. Upload your first photo below.</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-4">
@@ -354,16 +349,16 @@ function GallerySection() {
                   <img src={img.url} alt={img.caption || 'Gallery photo'} className="w-full h-full object-cover" loading="lazy" />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-colors">
                     <div className="absolute inset-x-0 bottom-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      {img.caption && <p className="text-white text-[10px] font-semibold line-clamp-1">{img.caption}</p>}
+                      {img.caption && <p className="text-white text-xs font-semibold line-clamp-1">{img.caption}</p>}
                       {img.event && <p className="text-white/70 text-[9px] line-clamp-1">{img.event}</p>}
                     </div>
                     <div className="absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
                       <button
                         onClick={() => handleDelete(img)}
                         disabled={deletingId === img.id}
-                        className="bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold px-2 py-1 rounded-lg disabled:opacity-50 flex items-center gap-1"
+                        className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-2 py-1 rounded-lg disabled:opacity-50 flex items-center gap-1"
                       >
-                        {deletingId === img.id ? <Spinner size="sm" /> : '🗑️'}
+                        {deletingId === img.id ? <Spinner size="sm" /> : 'Delete'}
                       </button>
                     </div>
                   </div>
@@ -562,7 +557,7 @@ function AlbumsSection() {
       <div>
         <button
           onClick={() => { setSelectedAlbumId(null); setAlbumPhotos([]); }}
-          className="group text-sm text-gray-500 hover:text-cranberry mb-4 flex items-center gap-1.5 transition-colors"
+          className="group text-sm text-gray-600 dark:text-gray-400 hover:text-cranberry mb-4 flex items-center gap-1.5 transition-colors"
         >
           <svg aria-hidden="true" className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -573,7 +568,7 @@ function AlbumsSection() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white">{selectedAlbum.title}</h3>
-            <p className="text-sm text-gray-500">{selectedAlbum.photoCount || 0} photos</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{selectedAlbum.photoCount || 0} photos</p>
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -600,8 +595,7 @@ function AlbumsSection() {
           <>
             {albumPhotos.length === 0 ? (
               <div className="text-center py-10 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl">
-                <p className="text-4xl mb-3">📷</p>
-                <p className="text-gray-500 dark:text-gray-400 text-sm">No photos yet. Upload photos to this album.</p>
+                <p className="text-gray-600 dark:text-gray-400 text-sm">No photos yet. Upload photos to this album.</p>
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 mb-4">
@@ -613,22 +607,22 @@ function AlbumsSection() {
                       <div className="absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
                         <button
                           onClick={() => handleSetCover(photo.url)}
-                          className="bg-white/90 hover:bg-white text-gray-700 text-[10px] font-bold px-2 py-1 rounded-lg"
+                          className="bg-white/90 hover:bg-white text-gray-700 text-xs font-bold px-2 py-1 rounded-lg"
                           title="Set as album cover"
                         >
-                          ⭐ Cover
+                          Cover
                         </button>
                         <button
                           onClick={() => handleDeletePhoto(photo.id)}
                           disabled={deletingPhotoId === photo.id}
-                          className="bg-red-600 hover:bg-red-700 text-white text-[10px] font-bold px-2 py-1 rounded-lg disabled:opacity-50"
+                          className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-2 py-1 rounded-lg disabled:opacity-50"
                         >
-                          {deletingPhotoId === photo.id ? '…' : '🗑️'}
+                          {deletingPhotoId === photo.id ? '…' : 'Delete'}
                         </button>
                       </div>
                       {photo.caption && (
                         <div className="absolute bottom-0 inset-x-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                          <p className="text-white text-[10px] font-semibold line-clamp-1">{photo.caption}</p>
+                          <p className="text-white text-xs font-semibold line-clamp-1">{photo.caption}</p>
                         </div>
                       )}
                     </div>
@@ -674,7 +668,7 @@ function AlbumsSection() {
                 placeholder="e.g. Gala 2025"
                 className="w-full px-3 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cranberry"
               />
-              <p className="text-[10px] text-gray-400 mt-1">Slug: {slugify(newAlbum.title) || '—'}</p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">Slug: {slugify(newAlbum.title) || '—'}</p>
             </div>
             <div>
               <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Date *</label>
@@ -701,9 +695,9 @@ function AlbumsSection() {
               type="checkbox"
               checked={newAlbum.isPublic}
               onChange={(e) => setNewAlbum((p) => ({ ...p, isPublic: e.target.checked }))}
-              className="rounded border-gray-300 text-cranberry focus:ring-cranberry"
+              className="rounded border-gray-300 text-brand focus:ring-cranberry"
             />
-            Show on public gallery (preview only — full access for members)
+            Show on public gallery (preview only, full access for members)
           </label>
           <div className="flex gap-2">
             <button
@@ -729,8 +723,7 @@ function AlbumsSection() {
         <>
           {albums.length === 0 && !showCreateForm ? (
             <div className="text-center py-10 border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-2xl">
-              <p className="text-4xl mb-3">📸</p>
-              <p className="text-gray-500 dark:text-gray-400 text-sm">No albums yet. Create your first album below.</p>
+              <p className="text-gray-600 dark:text-gray-400 text-sm">No albums yet. Create your first album below.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
@@ -738,29 +731,28 @@ function AlbumsSection() {
                 <button
                   key={album.id}
                   onClick={() => setSelectedAlbumId(album.id)}
-                  className="group text-left bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-md hover:border-cranberry-200 dark:hover:border-cranberry-800 transition-all"
+                  className="group text-left bg-white dark:bg-gray-800 rounded-xl overflow-hidden hover:shadow-md hover:border-cranberry-200 dark:hover:border-cranberry-800 transition-all"
                 >
                   <div className="relative aspect-video bg-gray-100 dark:bg-gray-700 overflow-hidden">
                     {album.coverPhotoUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={album.coverPhotoUrl} alt={album.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-cranberry-200 to-cranberry-400 dark:from-cranberry-800 dark:to-cranberry-900 flex items-center justify-center">
-                        <span className="text-3xl opacity-50">📸</span>
+                      <div className="w-full h-full bg-cranberry-900 flex items-center justify-center">
                       </div>
                     )}
                     <div className="absolute top-2 right-2 flex gap-1">
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${album.isPublic ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-gray-200 text-gray-600 dark:bg-gray-600 dark:text-gray-300'}`}>
+                      <span className={`rounded-lg bg-white px-2 py-1 text-xs font-bold dark:bg-gray-900 ${album.isPublic ? 'text-emerald-700 dark:text-emerald-300' : 'text-gray-600 dark:text-gray-300'}`}>
                         {album.isPublic ? 'Public' : 'Private'}
                       </span>
                     </div>
                     <div className="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                      {album.photoCount || 0} 📷
+                      {album.photoCount || 0} photos
                     </div>
                   </div>
                   <div className="p-3">
                     <p className="font-semibold text-sm text-gray-900 dark:text-white group-hover:text-cranberry transition-colors truncate">{album.title}</p>
-                    <p className="text-xs text-gray-500 mt-0.5">{album.date}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{album.date}</p>
                   </div>
                 </button>
               ))}
@@ -809,14 +801,14 @@ export default function MediaManagerPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">Media Manager</h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1 text-sm">
-            Upload and manage photos for the public website. All images are stored in Firebase — nothing goes to GitHub.
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Media Manager</h1>
+          <p className="text-gray-600 dark:text-gray-400 mt-1 text-sm">
+            Upload and manage photos for the public website. All images are stored in Firebase. Nothing goes to GitHub.
           </p>
         </div>
         <Link
           href="/portal/media/import"
-          className="shrink-0 flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-cranberry border border-cranberry/30 rounded-xl hover:bg-cranberry/5 transition-colors"
+          className="shrink-0 flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-brand border border-cranberry/30 rounded-xl hover:bg-cranberry/5 transition-colors"
         >
           <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12V3m0 0L8 7m4-4l4 4" />
@@ -830,11 +822,10 @@ export default function MediaManagerPage() {
           {/* Section header */}
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-2xl">{section.icon}</span>
               <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white">{section.label}</h2>
             </div>
-            <p className="text-sm text-gray-500 dark:text-gray-400">{section.description}</p>
-            <p className="text-xs text-cranberry mt-1 font-medium">💡 {section.hint}</p>
+            <p className="text-sm text-gray-600 dark:text-gray-400">{section.description}</p>
+            <p className="text-xs text-brand mt-1 font-medium">{section.hint}</p>
           </div>
 
           {/* Section content */}

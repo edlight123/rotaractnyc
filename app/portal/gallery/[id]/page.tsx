@@ -90,8 +90,7 @@ export default function PortalAlbumPage() {
   if (!album) {
     return (
       <div className="container-page py-20 text-center">
-        <p className="text-5xl mb-4">😕</p>
-        <p className="text-gray-500 dark:text-gray-400 text-lg">Album not found</p>
+        <p className="text-gray-600 dark:text-gray-400 text-lg">Album not found</p>
         <button
           onClick={() => router.push('/portal/gallery')}
           className="mt-4 btn-sm btn-outline"
@@ -108,7 +107,7 @@ export default function PortalAlbumPage() {
       <div className="mb-8">
         <button
           onClick={() => router.push('/portal/gallery')}
-          className="group text-sm text-gray-500 hover:text-cranberry mb-4 flex items-center gap-1.5 transition-colors"
+          className="group text-sm text-gray-600 dark:text-gray-400 hover:text-cranberry mb-4 flex items-center gap-1.5 transition-colors"
         >
           <svg
             aria-hidden="true"
@@ -122,11 +121,11 @@ export default function PortalAlbumPage() {
           </svg>
           Back to Gallery
         </button>
-        <h1 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 dark:text-white">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
           {album.title}
         </h1>
-        <p className="text-gray-500 dark:text-gray-400 mt-1 text-sm">
-          {photos.length} photo{photos.length !== 1 ? 's' : ''} · Tap a photo to view full size, or tap ❤️ to like
+        <p className="text-gray-600 dark:text-gray-400 mt-1 text-sm">
+          {photos.length} photo{photos.length !== 1 ? 's' : ''}. Tap a photo to view full size, or tap the heart to like it
         </p>
         {album.description && (
           <p className="text-gray-600 dark:text-gray-400 mt-2">{album.description}</p>
@@ -136,8 +135,7 @@ export default function PortalAlbumPage() {
       {/* Photo Grid */}
       {photos.length === 0 ? (
         <div className="text-center py-16 bg-gray-50 dark:bg-gray-900 rounded-2xl">
-          <p className="text-4xl mb-3">📷</p>
-          <p className="text-gray-500 dark:text-gray-400">No photos in this album yet.</p>
+          <p className="text-gray-600 dark:text-gray-400">No photos in this album yet.</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">

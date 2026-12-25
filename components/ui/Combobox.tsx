@@ -108,7 +108,7 @@ export default function Combobox({
       {label && (
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
           {label}
-          {required && <span className="text-cranberry ml-0.5">*</span>}
+          {required && <span className="text-brand ml-0.5">*</span>}
         </label>
       )}
       <div className="relative">
@@ -124,7 +124,7 @@ export default function Combobox({
         />
         <div className="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
           <svg aria-hidden="true"
-            className={`w-4 h-4 text-gray-400 transition-transform ${isOpen ? 'rotate-180' : ''}`}
+            className={`w-4 h-4 text-gray-600 dark:text-gray-400 transition-transform ${isOpen ? 'rotate-180' : ''}`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -136,7 +136,7 @@ export default function Combobox({
 
       {/* Dropdown */}
       {isOpen && displayOptions.length > 0 && (
-        <div className="absolute z-50 w-full mt-1 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-lg max-h-60 overflow-auto">
+        <div className="absolute z-50 w-full mt-1 bg-white dark:bg-gray-900 rounded-xl shadow-lg max-h-60 overflow-auto">
           {displayOptions.map((option, index) => (
             <button
               key={option.value}
@@ -154,7 +154,7 @@ export default function Combobox({
         </div>
       )}
 
-      {helperText && <p className="text-xs text-gray-500 dark:text-gray-400 mt-1.5">{helperText}</p>}
+      {helperText && <p className="text-xs text-gray-600 dark:text-gray-400 mt-1.5">{helperText}</p>}
     </div>
   );
 }

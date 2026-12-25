@@ -85,7 +85,7 @@ export default function ArticleLikeButton({
     return (
       <button
         disabled
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium text-gray-400 bg-gray-100 dark:bg-gray-800"
+        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl text-sm font-semibold text-gray-600 bg-gray-100 dark:bg-gray-800"
       >
         <HeartIcon filled={false} />
         Like
@@ -96,10 +96,10 @@ export default function ArticleLikeButton({
   return (
     <button
       onClick={toggleLike}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
+      className={`inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-xl text-sm font-semibold transition-all duration-200 ${
         liked
           ? 'text-brand bg-cranberry-50 dark:bg-cranberry-900/30 hover:bg-cranberry-100 dark:hover:bg-cranberry-900/50'
-          : 'text-gray-500 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-brand'
+          : 'text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-brand'
       }`}
       aria-label={liked ? 'Unlike this article' : 'Like this article'}
       aria-pressed={liked}
@@ -107,7 +107,7 @@ export default function ArticleLikeButton({
       <HeartIcon filled={liked} animating={isAnimating} />
       {liked ? 'Liked' : 'Like'}
       {likeCount > 10 && (
-        <span className="text-xs opacity-75">· {likeCount}</span>
+        <span className="text-xs opacity-75">{likeCount}</span>
       )}
     </button>
   );

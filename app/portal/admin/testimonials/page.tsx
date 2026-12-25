@@ -149,11 +149,11 @@ export default function TestimonialsAdminPage() {
   if (!hasAccess) {
     return (
       <div className="max-w-lg mx-auto text-center py-20">
-        <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8">
+        <div className="rounded-2xl bg-white dark:bg-gray-900 p-8">
           <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">
             Access Denied
           </h2>
-          <p className="text-gray-500 dark:text-gray-400">
+          <p className="text-gray-600 dark:text-gray-400">
             Only board members can manage testimonials.
           </p>
         </div>
@@ -168,10 +168,10 @@ export default function TestimonialsAdminPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-display font-bold text-gray-900 dark:text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
             Testimonials
           </h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-1">
+          <p className="text-gray-600 dark:text-gray-400 mt-1">
             Manage member quotes displayed on the homepage.
           </p>
         </div>
@@ -184,7 +184,7 @@ export default function TestimonialsAdminPage() {
 
       {/* Add / Edit Form */}
       {showForm && (
-        <section className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 space-y-5">
+        <section className="rounded-2xl bg-white dark:bg-gray-900 p-6 space-y-5">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
             {editingId ? 'Edit Testimonial' : 'New Testimonial'}
           </h2>
@@ -235,7 +235,7 @@ export default function TestimonialsAdminPage() {
 
             <div>
               <label htmlFor="testimonial-photo" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Photo URL <span className="text-gray-400">(optional)</span>
+                Photo URL <span className="text-gray-600 dark:text-gray-400">(optional)</span>
               </label>
               <input
                 id="testimonial-photo"
@@ -253,7 +253,7 @@ export default function TestimonialsAdminPage() {
                 type="checkbox"
                 checked={form.isActive}
                 onChange={(e) => setForm((f) => ({ ...f, isActive: e.target.checked }))}
-                className="rounded border-gray-300 text-cranberry focus:ring-cranberry"
+                className="rounded border-gray-300 text-brand focus:ring-cranberry"
               />
               <label htmlFor="testimonial-active" className="text-sm text-gray-700 dark:text-gray-300">
                 Show on homepage
@@ -276,7 +276,7 @@ export default function TestimonialsAdminPage() {
       {loading ? (
         <div className="space-y-4">
           {[1, 2].map((i) => (
-            <div key={i} className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 animate-pulse">
+            <div key={i} className="rounded-2xl bg-white dark:bg-gray-900 p-6 animate-pulse">
               <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-3" />
               <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-3" />
               <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/4" />
@@ -284,8 +284,8 @@ export default function TestimonialsAdminPage() {
           ))}
         </div>
       ) : testimonials.length === 0 ? (
-        <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-8 text-center">
-          <p className="text-gray-500 dark:text-gray-400">
+        <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 text-center">
+          <p className="text-gray-600 dark:text-gray-400">
             No testimonials yet. Add one to display on the homepage.
           </p>
         </div>
@@ -317,13 +317,13 @@ export default function TestimonialsAdminPage() {
                       <p className="font-semibold text-sm text-gray-900 dark:text-white">
                         {t.name}
                       </p>
-                      <p className="text-xs text-gray-500">{t.title}</p>
+                      <p className="text-xs text-gray-600 dark:text-gray-400">{t.title}</p>
                     </div>
                     <span
                       className={`ml-auto text-xs px-2 py-0.5 rounded-full font-medium ${
                         t.isActive
                           ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                          : 'bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400'
+                          : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'
                       }`}
                     >
                       {t.isActive ? 'Visible' : 'Hidden'}

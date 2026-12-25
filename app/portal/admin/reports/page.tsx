@@ -121,7 +121,7 @@ export default function ReportsPage() {
           </svg>
         </div>
         <h2 className="text-xl font-bold text-gray-900 dark:text-white">Access Denied</h2>
-        <p className="text-gray-500 dark:text-gray-400 max-w-sm">
+        <p className="text-gray-600 dark:text-gray-400 max-w-sm">
           You don&apos;t have permission to view reports. This page is restricted to board members, the president, and the treasurer.
         </p>
       </div>
@@ -161,8 +161,8 @@ export default function ReportsPage() {
     <div className="space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Reports &amp; Exports</h1>
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">Reports &amp; Exports</h1>
+        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
           Download CSV reports for club records, compliance, and analysis.
         </p>
       </div>
@@ -172,11 +172,11 @@ export default function ReportsPage() {
         {EXPORTS.map((card) => (
           <div
             key={card.type}
-            className="flex flex-col justify-between rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-6 shadow-sm hover:shadow-md transition-shadow"
+            className="flex flex-col justify-between rounded-2xl bg-white dark:bg-gray-800 p-6 shadow-sm hover:shadow-md transition-shadow"
           >
             <div className="space-y-3">
               {/* Icon */}
-              <div className="inline-flex items-center justify-center rounded-xl bg-cranberry/10 dark:bg-cranberry/20 text-cranberry p-3">
+              <div className="inline-flex items-center justify-center rounded-xl bg-cranberry/10 dark:bg-cranberry/20 text-brand p-3">
                 {card.icon}
               </div>
 
@@ -184,7 +184,7 @@ export default function ReportsPage() {
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
                 {card.title}
               </h3>
-              <p className="text-sm text-gray-500 dark:text-gray-400">
+              <p className="text-sm text-gray-600 dark:text-gray-400">
                 {card.description}
               </p>
             </div>

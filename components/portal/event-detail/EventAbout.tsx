@@ -17,7 +17,7 @@ export default function EventAbout({ event }: EventAboutProps) {
       {event.tags && event.tags.length > 0 && (
         <div className="mt-5 pt-5 border-t border-gray-100 dark:border-gray-800 flex flex-wrap gap-1.5">
           {event.tags.map((tag) => (
-            <span key={tag} className="text-xs text-gray-400 dark:text-gray-500 bg-gray-100 dark:bg-gray-800 px-2.5 py-1 rounded-full">#{tag}</span>
+            <span key={tag} className="text-xs text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 px-2.5 py-1 rounded-full">#{tag}</span>
           ))}
         </div>
       )}

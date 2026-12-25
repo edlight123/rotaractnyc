@@ -86,7 +86,7 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
     return (
       <Link
         href={href}
-        className="group flex items-center gap-3 p-3 rounded-xl border border-gray-200/60 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-cranberry-200 dark:hover:border-cranberry-800 hover:shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500"
+        className="group flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-gray-900 hover:border-cranberry-200 dark:hover:border-cranberry-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500"
       >
         <div className="relative shrink-0">
           {m.photoURL ? (
@@ -104,7 +104,7 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
         </div>
         <div className="flex-1 min-w-0">
           <p className="font-semibold text-sm text-gray-900 dark:text-white truncate group-hover:text-cranberry transition-colors">{m.displayName}</p>
-          <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{roleLabel(m)}{m.committee ? ` · ${m.committee}` : ''}</p>
+          <p className="text-xs text-gray-600 dark:text-gray-400 truncate">{roleLabel(m)}{m.committee ? `, ${m.committee}` : ''}</p>
         </div>
       </Link>
     );
@@ -138,9 +138,9 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
             {m.role !== 'member' && <Badge variant={roleColors[m.role] || 'gray'}>{roleLabel(m)}</Badge>}
             {m.status === 'alumni' && <Badge variant="gold">{alumniLabel(m)}</Badge>}
           </div>
-          <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
+          <p className="text-xs text-gray-600 dark:text-gray-400 truncate mt-0.5">
             {m.committee || 'No committee'}
-            {m.occupation ? ` · ${m.occupation}` : ''}
+            {m.occupation ? `, ${m.occupation}` : ''}
           </p>
           {/* Bio was collected by onboarding and rendered nowhere, which is
               part of why nobody filled it in. If we are going to require it,
@@ -158,7 +158,7 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
             <button
               type="button"
               onClick={onMessage}
-              className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center text-cranberry hover:bg-cranberry-50 dark:hover:bg-cranberry-900/20 transition-colors"
+              className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center text-brand hover:bg-cranberry-50 dark:hover:bg-cranberry-900/20 transition-colors"
               title="Send message"
             >
               <MessageSquare className="w-4 h-4" />
@@ -170,7 +170,7 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
               href={m.linkedIn}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center text-cranberry hover:bg-cranberry-50 dark:hover:bg-cranberry-900/20 transition-colors"
+              className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center text-brand hover:bg-cranberry-50 dark:hover:bg-cranberry-900/20 transition-colors"
               title="LinkedIn"
             >
               <Linkedin className="w-4 h-4" />
@@ -188,7 +188,7 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
   const isOfficer = m.role !== 'member';
   const subtitle = isOfficer
     ? m.committee
-      ? `${roleLabel(m)} · ${m.committee}`
+      ? `${roleLabel(m)}, ${m.committee}`
       : roleLabel(m)
     : m.committee || m.occupation || 'Member';
 
@@ -196,8 +196,8 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
     'block w-full text-left px-3 py-1.5 hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200';
 
   return (
-    <div className="group relative aspect-[4/5] rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-800">
-      {/* Photo — or a quiet silhouette placeholder */}
+    <div className="group relative aspect-[4/5] rounded-card overflow-hidden bg-gray-200 dark:bg-gray-800">
+      {/* Photo or initials */}
       {m.photoURL ? (
         <img
           src={m.photoURL}
@@ -205,23 +205,15 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
       ) : (
-        <div className="absolute inset-0 flex items-center justify-center pb-[14%] bg-gray-200 dark:bg-gray-800">
-          <svg
-            viewBox="0 0 24 24"
-            fill="currentColor"
-            aria-hidden="true"
-            className="w-[45%] h-auto text-gray-400 dark:text-gray-500"
-          >
-            <circle cx="12" cy="7.5" r="4.5" />
-            <path d="M12 14c-4.97 0-9 3.13-9 7v.5c0 .28.22.5.5.5h17a.5.5 0 0 0 .5-.5V21c0-3.87-4.03-7-9-7z" />
-          </svg>
+        <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-gray-200 pb-[14%] font-display text-5xl font-extrabold text-gray-500 dark:bg-gray-800 dark:text-gray-400">
+          {initials}
         </div>
       )}
 
       {/* Bottom scrim — identity, always visible */}
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-3.5 pt-14 pb-3">
-        <p className="text-sm font-semibold text-white truncate">{m.displayName}</p>
-        <p className="text-[11px] text-white/70 truncate">{subtitle}</p>
+        <p className="font-display text-lg font-bold leading-tight text-white truncate">{m.displayName}</p>
+        <p className="mt-0.5 text-sm text-white/85 truncate">{subtitle}</p>
       </div>
 
       {/* Stretched link overlay — makes the whole card navigable */}
@@ -233,7 +225,7 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
 
       {/* Alumni tag */}
       {m.status === 'alumni' && (
-        <div className="absolute top-2 left-2 z-20">
+        <div className="absolute top-2 left-2 z-20 rounded-lg bg-white px-2 py-0.5 dark:bg-gray-900">
           <Badge variant="gold">{alumniLabel(m)}</Badge>
         </div>
       )}
@@ -282,7 +274,7 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
               />
               <div
                 role="menu"
-                className="absolute right-0 top-8 z-30 w-40 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg py-1 text-sm"
+                className="absolute right-0 top-8 z-30 w-40 rounded-lg bg-white dark:bg-gray-900 shadow-lg py-1 text-sm"
                 onClick={(e) => e.stopPropagation()}
               >
                 <Link href={href} role="menuitem" className={menuItemClass} onClick={() => setMenuOpen(false)}>
