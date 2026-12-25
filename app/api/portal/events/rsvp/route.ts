@@ -36,13 +36,11 @@ export async function POST(request: NextRequest) {
     }
 
     // Registration closes once the event has ended (cancelling stays allowed).
-    let eventData: { capacity?: number | null; attendeeCount?: number } | undefined;
     if (status === 'going' || status === 'maybe') {
       const endedCheck = await adminDb.collection('events').doc(eventId).get();
       if (endedCheck.exists && eventHasEnded(endedCheck.data() as { date?: string; endDate?: string })) {
         return NextResponse.json({ error: 'This event has ended — registration is closed.' }, { status: 410 });
       }
-      if (endedCheck.exists) eventData = endedCheck.data() as typeof eventData;
     }
 
     // P0 #2: If tierId is provided, validate it belongs to the event's pricing tiers
@@ -68,33 +66,47 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Read existing RSVP to track tier sold-count changes
+    // Check for space and save the reply in one transaction, so two people can't
+    // both take the last spot.
     const rsvpRef = adminDb.collection('rsvps').doc(`${uid}_${eventId}`);
-    const existingDoc = await rsvpRef.get();
-    const prevStatus = existingDoc.exists ? existingDoc.data()?.status : null;
-    const prevTierId = existingDoc.exists ? existingDoc.data()?.tierId : null;
+    const eventRef = adminDb.collection('events').doc(eventId);
+    const saved = await adminDb.runTransaction(async (txn) => {
+      const [existingDoc, eventDoc] = await Promise.all([txn.get(rsvpRef), txn.get(eventRef)]);
+      const prevStatus = existingDoc.exists ? existingDoc.data()?.status : null;
+      const prevTierId = existingDoc.exists ? existingDoc.data()?.tierId : null;
+      const joining = status === 'going' && prevStatus !== 'going';
+      const leaving = status !== 'going' && prevStatus === 'going';
 
-    // A full event takes no new names. Anyone already going keeps their place.
-    if (
-      status === 'going' &&
-      prevStatus !== 'going' &&
-      eventData?.capacity &&
-      (eventData.attendeeCount ?? 0) >= eventData.capacity
-    ) {
-      return NextResponse.json({ error: 'This event is full.' }, { status: 409 });
-    }
+      // A full event takes no new names. Anyone already going keeps their place.
+      // Counted from the sign-ups themselves, like the public RSVP and checkout
+      // routes: attendeeCount misses free guest sign-ups.
+      const capacity = eventDoc.exists ? eventDoc.data()?.capacity : null;
+      if (joining && capacity) {
+        const going = (name: string) =>
+          txn.get(adminDb.collection(name).where('eventId', '==', eventId).where('status', '==', 'going'));
+        const [members, guests] = await Promise.all([going('rsvps'), going('guest_rsvps')]);
+        const taken = [...members.docs, ...guests.docs].reduce((n, d) => n + (d.data().quantity || 1), 0);
+        if (taken >= capacity) return null;
+      }
 
-    // Upsert RSVP — include tierId (P0 #2)
-    await rsvpRef.set(
-      {
-        memberId: uid,
-        eventId,
-        status, // going | maybe | not_going
-        ...(tierId ? { tierId } : {}),
-        updatedAt: FieldValue.serverTimestamp(),
-      },
-      { merge: true }
-    );
+      txn.set(
+        rsvpRef,
+        {
+          memberId: uid,
+          eventId,
+          status, // going | maybe | not_going
+          ...(tierId ? { tierId } : {}),
+          updatedAt: FieldValue.serverTimestamp(),
+        },
+        { merge: true },
+      );
+      if (eventDoc.exists && (joining || leaving)) {
+        txn.update(eventRef, { attendeeCount: FieldValue.increment(joining ? 1 : -1) });
+      }
+      return { prevStatus, prevTierId };
+    });
+    if (!saved) return NextResponse.json({ error: 'This event is full.' }, { status: 409 });
+    const { prevStatus, prevTierId } = saved;
 
     // Adjust tier sold count when status or tierId changes
     const wasGoing = prevStatus === 'going';
@@ -122,25 +134,6 @@ export async function POST(request: NextRequest) {
       } else if (wasGoing && !nowGoing) {
         // Cancelling → decrement to free up the spot
         await decrementTierSoldCount(eventId, prevTierId);
-      }
-    }
-
-    // Update attendeeCount on the event document based on RSVP status change
-    if (!wasGoing && nowGoing) {
-      try {
-        await adminDb.collection('events').doc(eventId).update({
-          attendeeCount: FieldValue.increment(1),
-        });
-      } catch (err) {
-        console.error('Failed to increment attendeeCount:', err);
-      }
-    } else if (wasGoing && !nowGoing) {
-      try {
-        await adminDb.collection('events').doc(eventId).update({
-          attendeeCount: FieldValue.increment(-1),
-        });
-      } catch (err) {
-        console.error('Failed to decrement attendeeCount:', err);
       }
     }
 
