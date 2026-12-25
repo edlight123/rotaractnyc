@@ -53,10 +53,16 @@ const partnershipTiers = [
 
 const communityPartners = [
   {
-    name: 'Brooklyn Adult & Teen Challenge',
-    focus: 'Our monthly Food Pantry & Neighborhood Supper',
+    name: 'Holy Trinity Neighborhood Center',
+    focus: 'Our monthly Neighborhood Supper',
     description:
-      'A non-profit serving New York since 1958, running a community soup kitchen and food pantry in Fort Greene. Home of our monthly food pantry service.',
+      'On East 88th Street in Manhattan. Each month our members help cook and serve a sit-down dinner for New Yorkers who are homeless or struggling to get by.',
+  },
+  {
+    name: 'Brooklyn Adult & Teen Challenge',
+    focus: 'Food pantry service',
+    description:
+      'A non-profit serving New York since 1958, running a community soup kitchen and food pantry in Fort Greene. We volunteer at the food pantry.',
   },
   {
     name: 'Alliance for Positive Change',
