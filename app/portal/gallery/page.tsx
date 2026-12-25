@@ -1,5 +1,6 @@
 'use client';
 
+import { localMediaUrl } from '@/lib/media/localMedia';
 import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/hooks/useAuth';
@@ -76,7 +77,7 @@ export default function PortalGalleryPage() {
                 {album.coverPhotoUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={album.coverPhotoUrl}
+                    src={localMediaUrl(album.coverPhotoUrl)}
                     alt={album.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
