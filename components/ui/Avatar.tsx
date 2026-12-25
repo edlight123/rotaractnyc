@@ -1,4 +1,6 @@
-import { localMediaUrl } from '@/lib/media/localMedia';
+'use client';
+
+import { useMemberPhoto } from '@/hooks/useMemberPhoto';
 import { cn } from '@/lib/utils/cn';
 
 interface AvatarProps {
@@ -24,10 +26,13 @@ export default function Avatar({ src, alt, size = 'md', className }: AvatarProps
     .toUpperCase()
     .slice(0, 2);
 
-  if (src) {
+  const photo = useMemberPhoto(String(alt ?? ''), src);
+
+  if (photo.src) {
     return (
+      // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={localMediaUrl(src)}
+        {...photo.imgProps}
         alt={alt}
         className={cn('rounded-full object-cover ring-2 ring-white dark:ring-gray-800', sizes[size], className)}
       />

@@ -21,6 +21,7 @@ import PageContainer from '@/components/portal/PageContainer';
 import FilterBar, { FilterSelect } from '@/components/portal/FilterBar';
 import DataView, { ViewToggle, type ViewMode } from '@/components/portal/DataView';
 import { defaultEvents } from '@/lib/defaults/data';
+import { eventHasEnded } from '@/lib/utils/eventTime';
 import { resolveHost } from '@/lib/utils/eventAudience';
 import { rsvpGateSatisfied } from '@/lib/utils/profileCompleteness';
 import type { RotaractEvent, RSVPStatus, EventType, EventHost, PaymentSettings } from '@/types';
@@ -39,6 +40,12 @@ const TYPE_FILTERS = [
   { value: 'service', label: 'Service' },
   { value: 'hybrid', label: 'Hybrid' },
 ];
+
+const RSVP_MESSAGES: Record<RSVPStatus, string> = {
+  going: "You're going. See you there.",
+  maybe: "Saved as maybe. We'll send you a reminder.",
+  not_going: "Saved. You're not on the list for this one.",
+};
 
 export default function PortalEventsPage() {
   const { user, member } = useAuth();
@@ -90,24 +97,6 @@ export default function PortalEventsPage() {
   const getMyRsvp = (eventId: string): RSVPStatus | undefined =>
     optimisticRsvps[eventId] ?? serverRsvps[eventId]?.status;
 
-  const isTicketLocked = (eventId: string): boolean => {
-    const r = serverRsvps[eventId];
-    if (!r) return false;
-    if (r.status !== 'going') return false;
-    // For ANY confirmed-going RSVP on a paid event we treat the ticket as
-    // locked. Cancelling a paid ticket must go through the team (refund
-    // process) rather than a stray tap on the button. We intentionally do
-    // not rely on paymentStatus here — older RSVP rows may be missing it.
-    const ev = (firestoreEvents || []).find((e: any) => e.id === eventId) as any;
-    const isPaidEvent = ev && (ev.type === 'paid' || ev.type === 'hybrid')
-      && ev.pricing && (ev.pricing.memberPrice ?? 0) > 0;
-    if (isPaidEvent) return true;
-    // Free / pending / paid status fields also lock (defense in depth).
-    return ['paid', 'pending', 'pending_offline', 'free'].includes(
-      r.paymentStatus || '',
-    ) || (r.paidAmount ?? 0) > 0;
-  };
-
   // defaultEvents is placeholder copy for a club with nothing scheduled, not a
   // fallback for a read that failed. Substituting it on error is what hid the
   // missing (audience, date) composite index for a day: the query died with
@@ -116,8 +105,7 @@ export default function PortalEventsPage() {
   const allEvents = (
     eventsError ? [] : (firestoreEvents || []).length > 0 ? firestoreEvents : defaultEvents
   ) as RotaractEvent[];
-  const now = new Date();
-  const upcomingCount = allEvents.filter((e) => new Date(e.date) >= now).length;
+  const upcomingCount = allEvents.filter((e) => !eventHasEnded(e)).length;
 
   const events = allEvents
     .filter((e) => {
@@ -127,7 +115,7 @@ export default function PortalEventsPage() {
       const matchSearch = title.includes(q) || desc.includes(q);
       const matchType = typeFilter === 'all' || e.type === typeFilter;
       const matchHost = hostFilter === 'all' || resolveHost(e) === hostFilter;
-      const isFuture = new Date(e.date) >= now;
+      const isFuture = !eventHasEnded(e);
       return activeTab === 'upcoming'
         ? matchSearch && matchType && matchHost && isFuture
         : matchSearch && matchType && matchHost && !isFuture;
@@ -165,7 +153,7 @@ export default function PortalEventsPage() {
     setRsvpLoading(eventId);
     try {
       await apiPost('/api/portal/events/rsvp', { eventId, status });
-      toast(status === 'going' ? "You're going!" : status === 'maybe' ? 'Marked as maybe' : 'RSVP updated');
+      toast(RSVP_MESSAGES[status]);
     } catch (err: any) {
       // Revert optimistic update on error
       setOptimisticRsvps((prev) => {
@@ -362,10 +350,9 @@ export default function PortalEventsPage() {
                   variant={viewMode === 'grid' ? 'grid' : 'list'}
                   index={index}
                   myRsvp={getMyRsvp(event.id)}
-                  ticketLocked={isTicketLocked(event.id)}
                   loading={rsvpLoading === event.id}
                   anyLoading={!!rsvpLoading}
-                  isPast={new Date(event.date) < now}
+                  isPast={eventHasEnded(event)}
                   onRSVP={(status) => handleRSVP(event.id, status)}
                   onPurchase={(ticketType) => handleTicketPurchase(event, ticketType)}
                 />
@@ -406,7 +393,7 @@ export default function PortalEventsPage() {
           if (resume) {
             setOptimisticRsvps((prev) => ({ ...prev, [resume.eventId]: resume.status }));
             apiPost('/api/portal/events/rsvp', { eventId: resume.eventId, status: resume.status })
-              .then(() => toast("You're going!"))
+              .then(() => toast(RSVP_MESSAGES.going))
               .catch((err: any) => {
                 setOptimisticRsvps((prev) => {
                   const next = { ...prev };

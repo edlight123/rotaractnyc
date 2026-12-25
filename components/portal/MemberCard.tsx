@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Linkedin, MessageSquare, MoreHorizontal, ChevronRight } from 'lucide-react';
 import Badge from '@/components/ui/Badge';
+import { useMemberPhoto } from '@/hooks/useMemberPhoto';
 import { cn } from '@/lib/utils/cn';
 import type { Member } from '@/types';
 
@@ -71,6 +72,7 @@ interface MemberCardProps {
  * handle their own clicks — no nested-button `stopPropagation` hacks.
  */
 export default function MemberCard({ member: m, viewerRole, onMessage, variant = 'grid' }: MemberCardProps) {
+  const photo = useMemberPhoto(m.displayName, m.photoURL);
   const [menuOpen, setMenuOpen] = useState(false);
   const isBoard = ['president', 'board', 'treasurer'].includes(viewerRole || '');
   const whatsAppNumber = m.whatsAppSameAsPhone ? m.phone : m.whatsAppPhone;
@@ -89,8 +91,8 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
         className="group flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-gray-900 hover:border-cranberry-200 dark:hover:border-cranberry-800 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500"
       >
         <div className="relative shrink-0">
-          {m.photoURL ? (
-            <img src={m.photoURL} alt="" className="w-10 h-10 rounded-full object-cover ring-2 ring-white dark:ring-gray-800" />
+          {photo.src ? (
+            <img {...photo.imgProps} alt="" className="w-10 h-10 rounded-full object-cover ring-2 ring-white dark:ring-gray-800" />
           ) : (
             <div className="w-10 h-10 rounded-full bg-cranberry-100 dark:bg-cranberry-900/40 flex items-center justify-center ring-2 ring-white dark:ring-gray-800">
               <span className="text-sm font-bold text-cranberry-700 dark:text-cranberry-300">{initials}</span>
@@ -121,8 +123,8 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
           className="absolute inset-0 z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cranberry-500"
         />
         <div className="relative shrink-0">
-          {m.photoURL ? (
-            <img src={m.photoURL} alt="" className="w-11 h-11 rounded-full object-cover ring-2 ring-white dark:ring-gray-800" />
+          {photo.src ? (
+            <img {...photo.imgProps} alt="" className="w-11 h-11 rounded-full object-cover ring-2 ring-white dark:ring-gray-800" />
           ) : (
             <div className="w-11 h-11 rounded-full bg-cranberry-100 dark:bg-cranberry-900/40 flex items-center justify-center ring-2 ring-white dark:ring-gray-800">
               <span className="text-sm font-bold text-cranberry-700 dark:text-cranberry-300">{initials}</span>
@@ -198,9 +200,9 @@ export default function MemberCard({ member: m, viewerRole, onMessage, variant =
   return (
     <div className="group relative aspect-[4/5] rounded-card overflow-hidden bg-gray-200 dark:bg-gray-800">
       {/* Photo or initials */}
-      {m.photoURL ? (
+      {photo.src ? (
         <img
-          src={m.photoURL}
+          {...photo.imgProps}
           alt=""
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />

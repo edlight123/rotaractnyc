@@ -36,11 +36,13 @@ export async function POST(request: NextRequest) {
     }
 
     // Registration closes once the event has ended (cancelling stays allowed).
+    let eventData: { capacity?: number | null; attendeeCount?: number } | undefined;
     if (status === 'going' || status === 'maybe') {
       const endedCheck = await adminDb.collection('events').doc(eventId).get();
       if (endedCheck.exists && eventHasEnded(endedCheck.data() as { date?: string; endDate?: string })) {
         return NextResponse.json({ error: 'This event has ended — registration is closed.' }, { status: 410 });
       }
+      if (endedCheck.exists) eventData = endedCheck.data() as typeof eventData;
     }
 
     // P0 #2: If tierId is provided, validate it belongs to the event's pricing tiers
@@ -71,6 +73,16 @@ export async function POST(request: NextRequest) {
     const existingDoc = await rsvpRef.get();
     const prevStatus = existingDoc.exists ? existingDoc.data()?.status : null;
     const prevTierId = existingDoc.exists ? existingDoc.data()?.tierId : null;
+
+    // A full event takes no new names. Anyone already going keeps their place.
+    if (
+      status === 'going' &&
+      prevStatus !== 'going' &&
+      eventData?.capacity &&
+      (eventData.attendeeCount ?? 0) >= eventData.capacity
+    ) {
+      return NextResponse.json({ error: 'This event is full.' }, { status: 409 });
+    }
 
     // Upsert RSVP — include tierId (P0 #2)
     await rsvpRef.set(

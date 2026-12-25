@@ -72,7 +72,7 @@ export function FilterSelect({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className={cn(
-          'appearance-none rounded-lg border bg-white dark:bg-gray-900 text-sm py-2 pr-9 cursor-pointer',
+          'w-full appearance-none rounded-lg border bg-white dark:bg-gray-900 text-sm py-2 pr-9 cursor-pointer',
           'focus:outline-none focus:ring-2 focus:ring-cranberry-500/30 focus:border-cranberry-500 transition-colors',
           icon ? 'pl-9' : 'pl-3',
           active

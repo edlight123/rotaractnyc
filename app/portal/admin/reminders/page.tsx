@@ -1,9 +1,10 @@
 'use client';
 
+import NoAccess from '@/components/portal/NoAccess';
+import PageHeader from '@/components/portal/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/lib/firebase/auth';
 import { apiGet, apiPost } from '@/hooks/useFirestore';
-import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import Spinner from '@/components/ui/Spinner';
 import { useToast } from '@/components/ui/Toast';
@@ -168,19 +169,7 @@ export default function AdminRemindersPage() {
 
   // Access denied
   if (!hasAccess) {
-    return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <div className="text-center max-w-sm">
-          <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-red-50 dark:bg-red-900/20 flex items-center justify-center">
-            <svg aria-hidden="true" className="w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
-            </svg>
-          </div>
-          <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">Access Denied</h2>
-          <p className="text-gray-600 dark:text-gray-400 text-sm">You need a board, president, or treasurer role to manage reminders.</p>
-        </div>
-      </div>
-    );
+    return <NoAccess message="Reminders are open to the board." />;
   }
 
   // Derive last-run info per type
@@ -191,14 +180,8 @@ export default function AdminRemindersPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Automated Reminders</h1>
-        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-          View status and manually trigger automated email reminders.
-        </p>
-      </div>
+    <div className="max-w-5xl mx-auto space-y-8 page-enter">
+      <PageHeader title="Reminders" subtitle="Emails the portal sends on its own. You can also send any of them now." />
 
       {/* Reminder cards */}
       {loading ? (
@@ -219,32 +202,26 @@ export default function AdminRemindersPage() {
                 className="rounded-2xl bg-white dark:bg-gray-900 p-6 flex flex-col"
               >
                 {/* Title + status */}
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-semibold text-gray-900 dark:text-white">{config.label}</h3>
-                  <Badge variant="green">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block" />
-                    Enabled
-                  </Badge>
-                </div>
+                <h2 className="mb-2 font-display text-lg font-bold text-gray-900 dark:text-white">{config.label}</h2>
 
                 {/* Description */}
-                <p className="text-xs text-gray-600 dark:text-gray-400 mb-4 flex-1 leading-relaxed">
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 flex-1 leading-relaxed">
                   {config.description}
                 </p>
 
                 {/* Last run info */}
-                <div className="text-xs text-gray-600 dark:text-gray-400 mb-4">
+                <div className="text-sm text-gray-600 dark:text-gray-400 mb-5">
                   {lastRun ? (
                     <span>
-                      Last run: <span className="text-gray-600 dark:text-gray-300 font-medium">{timeAgo(lastRun.createdAt)}</span>
+                      Last sent <span className="font-medium text-gray-900 dark:text-white">{timeAgo(lastRun.createdAt)}</span>
                       {', '}
-                      {lastRun.metadata.sent ?? 0} sent
+                      {lastRun.metadata.sent ?? 0} emails
                       {(lastRun.metadata.errors ?? 0) > 0 && (
                         <span className="text-red-500">, {lastRun.metadata.errors} errors</span>
                       )}
                     </span>
                   ) : (
-                    <span className="italic">No runs recorded</span>
+                    <span>Not sent yet</span>
                   )}
                 </div>
 
@@ -257,7 +234,7 @@ export default function AdminRemindersPage() {
                   onClick={() => handleTrigger(type)}
                   className="w-full"
                 >
-                  {isTriggering ? 'Running…' : 'Run Now'}
+                  {isTriggering ? 'Sending…' : 'Send now'}
                 </Button>
               </div>
             );
@@ -267,23 +244,17 @@ export default function AdminRemindersPage() {
 
       {/* Activity log table */}
       <div>
-        <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white mb-4">Recent Activity</h2>
+        <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white mb-4">Recently sent</h2>
 
         {loading ? (
           <TableSkeleton />
         ) : logs.length === 0 ? (
-          <div className="text-center py-12 text-gray-600 dark:text-gray-400">
-            <svg aria-hidden="true" className="w-12 h-12 mx-auto mb-3 text-gray-300 dark:text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <p className="font-medium">No activity logs yet</p>
-            <p className="text-sm mt-1">Cron runs will appear here once triggered.</p>
-          </div>
+          <p className="p-card px-6 py-8 text-sm text-gray-600 dark:text-gray-400">Nothing sent yet.</p>
         ) : (
           <div className="overflow-x-auto rounded-2xl bg-white dark:bg-gray-900" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-100 dark:border-gray-800">
+                <tr className="bg-gray-50 text-left dark:bg-gray-800/60">
                   <th className="text-left py-3 px-4 text-xs font-semibold text-gray-600 dark:text-gray-400">Type</th>
                   <th className="text-left py-3 px-4 text-xs font-semibold text-gray-600 dark:text-gray-400">Date</th>
                   <th className="text-right py-3 px-4 text-xs font-semibold text-gray-600 dark:text-gray-400">Sent</th>
@@ -291,21 +262,19 @@ export default function AdminRemindersPage() {
                   <th className="text-right py-3 px-4 text-xs font-semibold text-gray-600 dark:text-gray-400">Errors</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-50 dark:divide-gray-800/60">
+              <tbody>
                 {logs.map((log) => {
-                  const type = actionToType(log.action);
-                  const badgeVariant = type ? REMINDER_CONFIG[type].color : 'gray';
 
                   return (
                     <tr key={log.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-800/30 transition-colors">
                       <td className="py-3 px-4">
-                        <Badge variant={badgeVariant}>{actionLabel(log.action)}</Badge>
+                        <span className="font-medium text-gray-900 dark:text-white">{actionLabel(log.action)}</span>
                       </td>
                       <td className="py-3 px-4 text-gray-600 dark:text-gray-300 whitespace-nowrap">
                         {formatDate(log.createdAt)}
                       </td>
                       <td className="py-3 px-4 text-right">
-                        <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                        <span className="font-semibold text-gray-900 dark:text-white">
                           {log.metadata.sent ?? 0}
                         </span>
                       </td>

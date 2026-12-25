@@ -269,7 +269,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               if (!isSoldOut) return null;
 
               return (
-                <div className="mt-10 p-6 bg-red-50 dark:bg-red-950/40 rounded-2xl border-2 border-red-300 dark:border-red-800 text-center">
+                <div className="mt-10 p-6 bg-red-50 dark:bg-red-950/40 rounded-2xl text-center">
                   <span className="inline-block text-3xl mb-2">🎟️</span>
                   <h3 className="text-lg font-bold text-red-700 dark:text-red-400">Sold Out</h3>
                   <p className="text-sm text-red-600 dark:text-red-400 mt-1">
@@ -292,7 +292,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
 
             {/* Pricing */}
             {!external && event.pricing && (event.type === 'paid' || event.type === 'hybrid') && (
-              <div className="mt-10 p-6 bg-gray-50 dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800">
+              <div className="mt-10 p-6 bg-gray-50 dark:bg-gray-900 rounded-2xl">
                 <h3 className="font-display font-bold text-gray-900 dark:text-white mb-4">Pricing</h3>
 
                 {event.pricing.tiers?.length ? (
@@ -392,7 +392,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                     {event.pricing.earlyBirdPrice != null &&
                       event.pricing.earlyBirdDeadline &&
                       new Date(event.pricing.earlyBirdDeadline) > new Date() && (
-                      <div className="mt-4 p-4 bg-green-50 dark:bg-green-900/20 rounded-xl border border-green-200 dark:border-green-800">
+                      <div className="mt-4 p-4 bg-green-50 dark:bg-green-900/20 rounded-xl">
                         <p className="text-sm font-semibold text-green-800 dark:text-green-300">
                           🐦 Early Bird: {formatCurrency(event.pricing.earlyBirdPrice)}
                         </p>
@@ -411,7 +411,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               // Past events: no ticket sales — show a closed notice instead.
               if (eventHasEnded(event)) {
                 return (
-                  <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-8 text-center">
+                  <div className="rounded-2xl bg-gray-50 dark:bg-gray-900 p-8 text-center">
                     <p className="font-display font-bold text-gray-900 dark:text-white text-lg">This event has ended</p>
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
                       Ticket sales are closed. Browse our{' '}
@@ -425,7 +425,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               // The host runs registration — link out and show nothing of ours.
               if (external) {
                 return (
-                  <div className="rounded-2xl border border-azure-200 dark:border-azure-900/40 bg-azure-50 dark:bg-azure-900/10 p-8 text-center">
+                  <div className="rounded-2xl bg-azure-50 dark:bg-azure-900/10 p-8 text-center">
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                       Hosted by{' '}
                       <span className="font-semibold text-gray-900 dark:text-white">{hostLabel}</span>.

@@ -44,7 +44,7 @@ export default function MembershipInterestForm() {
 
   if (sent) {
     return (
-      <div className="bg-emerald-50 dark:bg-emerald-900/10 rounded-2xl p-8 text-center border border-emerald-200 dark:border-emerald-800">
+      <div className="bg-emerald-50 dark:bg-emerald-900/10 rounded-2xl p-8 text-center">
         <div className="text-4xl mb-3">🎉</div>
         <h3 className="font-display font-bold text-emerald-800 dark:text-emerald-300 mb-2">
           We&apos;ve Got Your Info!

@@ -1,5 +1,6 @@
 'use client';
 
+import PortalSection from '@/components/portal/PortalSection';
 import { useCallback, useEffect, useState } from 'react';
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
@@ -60,15 +61,11 @@ export default function CommunityLinkSetting() {
   };
 
   return (
-    <div className="rounded-2xl bg-white dark:bg-gray-900 p-6">
-      <h2 className="font-display font-bold text-gray-900 dark:text-white">WhatsApp community</h2>
-      <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-        The open community invite shown on the contact page, and the one Sandra gives out.
-        If the link ever leaks or starts attracting spam, reset it in WhatsApp
-        (Community → Invite → Reset link) and paste the new one here.
-      </p>
-
-      <div className="mt-4 space-y-3">
+    <PortalSection
+      title="WhatsApp community"
+      description="The open invite shown on the contact page, and the one Sandra gives out. If it leaks or attracts spam, reset the link in WhatsApp and paste the new one here."
+    >
+      <div className="space-y-4">
         <Input
           label="Invite link"
           value={loading ? '' : url}
@@ -81,6 +78,6 @@ export default function CommunityLinkSetting() {
           {saving ? 'Saving…' : 'Save link'}
         </Button>
       </div>
-    </div>
+    </PortalSection>
   );
 }

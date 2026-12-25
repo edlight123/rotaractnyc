@@ -1,12 +1,13 @@
 'use client';
 
+import StatCard from '@/components/ui/StatCard';
+import PageHeader from '@/components/portal/PageHeader';
+import PortalSection from '@/components/portal/PortalSection';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useAuth } from '@/lib/firebase/auth';
 import { apiGet } from '@/hooks/useFirestore';
 import { useToast } from '@/components/ui/Toast';
 import Spinner from '@/components/ui/Spinner';
-import Badge from '@/components/ui/Badge';
 import Avatar from '@/components/ui/Avatar';
 import ProgressRing from '@/components/ui/ProgressRing';
 
@@ -53,30 +54,6 @@ interface AnalyticsData {
 }
 
 // ─── Icons ──────────────────────────────────────────────────────────────────
-
-function ChartIcon() {
-  return (
-    <svg aria-hidden="true" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-    </svg>
-  );
-}
-
-function TrophyIcon() {
-  return (
-    <svg aria-hidden="true" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M18.75 4.236c.982.143 1.954.317 2.916.52A6.003 6.003 0 0016.27 9.728M18.75 4.236V4.5c0 2.108-.966 3.99-2.48 5.228m0 0a6.003 6.003 0 01-3.77 1.522m0 0a6.003 6.003 0 01-3.77-1.522" />
-    </svg>
-  );
-}
-
-function ArrowLeftIcon() {
-  return (
-    <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-    </svg>
-  );
-}
 
 // ─── Skeleton ───────────────────────────────────────────────────────────────
 
@@ -154,6 +131,7 @@ function MonthlyTrendChart({ data }: { data: MonthlyTrend[] }) {
       <svg
         // 20 units of headroom so the number above the tallest bar is not cut off
         viewBox={`0 -20 ${chartWidth + 20} ${chartHeight + 60}`}
+        style={{ maxWidth: chartWidth * 1.4 }}
         className={`w-full max-h-72 ${data.length > 7 ? 'min-w-[460px]' : ''}`}
         role="img"
         aria-label="Monthly service hours trend"
@@ -242,127 +220,88 @@ export default function ServiceHoursAnalyticsPage() {
   const maxLeaderboardHours = data?.leaderboard?.[0]?.hours || 1;
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="flex items-center gap-3">
-        <Link
-          href="/portal/service-hours"
-          className="p-2 -ml-2 rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-700 hover:bg-gray-100 dark:hover:text-gray-300 dark:hover:bg-gray-800 transition-colors"
-          aria-label="Back to Service Hours"
-        >
-          <ArrowLeftIcon />
-        </Link>
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
-            Service Hours Analytics
-          </h1>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
-            Club-wide performance, leaderboard, and trends
-          </p>
-        </div>
-      </div>
+    <div className="max-w-5xl mx-auto space-y-6 page-enter">
+      <PageHeader
+        title="Service analytics"
+        subtitle="Hours the club has given this Rotary year, and who gave them."
+        backHref="/portal/service-hours"
+        backLabel="Service hours"
+      />
 
       {loading ? (
         <LoadingSkeleton />
       ) : !data ? (
         <div className="text-center py-20 text-gray-600 dark:text-gray-400">
-          <p>Unable to load analytics data.</p>
+          <p>The numbers didn&apos;t load. Refresh the page to try again.</p>
         </div>
       ) : (
         <>
           {/* ── My Progress Card ─────────────────────────────────────── */}
           {data.myStats && (
-            <section
-              className="bg-white dark:bg-gray-900 rounded-2xl p-6 "
-              aria-labelledby="my-progress-title"
-            >
-              <h2 id="my-progress-title" className="text-lg font-display font-bold text-gray-900 dark:text-white mb-4">
-                My Progress
-              </h2>
+            <PortalSection title="Your progress">
               <div className="flex flex-col sm:flex-row items-center gap-6">
                 <ProgressRing
                   value={data.myStats.totalApproved}
                   max={data.myStats.goal}
                   size={120}
                   strokeWidth={10}
-                  color={data.myStats.progress >= 100 ? 'emerald' : 'cranberry'}
+                  color="cranberry"
                   label={`${data.myStats.totalApproved} of ${data.myStats.goal} hours`}
-                  sublabel="goal"
+                  sublabel="hours"
                 />
                 <div className="flex-1 space-y-3 text-center sm:text-left">
-                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                    <Badge variant={data.myStats.progress >= 100 ? 'green' : 'cranberry'}>
-                      {data.myStats.progress >= 100 ? 'Goal met' : `${data.myStats.progress}% complete`}
-                    </Badge>
-                    {data.myStats.totalPending > 0 && (
-                      <Badge variant="gold">
-                        {data.myStats.totalPending}h pending
-                      </Badge>
-                    )}
-                  </div>
+                  <p className="font-display text-xl font-bold text-gray-900 dark:text-white">
+                    {data.myStats.progress >= 100
+                      ? 'You reached your goal'
+                      : `${data.myStats.goal - data.myStats.totalApproved} hours to go`}
+                  </p>
+                  {data.myStats.totalPending > 0 && (
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                      {data.myStats.totalPending} more waiting for approval.
+                    </p>
+                  )}
                   {data.myStats.rank != null ? (
-                    <>
-                      <p className="text-sm text-gray-600 dark:text-gray-400">
-                        You&apos;re <span className="font-bold text-gray-900 dark:text-white">#{data.myStats.rank}</span> of {data.summary.totalMembers} members
-                      </p>
-                      {data.myStats.percentile != null && (
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                          Top <span className="font-bold text-cranberry dark:text-cranberry-300">{data.myStats.percentile}%</span> of all members
-                        </p>
-                      )}
-                    </>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">
+                      You&apos;re number {data.myStats.rank} of {data.summary.totalMembers} members.
+                    </p>
                   ) : (
                     <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Not ranked yet. Log your first service hours to join the leaderboard!
+                      Log your first service hours to appear in the ranking.
                     </p>
                   )}
                 </div>
               </div>
-            </section>
+            </PortalSection>
           )}
 
           {/* ── Summary Cards ────────────────────────────────────────── */}
           <section aria-label="Summary statistics">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <SummaryCard
-                label="Total Approved Hours"
+              <StatCard
+                label="Approved"
                 value={data.summary.totalApproved.toLocaleString()}
-                sublabel="club-wide"
-                accentClass="text-brand"
+                note="hours, club-wide"
               />
-              <SummaryCard
-                label="Average Per Member"
+              <StatCard
+                label="Average per member"
                 value={data.summary.avgPerMember.toString()}
-                sublabel="hours"
-                accentClass="text-azure-600"
+                note="hours"
               />
-              <SummaryCard
-                label="Members at Goal"
-                value={`${data.summary.membersAtGoal} / ${data.summary.totalMembers}`}
-                sublabel={`≥${40} hours`}
-                accentClass="text-emerald-600"
+              <StatCard
+                label="Members at goal"
+                value={`${data.summary.membersAtGoal} of ${data.summary.totalMembers}`}
+                note="40 hours or more"
               />
-              <SummaryCard
-                label="Pending Hours"
+              <StatCard
+                label="Pending"
                 value={data.summary.totalPending.toLocaleString()}
-                sublabel="awaiting review"
-                accentClass="text-gold-600"
+                note="awaiting review"
               />
             </div>
           </section>
 
           {/* ── Leaderboard ──────────────────────────────────────────── */}
-          <section
-            className="bg-white dark:bg-gray-900 rounded-2xl p-6 "
-            aria-labelledby="leaderboard-title"
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <TrophyIcon />
-              <h2 id="leaderboard-title" className="text-lg font-display font-bold text-gray-900 dark:text-white">
-                Leaderboard
-              </h2>
-              <span className="text-xs text-gray-600 dark:text-gray-400 ml-1">Top 20</span>
-            </div>
+          <PortalSection title="Most hours" description="The 20 members with the most approved hours.">
 
             {data.leaderboard.length === 0 ? (
               <p className="text-sm text-gray-600 dark:text-gray-400 py-4 text-center">
@@ -379,16 +318,12 @@ export default function ServiceHoursAnalyticsPage() {
                       key={entry.memberId}
                       className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors ${
                         isMe
-                          ? 'bg-cranberry-50 dark:bg-cranberry-900/20 ring-1 ring-cranberry-200 dark:ring-cranberry-800'
+                          ? 'bg-gray-50 dark:bg-gray-800/60'
                           : 'hover:bg-gray-50 dark:hover:bg-gray-800/50'
                       }`}
                     >
                       {/* Rank */}
-                      <span className={`w-7 text-center text-sm font-bold tabular-nums ${
-                        entry.rank <= 3
-                          ? 'text-cranberry dark:text-cranberry-300'
-                          : 'text-gray-600 dark:text-gray-400'
-                      }`}>
+                      <span className="w-7 text-center text-sm font-bold tabular-nums text-gray-600 dark:text-gray-400">
                         {entry.rank}
                       </span>
 
@@ -401,11 +336,7 @@ export default function ServiceHoursAnalyticsPage() {
 
                       {/* Name + bar */}
                       <div className="flex-1 min-w-0">
-                        <p className={`text-sm font-medium truncate ${
-                          isMe
-                            ? 'text-cranberry-700 dark:text-cranberry-300'
-                            : 'text-gray-900 dark:text-white'
-                        }`}>
+                        <p className="text-sm font-medium truncate text-gray-900 dark:text-white">
                           {entry.memberName}
                           {isMe && <span className="text-xs ml-1.5">(you)</span>}
                         </p>
@@ -424,28 +355,19 @@ export default function ServiceHoursAnalyticsPage() {
 
                       {/* Hours */}
                       <span className="text-sm font-bold tabular-nums text-gray-900 dark:text-white whitespace-nowrap">
-                        {entry.hours}h
+                        {entry.hours} hrs
                       </span>
                     </div>
                   );
                 })}
               </div>
             )}
-          </section>
+          </PortalSection>
 
           {/* ── Monthly Trend + Top Events ───────────────────────────── */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Monthly Trend */}
-            <section
-              className="bg-white dark:bg-gray-900 rounded-2xl p-6 "
-              aria-labelledby="monthly-trend-title"
-            >
-              <div className="flex items-center gap-2 mb-4">
-                <ChartIcon />
-                <h2 id="monthly-trend-title" className="text-lg font-display font-bold text-gray-900 dark:text-white">
-                  Monthly Trend
-                </h2>
-              </div>
+            <PortalSection title="Hours by month">
               {data.monthlyTrend.every((m) => m.hours === 0) ? (
                 <p className="text-sm text-gray-600 dark:text-gray-400 py-10 text-center">
                   No data for the last 12 months.
@@ -453,16 +375,10 @@ export default function ServiceHoursAnalyticsPage() {
               ) : (
                 <MonthlyTrendChart data={data.monthlyTrend} />
               )}
-            </section>
+            </PortalSection>
 
             {/* Top Events */}
-            <section
-              className="bg-white dark:bg-gray-900 rounded-2xl p-6 "
-              aria-labelledby="top-events-title"
-            >
-              <h2 id="top-events-title" className="text-lg font-display font-bold text-gray-900 dark:text-white mb-4">
-                Top Events by Hours
-              </h2>
+            <PortalSection title="Hours by event">
               {data.byEvent.length === 0 ? (
                 <p className="text-sm text-gray-600 dark:text-gray-400 py-10 text-center">
                   No event data yet.
@@ -480,12 +396,12 @@ export default function ServiceHoursAnalyticsPage() {
                             {ev.eventTitle}
                           </p>
                           <span className="text-xs text-gray-600 dark:text-gray-400 whitespace-nowrap">
-                            {ev.totalHours}h, {ev.participantCount} {ev.participantCount === 1 ? 'member' : 'members'}
+                            {ev.totalHours} hours, {ev.participantCount} {ev.participantCount === 1 ? 'member' : 'members'}
                           </span>
                         </div>
                         <div className="h-2 w-full bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-azure-500 dark:bg-azure-400 rounded-full transition-all duration-500"
+                            className="h-full bg-cranberry rounded-full transition-all duration-500"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
@@ -494,37 +410,9 @@ export default function ServiceHoursAnalyticsPage() {
                   })}
                 </div>
               )}
-            </section>
+            </PortalSection>
           </div>
         </>
-      )}
-    </div>
-  );
-}
-
-// ─── Summary Card Component ─────────────────────────────────────────────────
-
-function SummaryCard({
-  label,
-  value,
-  sublabel,
-  accentClass = 'text-gray-900 dark:text-white',
-}: {
-  label: string;
-  value: string;
-  sublabel?: string;
-  accentClass?: string;
-}) {
-  return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl p-5 ">
-      <p className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">
-        {label}
-      </p>
-      <p className={`text-2xl font-display font-bold tabular-nums ${accentClass}`}>
-        {value}
-      </p>
-      {sublabel && (
-        <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{sublabel}</p>
       )}
     </div>
   );

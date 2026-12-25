@@ -1,5 +1,7 @@
 'use client';
 
+import StatCard from '@/components/ui/StatCard';
+import PortalSection from '@/components/portal/PortalSection';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/firebase/auth';
 import { apiPost, apiGet, apiPatch } from '@/hooks/useFirestore';
@@ -290,8 +292,8 @@ export default function DuesPage() {
     <div className="max-w-5xl mx-auto space-y-8 page-enter">
       <PageHeader
         eyebrow="Membership"
-        title="Annual Dues"
-        subtitle={isTreasurer ? 'Manage membership dues and approve offline payments.' : 'Manage your membership dues for the current Rotary year.'}
+        title="Dues"
+        subtitle={isTreasurer ? 'Pay your own, and keep track of everyone else\'s.' : 'What you owe for this Rotary year, and how to pay it.'}
       />
 
       {/* Tabs — only shown for treasurer/president */}
@@ -301,118 +303,86 @@ export default function DuesPage() {
 
       {/* ───── MY DUES TAB ───── */}
       {activeTab === 'my-dues' && (
-        <div className="max-w-3xl mx-auto space-y-8">
-          {/* Status Card */}
-          <div className="p-card p-5">
-            <div className="text-center">
-              <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-3">Rotary Year {cycleName}</p>
-              <Badge
-                variant={STATUS_BADGES[duesStatus].variant}
-                className="text-sm px-4 py-1.5"
-              >
-                {STATUS_BADGES[duesStatus].label}
-              </Badge>
-            </div>
-
-            {duesStatus === 'UNPAID' && !hasActiveCycle && (
-              <div className="mt-8 p-5 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-800/50 text-center space-y-2">
-                <p className="text-sm font-semibold text-gray-900 dark:text-white">Dues enrollment isn&apos;t open yet</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  The {cycleName} dues cycle hasn&apos;t been opened by the treasurer. You&apos;ll be able to pay here once it starts. No action needed right now.
-                </p>
-              </div>
-            )}
-
-            {duesStatus === 'UNPAID' && hasActiveCycle && (
-              <div className="mt-8 space-y-6">
-                <div className="relative p-5 rounded-xl border-2 border-cranberry bg-cranberry-50/50 dark:bg-cranberry-900/10 text-center">
-                  <div className="absolute top-3 right-3 w-5 h-5 rounded-full bg-cranberry flex items-center justify-center">
-                    <svg aria-hidden="true" className="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
-                  </div>
-                  <p className="text-sm font-medium text-gray-600 dark:text-gray-400 capitalize">{selectedType} Membership</p>
-                  <p className="text-4xl font-display font-semibold tracking-tight tabular-nums text-brand mt-2">{formatCurrency(amount)}</p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-2">
-                    {selectedType === 'student' ? 'Student rate, valid student ID required' : 'Professional rate'}
-                  </p>
-                </div>
-
-                <Button size="lg" className="w-full" loading={paying} onClick={handlePay}>
-                  Pay {formatCurrency(amount)} via Stripe
-                </Button>
-
-                <div className="flex items-center justify-center gap-2 text-xs text-gray-600 dark:text-gray-400">
-                  <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-                  Secure payment powered by Stripe
-                </div>
-
-                {/* Alternative Payment Methods */}
-                {((paymentSettings.zelleEnabled && paymentSettings.zelleIdentifier) || (paymentSettings.venmoEnabled && paymentSettings.venmoUsername) || (paymentSettings.cashappEnabled && paymentSettings.cashappUsername)) && (
-                  <div className="bg-azure-50 dark:bg-azure-900/10 rounded-xl p-5 space-y-3">
-                    <h4 className="font-semibold text-gray-900 dark:text-white text-sm flex items-center gap-2">
-                      <svg aria-hidden="true" className="w-4 h-4 text-azure" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2z" /></svg>
-                      Other Payment Methods
-                    </h4>
-                    <div className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                      {paymentSettings.zelleEnabled && paymentSettings.zelleIdentifier && (
-                        <p className="flex items-center gap-2">
-                          <span className="font-semibold text-gray-700 dark:text-gray-300">Zelle:</span>
-                          <span className="font-mono">{paymentSettings.zelleIdentifier}</span>
-                        </p>
-                      )}
-                      {paymentSettings.venmoEnabled && paymentSettings.venmoUsername && (
-                        <p className="flex items-center gap-2">
-                          <span className="font-semibold text-gray-700 dark:text-gray-300">Venmo:</span>
-                          <span className="font-mono">@{paymentSettings.venmoUsername}</span>
-                        </p>
-                      )}
-                      {paymentSettings.cashappEnabled && paymentSettings.cashappUsername && (
-                        <p className="flex items-center gap-2">
-                          <span className="font-semibold text-gray-700 dark:text-gray-300">Cash App:</span>
-                          <span className="font-mono">${paymentSettings.cashappUsername}</span>
-                        </p>
-                      )}
-                    </div>
-                    <p className="text-xs text-azure-700 dark:text-azure-400 bg-azure-100 dark:bg-azure-900/20 rounded-lg p-2.5">
-                      After sending payment, your treasurer will verify and approve it within 48 hours.
-                    </p>
-                  </div>
-                )}
-              </div>
-            )}
+        <div className="max-w-3xl space-y-6">
+          <section className="p-card p-6 sm:p-8">
+            <p className="text-sm text-gray-600 dark:text-gray-400">Rotary year {cycleName}</p>
 
             {(duesStatus === 'PAID' || duesStatus === 'PAID_OFFLINE') && (
-              <div className="mt-8 text-center">
-                <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-emerald-100 dark:bg-emerald-900/20 flex items-center justify-center">
-                  <svg aria-hidden="true" className="w-7 h-7 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
-                </div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Your dues for {cycleName} have been paid. Thank you for your support.
-                </p>
-              </div>
+              <>
+                <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                  Your dues are paid
+                </h2>
+                <p className="mt-2 text-gray-600 dark:text-gray-400">Thank you. There is nothing else to do this year.</p>
+              </>
             )}
 
             {duesStatus === 'WAIVED' && (
-              <div className="mt-8 text-center">
-                <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-azure-100 dark:bg-azure-900/20 flex items-center justify-center">
-                  <svg aria-hidden="true" className="w-7 h-7 text-azure dark:text-azure-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                </div>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  Your dues for {cycleName} have been waived.
-                </p>
-              </div>
+              <>
+                <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                  Your dues are waived
+                </h2>
+                <p className="mt-2 text-gray-600 dark:text-gray-400">There is nothing to pay this year.</p>
+              </>
             )}
-          </div>
 
-          {/* Info */}
-          <div className="p-card p-5">
-            <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">About Annual Dues</h3>
-            <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-              <li className="flex items-start gap-2"><span className="text-brand mt-0.5">•</span>The Rotary year runs July 1 – June 30</li>
-              <li className="flex items-start gap-2"><span className="text-brand mt-0.5">•</span>Dues include Rotary International membership registration</li>
-              <li className="flex items-start gap-2"><span className="text-brand mt-0.5">•</span>There is a 30-day grace period after the cycle ends</li>
-              <li className="flex items-start gap-2"><span className="text-brand mt-0.5">•</span>Contact your treasurer for payment questions or alternative arrangements</li>
+            {duesStatus === 'UNPAID' && !hasActiveCycle && (
+              <>
+                <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+                  Dues aren&apos;t open yet
+                </h2>
+                <p className="mt-2 max-w-xl text-gray-600 dark:text-gray-400">
+                  You&apos;ll be able to pay here once the treasurer opens the {cycleName} year.
+                </p>
+              </>
+            )}
+
+            {duesStatus === 'UNPAID' && hasActiveCycle && (
+              <>
+                <h2 className="mt-1 font-display text-4xl font-extrabold tracking-tight tabular-nums text-gray-900 dark:text-white">
+                  {formatCurrency(amount)}
+                </h2>
+                <p className="mt-2 text-gray-600 dark:text-gray-400">
+                  {selectedType === 'student' ? 'Student rate, with a valid student ID.' : 'Professional rate.'}
+                </p>
+                <Button size="lg" className="mt-6 w-full sm:w-auto" loading={paying} onClick={handlePay}>
+                  Pay {formatCurrency(amount)} by card
+                </Button>
+                <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">Card payments go through Stripe.</p>
+
+                {((paymentSettings.zelleEnabled && paymentSettings.zelleIdentifier) || (paymentSettings.venmoEnabled && paymentSettings.venmoUsername) || (paymentSettings.cashappEnabled && paymentSettings.cashappUsername)) && (
+                  <div className="mt-8 rounded-xl bg-gray-50 p-5 dark:bg-gray-800/60">
+                    <h3 className="font-semibold text-gray-900 dark:text-white">Other ways to pay</h3>
+                    <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+                      {[
+                        { name: 'Zelle', on: paymentSettings.zelleEnabled, to: paymentSettings.zelleIdentifier, prefix: '' },
+                        { name: 'Venmo', on: paymentSettings.venmoEnabled, to: paymentSettings.venmoUsername, prefix: '@' },
+                        { name: 'Cash App', on: paymentSettings.cashappEnabled, to: paymentSettings.cashappUsername, prefix: '$' },
+                      ]
+                        .filter((w) => w.on && w.to)
+                        .map((w) => (
+                          <div key={w.name} className="contents">
+                            <dt className="text-gray-600 dark:text-gray-400">{w.name}</dt>
+                            <dd className="break-all font-medium text-gray-900 dark:text-white">{w.prefix}{w.to}</dd>
+                          </div>
+                        ))}
+                    </dl>
+                    <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
+                      The treasurer checks these by hand and marks you as paid within 48 hours.
+                    </p>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+
+          <PortalSection title="About dues">
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-600 marker:text-gray-400 dark:text-gray-400">
+              <li>The Rotary year runs from July 1 to June 30.</li>
+              <li>Dues include your registration with Rotary International.</li>
+              <li>There is a 30-day grace period after the year ends.</li>
+              <li>If paying is a problem, talk to the treasurer.</li>
             </ul>
-          </div>
+          </PortalSection>
         </div>
       )}
 
@@ -424,45 +394,34 @@ export default function DuesPage() {
           ) : (
             <>
               {/* Stats Strip */}
-              <div className="grid grid-cols-5 divide-x divide-gray-200 dark:divide-gray-800 rounded-xl bg-white dark:bg-gray-900 overflow-x-auto">
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                 {[
-                  { label: 'Total Members', value: stats.total + membersWithoutDues.length },
+                  { label: 'Members', value: stats.total + membersWithoutDues.length },
                   { label: 'Paid', value: stats.paid },
                   { label: 'Unpaid', value: stats.unpaid + membersWithoutDues.length },
                   { label: 'Waived', value: stats.waived },
                   { label: 'Collected', value: formatCurrency(stats.collected) },
                 ].map((s) => (
-                  <div key={s.label} className="px-5 py-4">
-                    <p className="text-xs font-semibold text-gray-600 dark:text-gray-400">{s.label}</p>
-                    <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums text-gray-900 dark:text-white">{s.value}</p>
-                  </div>
+                  <StatCard key={s.label} label={s.label} value={s.value} />
                 ))}
               </div>
 
               {/* Filter */}
-              <div className="flex items-center gap-3 flex-wrap">
-                <span className="text-sm text-gray-600 dark:text-gray-400">Filter:</span>
-                {['all', 'UNPAID', 'PAID', 'PAID_OFFLINE', 'WAIVED'].map((f) => (
-                  <button
-                    key={f}
-                    onClick={() => setStatusFilter(f)}
-                    className={`text-xs px-3 py-2.5 rounded-md font-medium transition-colors ${
-                      statusFilter === f
-                        ? 'bg-cranberry text-white'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400'
-                    }`}
-                  >
-                    {f === 'all' ? 'All' : f === 'PAID_OFFLINE' ? 'Paid Offline' : f.charAt(0) + f.slice(1).toLowerCase()}
-                  </button>
-                ))}
-              </div>
+              <Tabs
+                tabs={['all', 'UNPAID', 'PAID', 'PAID_OFFLINE', 'WAIVED'].map((f) => ({
+                  id: f,
+                  label: f === 'all' ? 'All' : f === 'PAID_OFFLINE' ? 'Paid offline' : f.charAt(0) + f.slice(1).toLowerCase(),
+                }))}
+                activeTab={statusFilter}
+                onChange={setStatusFilter}
+              />
 
               {/* Members Dues Table — Desktop */}
               <div className="hidden sm:block p-card overflow-hidden">
                 <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="border-b border-gray-200 dark:border-gray-800 text-left">
+                      <tr className="bg-gray-50 text-left dark:bg-gray-800/60">
                         <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400">Member</th>
                         <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400">Type</th>
                         <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400">Amount</th>
@@ -471,7 +430,7 @@ export default function DuesPage() {
                         <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                    <tbody>
                       {filteredMembers.map((m, idx) => {
                         const badge = STATUS_BADGES[m.status];
                         const displayAmount = m.amount || (m.memberType === 'student' ? cycleAmounts.student : cycleAmounts.professional);
@@ -484,7 +443,7 @@ export default function DuesPage() {
                             <td className="px-5 py-3 capitalize text-gray-600 dark:text-gray-400">{m.memberType}</td>
                             <td className="px-5 py-3 font-medium text-gray-900 dark:text-white tabular-nums">{formatCurrency(displayAmount)}</td>
                             <td className="px-5 py-3"><Badge variant={badge.variant}>{badge.label}</Badge></td>
-                            <td className="px-5 py-3 text-gray-600 dark:text-gray-400 text-xs">{(m as any).paidAt ? new Date((m as any).paidAt).toLocaleDateString() : '—'}</td>
+                            <td className="px-5 py-3 text-gray-600 dark:text-gray-400 text-xs">{(m as any).paidAt ? new Date((m as any).paidAt).toLocaleDateString() : ''}</td>
                             <td className="px-5 py-3 text-right">
                               <div className="flex items-center justify-end gap-1">
                                 {m.status === 'UNPAID' && (
@@ -500,13 +459,13 @@ export default function DuesPage() {
                                         });
                                         setApproveModal(true);
                                       }}
-                                      className="text-xs px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/20 dark:text-emerald-400 font-medium transition-colors"
+                                      className="text-xs px-2.5 py-1 rounded-lg bg-gray-100 text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700 font-semibold transition-colors"
                                     >
                                       Approve
                                     </button>
                                     <button
                                       onClick={() => handleWaive(m.memberId, m.id || undefined, m.memberType)}
-                                      className="text-xs px-2.5 py-1 rounded-lg bg-azure-50 text-azure-700 hover:bg-azure-100 dark:bg-azure-900/20 dark:text-azure-400 font-medium transition-colors"
+                                      className="text-xs px-2.5 py-1 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 font-semibold transition-colors"
                                     >
                                       Waive
                                     </button>
@@ -573,13 +532,13 @@ export default function DuesPage() {
                                   });
                                   setApproveModal(true);
                                 }}
-                                className="flex-1 text-xs py-2 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-900/20 dark:text-emerald-400 font-medium transition-colors"
+                                className="flex-1 text-xs py-2 rounded-lg bg-gray-100 text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700 font-semibold transition-colors"
                               >
                                 Approve
                               </button>
                               <button
                                 onClick={() => handleWaive(m.memberId, m.id || undefined, m.memberType)}
-                                className="flex-1 text-xs py-2 rounded-lg bg-azure-50 text-azure-700 hover:bg-azure-100 dark:bg-azure-900/20 dark:text-azure-400 font-medium transition-colors"
+                                className="flex-1 text-xs py-2 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 font-semibold transition-colors"
                               >
                                 Waive
                               </button>
@@ -603,9 +562,9 @@ export default function DuesPage() {
               {/* Cycle Settings & Payment Methods — side by side */}
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Cycle Settings */}
-                <div className="p-card p-5">
+                <div className="p-card p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Dues Cycles</h3>
+                    <h2 className="font-display text-lg font-bold text-gray-900 dark:text-white">Rotary years</h2>
                     <Button
                       size="sm"
                       variant="outline"
@@ -615,20 +574,20 @@ export default function DuesPage() {
                         setShowCycleModal(true);
                       }}
                     >
-                      + New Cycle
+                      New year
                     </Button>
                   </div>
                   {cycleLoading ? <Spinner /> : (
                     <div className="space-y-2">
                       {cycles.map((c: any) => (
-                        <div key={c.id} className={`flex items-center justify-between p-3 rounded-lg border ${c.isActive ? 'border-emerald-300 bg-emerald-50/50 dark:border-emerald-800 dark:bg-emerald-900/10' : 'border-gray-200 dark:border-gray-800'}`}>
+                        <div key={c.id} className={`flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-gray-800/60`}>
                           <div>
                             <p className="text-sm font-medium text-gray-900 dark:text-white flex items-center gap-2">
                               {c.name}
                               {c.isActive && <Badge variant="green">Active</Badge>}
                             </p>
                             <p className="text-xs text-gray-600 dark:text-gray-400 tabular-nums">
-                              Pro: {formatCurrency(c.amountProfessional)}, Student: {formatCurrency(c.amountStudent)}, Grace: {c.gracePeriodDays}d
+                              {formatCurrency(c.amountProfessional)} professional, {formatCurrency(c.amountStudent)} student, {c.gracePeriodDays} days&apos; grace
                             </p>
                           </div>
                           <button
@@ -652,16 +611,16 @@ export default function DuesPage() {
                         </div>
                       ))}
                       {cycles.length === 0 && (
-                        <p className="text-sm text-gray-600 dark:text-gray-400 text-center py-4">No cycles yet. Create one to start collecting dues.</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-400 text-center py-4">No years yet. Add one to start collecting dues.</p>
                       )}
                     </div>
                   )}
                 </div>
 
                 {/* Payment Methods Settings */}
-                <div className="p-card p-5">
+                <div className="p-card p-6">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Payment Methods</h3>
+                    <h2 className="font-display text-lg font-bold text-gray-900 dark:text-white">Other ways to pay</h2>
                     {!editingPayment && (
                       <Button size="sm" variant="ghost" onClick={() => { setPaymentForm(paymentSettings); setEditingPayment(true); }}>
                         Edit
@@ -694,15 +653,15 @@ export default function DuesPage() {
                     <div className="space-y-3 text-sm">
                       <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800">
                         <span className="font-semibold text-gray-700 dark:text-gray-300 w-16">Zelle</span>
-                        <span className="text-gray-600 dark:text-gray-400 font-mono">{paymentSettings.zelleEnabled ? paymentSettings.zelleIdentifier || '—' : '(disabled)'}</span>
+                        <span className="text-gray-600 dark:text-gray-400">{paymentSettings.zelleEnabled ? paymentSettings.zelleIdentifier || 'not set' : 'Off'}</span>
                       </div>
                       <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800">
                         <span className="font-semibold text-gray-700 dark:text-gray-300 w-16">Venmo</span>
-                      <span className="text-gray-600 dark:text-gray-400 font-mono">{paymentSettings.venmoEnabled ? '@' + (paymentSettings.venmoUsername || '—') : '(disabled)'}</span>
+                      <span className="text-gray-600 dark:text-gray-400">{paymentSettings.venmoEnabled ? '@' + (paymentSettings.venmoUsername || 'not set') : 'Off'}</span>
                       </div>
                       <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800">
                         <span className="font-semibold text-gray-700 dark:text-gray-300 w-20">Cash App</span>
-                        <span className="text-gray-600 dark:text-gray-400 font-mono">{paymentSettings.cashappEnabled ? '$' + (paymentSettings.cashappUsername || '—') : '(disabled)'}</span>
+                        <span className="text-gray-600 dark:text-gray-400">{paymentSettings.cashappEnabled ? '$' + (paymentSettings.cashappUsername || 'not set') : 'Off'}</span>
                       </div>
                       {!(paymentSettings.zelleEnabled && paymentSettings.zelleIdentifier) && !(paymentSettings.venmoEnabled && paymentSettings.venmoUsername) && !(paymentSettings.cashappEnabled && paymentSettings.cashappUsername) && (
                         <p className="text-sm text-gray-600 dark:text-gray-400 text-center py-2">No payment methods configured. Click Edit to add Zelle or Venmo info.</p>

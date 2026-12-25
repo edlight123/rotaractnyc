@@ -197,6 +197,20 @@ describe('POST /api/portal/events/rsvp', () => {
     expect(mockSendEmail).not.toHaveBeenCalled();
   });
 
+  it('refuses a new "going" when the event is full, but keeps an existing one', async () => {
+    const fullEvent = { exists: true, data: () => ({ date: futureDate(), capacity: 20, attendeeCount: 20 }) };
+    mockEventGet.mockResolvedValueOnce(fullEvent);
+    mockGet.mockResolvedValueOnce({ exists: false, data: () => null });
+    const refused = await POST(makeRequest({ eventId: 'evt-1', status: 'going' }) as any);
+    expect(refused.status).toBe(409);
+    expect(mockSet).not.toHaveBeenCalled();
+
+    mockEventGet.mockResolvedValueOnce(fullEvent);
+    mockGet.mockResolvedValueOnce({ exists: true, data: () => ({ status: 'going' }) });
+    const kept = await POST(makeRequest({ eventId: 'evt-1', status: 'going' }) as any);
+    expect(kept.status).toBe(200);
+  });
+
   it('still returns 200 even if email send throws', async () => {
     mockGetUser.mockRejectedValue(new Error('Auth unavailable'));
     mockGet.mockResolvedValue({ exists: false, data: () => null });

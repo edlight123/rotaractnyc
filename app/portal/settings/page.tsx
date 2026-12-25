@@ -1,5 +1,7 @@
 'use client';
 
+import PageHeader from '@/components/portal/PageHeader';
+import PortalSection from '@/components/portal/PortalSection';
 import { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/firebase/auth';
@@ -26,194 +28,101 @@ export default function SettingsPage() {
     }
   };
 
+  const isBoard = member?.role === 'board' || member?.role === 'president' || member?.role === 'treasurer';
+  const monthYear = (d: string) => new Date(d).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const facts = [
+    { label: 'Role', value: member?.role || 'Member' },
+    { label: 'Status', value: member?.status || 'Active' },
+    ...(member?.joinedAt ? [{ label: 'Member since', value: monthYear(member.joinedAt) }] : []),
+    ...(member?.status === 'alumni' && member.alumniSince ? [{ label: 'Alumni since', value: monthYear(member.alumniSince) }] : []),
+  ];
+
   return (
-    <div className="max-w-3xl mx-auto space-y-8 page-enter">
-      <div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
-          Settings
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400 mt-1">
-          Manage your account preferences and security.
-        </p>
-      </div>
+    <div className="max-w-5xl mx-auto page-enter">
+    <div className="max-w-3xl space-y-8">
+      <PageHeader title="Settings" subtitle="Your account, notifications and sign-in." />
 
-      {/* ── Account Info ── */}
-      <section className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Account</h2>
-        </div>
-        <div className="px-6 py-5 space-y-4">
-          <div className="flex items-center gap-4">
-            <Avatar
-              src={member?.photoURL || user?.photoURL || undefined}
-              alt={member?.displayName || user?.displayName || '?'}
-              size="lg"
-            />
-            <div className="min-w-0">
-              <p className="font-semibold text-gray-900 dark:text-white truncate">
-                {member?.displayName || user?.displayName || 'Member'}
-              </p>
-              <p className="text-sm text-gray-600 dark:text-gray-400 truncate">
-                {member?.email || user?.email}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div>
-              <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">
-                Role
-              </span>
-              <p className="mt-0.5 text-sm text-gray-900 dark:text-white capitalize">
-                {member?.role || 'Member'}
-              </p>
-            </div>
-            <div>
-              <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">
-                Status
-              </span>
-              <p className="mt-0.5 text-sm text-gray-900 dark:text-white capitalize">
-                {member?.status || 'Active'}
-              </p>
-            </div>
-            <div>
-              <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">
-                Member Since
-              </span>
-              <p className="mt-0.5 text-sm text-gray-900 dark:text-white">
-                {member?.joinedAt
-                  ? new Date(member.joinedAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
-                  : '—'}
-              </p>
-            </div>
-            {member?.status === 'alumni' && (
-              <div>
-                <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">
-                  Alumni Since
-                </span>
-                <p className="mt-0.5 text-sm text-gray-900 dark:text-white">
-                  {member.alumniSince
-                    ? new Date(member.alumniSince).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
-                    : '—'}
-                </p>
-              </div>
-            )}
-            <div>
-              <span className="text-xs font-medium text-gray-600 dark:text-gray-400 ">
-                Auth Provider
-              </span>
-              <p className="mt-0.5 text-sm text-gray-900 dark:text-white">
-                Google
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Profile ── */}
-      <section className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Profile</h2>
-        </div>
-        <div className="px-6 py-5">
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-            Edit your name, bio, photo, and other information visible to other members.
-          </p>
-          <Link href="/portal/profile">
-            <Button variant="secondary" size="sm">
-              Edit Profile
-            </Button>
+      <PortalSection
+        title="Account"
+        action={
+          <Link href="/portal/profile" className="btn-sm btn-secondary">
+            Edit profile
           </Link>
-        </div>
-      </section>
-
-      {/* ── Notifications ── */}
-      <section className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Notifications</h2>
-        </div>
-        <div className="px-6 py-5">
-          <NotificationPreferences />
-        </div>
-      </section>
-
-      {/* ── Zoom Background (board only) ── */}
-      {(member?.role === 'board' || member?.role === 'president' || member?.role === 'treasurer') && (
-        <section id="zoom-background" className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden scroll-mt-20">
-          <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Zoom Background</h2>
-          </div>
-          <div className="px-6 py-5 space-y-4">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              Your board background, with your name and title. Use it on club calls: in Zoom, go to
-              Settings → Backgrounds &amp; Effects, click <strong>+</strong> and choose this image.
-              It updates by itself if your title changes.
+        }
+      >
+        <div className="flex items-center gap-4">
+          <Avatar
+            src={member?.photoURL || user?.photoURL || undefined}
+            alt={member?.displayName || user?.displayName || '?'}
+            size="lg"
+          />
+          <div className="min-w-0">
+            <p className="font-semibold text-gray-900 dark:text-white truncate">
+              {member?.displayName || user?.displayName || 'Member'}
             </p>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/api/portal/zoom-background"
-              alt={`Zoom background for ${member.displayName}`}
-              width={1920}
-              height={1080}
-              loading="lazy"
-              className="w-full h-auto rounded-lg border border-gray-200 dark:border-gray-800 bg-cranberry-900"
-            />
-            <a href="/api/portal/zoom-background?download=1" className="btn-sm btn-primary">
-              Download PNG
-            </a>
+            <p className="text-sm text-gray-600 dark:text-gray-400 truncate">{member?.email || user?.email}</p>
           </div>
-        </section>
+        </div>
+        <dl className="mt-6 flex flex-wrap gap-x-12 gap-y-4">
+          {facts.map((f) => (
+            <div key={f.label}>
+              <dt className="text-sm text-gray-600 dark:text-gray-400">{f.label}</dt>
+              <dd className="mt-0.5 font-medium capitalize text-gray-900 dark:text-white">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </PortalSection>
+
+      <PortalSection title="Notifications" description="Choose what the club sends you.">
+        <NotificationPreferences />
+      </PortalSection>
+
+      {isBoard && member && (
+        <PortalSection
+          id="zoom-background"
+          title="Zoom background"
+          description="Your name and board title, for club calls. In Zoom, open Settings, then Backgrounds & Effects, and add this image. It updates by itself if your title changes."
+          action={
+            <a href="/api/portal/zoom-background?download=1" className="btn-sm btn-secondary">
+              Download
+            </a>
+          }
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/api/portal/zoom-background"
+            alt={`Zoom background for ${member.displayName}`}
+            width={1920}
+            height={1080}
+            loading="lazy"
+            className="h-auto w-full rounded-xl bg-cranberry-900"
+          />
+        </PortalSection>
       )}
 
-      {/* ── Tutorial ── */}
-      <section className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800">
-          <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Portal Tour</h2>
-        </div>
-        <div className="px-6 py-5 space-y-4">
-          <p className="text-sm text-gray-600 dark:text-gray-400">
-            Replay the interactive guided tour to rediscover portal features.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => restart('member')}
-            >
-              {isMemberComplete ? 'Restart' : 'Start'} Member Tour
-            </Button>
-            {(member?.role === 'board' || member?.role === 'president' || member?.role === 'treasurer') && (
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => restart('admin')}
-              >
-                {isAdminComplete ? 'Restart' : 'Start'} Admin Tour
-              </Button>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Danger Zone ── */}
-      <section className="rounded-xl bg-white dark:bg-gray-900 overflow-hidden">
-        <div className="px-6 py-4 border-b border-red-100 dark:border-red-900/50">
-          <h2 className="text-sm font-semibold text-red-700 dark:text-red-400">Sign Out</h2>
-        </div>
-        <div className="px-6 py-5">
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-            Sign out of the member portal. You can sign back in anytime with your Google account.
-          </p>
-          <Button
-            variant="danger"
-            size="sm"
-            onClick={handleSignOut}
-            disabled={signingOut}
-          >
-            {signingOut ? 'Signing Out…' : 'Sign Out'}
+      <PortalSection title="Portal tour" description="A short walk through what you can do here.">
+        <div className="flex flex-wrap gap-3">
+          <Button variant="secondary" size="sm" onClick={() => restart('member')}>
+            {isMemberComplete ? 'Replay' : 'Start'} the member tour
           </Button>
+          {isBoard && (
+            <Button variant="secondary" size="sm" onClick={() => restart('admin')}>
+              {isAdminComplete ? 'Replay' : 'Start'} the board tour
+            </Button>
+          )}
         </div>
-      </section>
+      </PortalSection>
+
+      <PortalSection
+        title="Sign out"
+        description="You can sign back in anytime."
+        action={
+          <Button variant="secondary" size="sm" onClick={handleSignOut} disabled={signingOut}>
+            {signingOut ? 'Signing out…' : 'Sign out'}
+          </Button>
+        }
+      />
+    </div>
     </div>
   );
 }

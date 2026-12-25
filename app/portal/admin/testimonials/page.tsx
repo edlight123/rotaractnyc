@@ -1,5 +1,7 @@
 'use client';
 
+import NoAccess from '@/components/portal/NoAccess';
+import PageHeader from '@/components/portal/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/lib/firebase/auth';
 import { useToast } from '@/components/ui/Toast';
@@ -147,52 +149,31 @@ export default function TestimonialsAdminPage() {
   }
 
   if (!hasAccess) {
-    return (
-      <div className="max-w-lg mx-auto text-center py-20">
-        <div className="rounded-2xl bg-white dark:bg-gray-900 p-8">
-          <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">
-            Access Denied
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400">
-            Only board members can manage testimonials.
-          </p>
-        </div>
-      </div>
-    );
+    return <NoAccess message="Testimonials are open to the board." />;
   }
 
   // ─── Render ───
 
   return (
     <div className="max-w-5xl mx-auto space-y-8 page-enter">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
-            Testimonials
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Manage member quotes displayed on the homepage.
-          </p>
-        </div>
-        {!showForm && (
-          <Button onClick={() => setShowForm(true)}>
-            + Add Testimonial
-          </Button>
-        )}
-      </div>
+      <PageHeader
+        title="Testimonials"
+        subtitle="What members say about the club, shown on the homepage."
+        actions={showForm ? undefined : <Button onClick={() => setShowForm(true)}>Add a testimonial</Button>}
+      />
+
 
       {/* Add / Edit Form */}
       {showForm && (
         <section className="rounded-2xl bg-white dark:bg-gray-900 p-6 space-y-5">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-            {editingId ? 'Edit Testimonial' : 'New Testimonial'}
+          <h2 className="font-display text-lg font-bold text-gray-900 dark:text-white">
+            {editingId ? 'Edit testimonial' : 'New testimonial'}
           </h2>
 
           <div className="space-y-4">
             <div>
               <label htmlFor="testimonial-quote" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                Quote *
+                Quote
               </label>
               <textarea
                 id="testimonial-quote"
@@ -200,14 +181,14 @@ export default function TestimonialsAdminPage() {
                 value={form.quote}
                 onChange={(e) => setForm((f) => ({ ...f, quote: e.target.value }))}
                 className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-cranberry focus:border-transparent"
-                placeholder="Joining Rotaract NYC was the best decision..."
+                placeholder="In their own words"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label htmlFor="testimonial-name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Name *
+                  Name
                 </label>
                 <input
                   id="testimonial-name"
@@ -215,12 +196,12 @@ export default function TestimonialsAdminPage() {
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   className="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-cranberry focus:border-transparent"
-                  placeholder="Sarah Chen"
+                  placeholder="First and last name"
                 />
               </div>
               <div>
                 <label htmlFor="testimonial-title" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Title / Role *
+                  Role in the club
                 </label>
                 <input
                   id="testimonial-title"
@@ -263,7 +244,7 @@ export default function TestimonialsAdminPage() {
 
           <div className="flex items-center gap-3 pt-2">
             <Button onClick={handleSave} loading={saving}>
-              {editingId ? 'Update' : 'Add'} Testimonial
+              {editingId ? 'Save changes' : 'Add testimonial'}
             </Button>
             <Button variant="ghost" onClick={resetForm}>
               Cancel
@@ -284,7 +265,7 @@ export default function TestimonialsAdminPage() {
           ))}
         </div>
       ) : testimonials.length === 0 ? (
-        <div className="rounded-2xl bg-white dark:bg-gray-900 p-8 text-center">
+        <div className="rounded-2xl bg-white dark:bg-gray-900 p-8">
           <p className="text-gray-600 dark:text-gray-400">
             No testimonials yet. Add one to display on the homepage.
           </p>
@@ -294,15 +275,11 @@ export default function TestimonialsAdminPage() {
           {testimonials.map((t) => (
             <div
               key={t.id}
-              className={`rounded-2xl border bg-white dark:bg-gray-900 p-6 transition-colors ${
-                t.isActive
-                  ? 'border-gray-200 dark:border-gray-800'
-                  : 'border-dashed border-gray-300 dark:border-gray-700 opacity-60'
-              }`}
+className="p-card p-6 sm:p-7"
             >
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1 min-w-0">
-                  <blockquote className="text-gray-700 dark:text-gray-300 italic leading-relaxed">
+                  <blockquote className="text-gray-700 dark:text-gray-300 text-lg leading-relaxed">
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>
                   <div className="mt-3 flex items-center gap-3">
@@ -317,22 +294,16 @@ export default function TestimonialsAdminPage() {
                       <p className="font-semibold text-sm text-gray-900 dark:text-white">
                         {t.name}
                       </p>
-                      <p className="text-xs text-gray-600 dark:text-gray-400">{t.title}</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">
+                        {t.title}{t.isActive ? '' : ' (hidden from the homepage)'}
+                      </p>
                     </div>
-                    <span
-                      className={`ml-auto text-xs px-2 py-0.5 rounded-full font-medium ${
-                        t.isActive
-                          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                          : 'bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400'
-                      }`}
-                    >
-                      {t.isActive ? 'Visible' : 'Hidden'}
-                    </span>
+                    
                   </div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 mt-4 pt-4 border-t border-gray-100 dark:border-gray-800">
+              <div className="flex items-center gap-2 -ml-3 mt-4">
                 <Button size="sm" variant="ghost" onClick={() => handleEdit(t)}>
                   Edit
                 </Button>
@@ -345,7 +316,7 @@ export default function TestimonialsAdminPage() {
                 </Button>
                 {deleteConfirm === t.id ? (
                   <>
-                    <span className="text-xs text-red-600 dark:text-red-400 ml-2">Are you sure?</span>
+                    <span className="text-xs text-red-600 dark:text-red-400 ml-2">Delete it for good?</span>
                     <Button size="sm" variant="danger" onClick={() => handleDelete(t.id)}>
                       Confirm
                     </Button>

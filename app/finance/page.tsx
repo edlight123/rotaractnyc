@@ -87,7 +87,7 @@ export default function FinanceDashboard() {
           <div className="grid sm:grid-cols-3 gap-4">
             {isPresident && stats.pendingBudgets > 0 && (
               <Link href="/finance/approvals?tab=budgets" className="block">
-                <div className="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-4 border border-amber-200 dark:border-amber-800 hover:shadow-md transition-shadow">
+                <div className="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-4 hover:shadow-md transition-shadow">
                   <p className="text-sm text-amber-700 dark:text-amber-300 font-medium">Budget Approvals</p>
                   <p className="text-3xl font-display font-bold text-amber-900 dark:text-amber-100 mt-1">
                     {stats.pendingBudgets}
@@ -97,7 +97,7 @@ export default function FinanceDashboard() {
             )}
             {isTreasurer && stats.pendingPayments > 0 && (
               <Link href="/finance/approvals?tab=payments" className="block">
-                <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-4 border border-emerald-200 dark:border-emerald-800 hover:shadow-md transition-shadow">
+                <div className="bg-emerald-50 dark:bg-emerald-900/20 rounded-xl p-4 hover:shadow-md transition-shadow">
                   <p className="text-sm text-emerald-700 dark:text-emerald-300 font-medium">Payment Approvals</p>
                   <p className="text-3xl font-display font-bold text-emerald-900 dark:text-emerald-100 mt-1">
                     {stats.pendingPayments}
@@ -107,7 +107,7 @@ export default function FinanceDashboard() {
             )}
             {isTreasurer && stats.pendingExpenses > 0 && (
               <Link href="/finance/approvals?tab=expenses" className="block">
-                <div className="bg-azure-50 dark:bg-azure-900/20 rounded-xl p-4 border border-azure-200 dark:border-azure-800 hover:shadow-md transition-shadow">
+                <div className="bg-azure-50 dark:bg-azure-900/20 rounded-xl p-4 hover:shadow-md transition-shadow">
                   <p className="text-sm text-azure-700 dark:text-azure-300 font-medium">Expense Approvals</p>
                   <p className="text-3xl font-display font-bold text-azure-900 dark:text-azure-100 mt-1">
                     {stats.pendingExpenses}

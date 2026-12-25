@@ -1,5 +1,8 @@
 'use client';
 
+import PortalSection from '@/components/portal/PortalSection';
+import NoAccess from '@/components/portal/NoAccess';
+import PageHeader from '@/components/portal/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/lib/firebase/auth';
 import { useToast } from '@/components/ui/Toast';
@@ -116,56 +119,28 @@ export default function SiteSettingsPage() {
   }
 
   if (!hasAccess) {
-    return (
-      <div className="max-w-lg mx-auto text-center py-20">
-        <div className="rounded-2xl bg-white dark:bg-gray-900 p-8">
-          <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center mx-auto mb-4">
-            <svg className="w-6 h-6 text-red-600 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
-            </svg>
-          </div>
-          <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">
-            Access Denied
-          </h2>
-          <p className="text-gray-600 dark:text-gray-400">
-            Only board members and the president can manage site settings.
-          </p>
-        </div>
-      </div>
-    );
+    return <NoAccess message="Site settings are open to the board." />;
   }
 
   // ─── Render ───
 
   return (
-    <div className="max-w-3xl mx-auto space-y-8 page-enter">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
-          Site Settings
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400 mt-1">
-          Manage content displayed on the public website.
-        </p>
-      </div>
+    <div className="max-w-5xl mx-auto page-enter">
+    <div className="max-w-3xl space-y-8">
+      <PageHeader title="Site settings" subtitle="Things on the public website you can change here." />
 
       <CommunityLinkSetting />
 
       {/* Impact Stats Section */}
-      <section className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden">
-        <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
-          <div>
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-white">Impact Statistics</h2>
-            <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-              Displayed on the homepage and about page.
-            </p>
-          </div>
+      <PortalSection
+        title="Impact numbers"
+        description="Shown on the homepage and the About page."
+        action={
           <Button size="sm" variant="secondary" onClick={addStat} disabled={loading}>
-            + Add Stat
+            Add a number
           </Button>
-        </div>
-
-        <div className="p-6">
+        }
+      >
           {loading ? (
             <div className="space-y-4">
               {[...Array(4)].map((_, i) => (
@@ -177,18 +152,13 @@ export default function SiteSettingsPage() {
               ))}
             </div>
           ) : stats.length === 0 ? (
-            <div className="text-center py-8">
-              <p className="text-gray-600 dark:text-gray-400 mb-4">No stats configured yet.</p>
-              <Button size="sm" onClick={addStat}>
-                Add Your First Stat
-              </Button>
-            </div>
+            <p className="text-sm text-gray-600 dark:text-gray-400">No numbers yet.</p>
           ) : (
             <div className="space-y-3">
               {stats.map((stat, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-700/50"
+                  className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-800/50"
                 >
                   {/* Reorder */}
                   <div className="flex flex-col gap-0.5">
@@ -262,43 +232,20 @@ export default function SiteSettingsPage() {
             </div>
           )}
 
-          {/* Preview */}
-          {stats.length > 0 && !loading && (
-            <div className="mt-6 pt-6 border-t border-gray-100 dark:border-gray-800">
-              <p className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-3">
-                Preview
-              </p>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                {stats.map((stat, i) => (
-                  <div
-                    key={i}
-                    className="bg-white dark:bg-gray-900 rounded-xl p-4 text-center"
-                  >
-                    <p className="text-2xl font-display font-bold text-brand">
-                      {stat.value || '—'}
-                    </p>
-                    <p className="mt-0.5 text-xs text-gray-600 dark:text-gray-400 font-medium">
-                      {stat.label || 'Label'}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* Save button */}
           {stats.length > 0 && !loading && (
             <div className="mt-6 flex items-center justify-between">
-              <p className="text-xs text-gray-600 dark:text-gray-400">
-                Changes may take up to 5 minutes to appear on the public site (ISR cache).
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Changes can take up to 5 minutes to show on the website.
               </p>
               <Button onClick={handleSave} disabled={saving}>
-                {saving ? 'Saving…' : 'Save Changes'}
+                {saving ? 'Saving…' : 'Save changes'}
               </Button>
             </div>
           )}
-        </div>
-      </section>
+      </PortalSection>
+    </div>
     </div>
   );
 }

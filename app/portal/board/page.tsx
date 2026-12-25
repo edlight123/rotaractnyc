@@ -18,6 +18,7 @@
  * also revalidates the public Leadership page so changes appear immediately.
  */
 
+import PageHeader from '@/components/portal/PageHeader';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useAuth } from '@/lib/firebase/auth';
 import { useRouter } from 'next/navigation';
@@ -30,12 +31,9 @@ import { apiGet, apiPost, apiDelete } from '@/hooks/useFirestore';
 import { getCurrentRotaryYear } from '@/lib/utils/rotaryYear';
 import { ROTARACT_BOARD_TITLES } from '@/lib/constants';
 import {
-  Plus,
   Trash2,
   X,
   Check,
-  Users,
-  ExternalLink,
   ArrowUp,
   ArrowDown,
   Pencil,
@@ -314,7 +312,7 @@ function EditTitleModal({ member, onSave, onClose }: EditTitleModalProps) {
 
 // ─── Past Boards ─────────────────────────────────────────────────────────────
 // Archived rosters from previous Rotary years, shown here and on the public
-// /leadership page. "Archive current board" snapshots the live roster above.
+// /leadership page. "Archive this board" snapshots the live roster above.
 
 interface PastBoard {
   year: string;
@@ -380,13 +378,13 @@ function PastBoardsSection({ isPresident }: { isPresident: boolean }) {
     <div className="pt-8">
       <div className="flex items-start justify-between gap-4 mb-3">
         <div>
-          <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white">Past Boards</h2>
+          <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white">Past boards</h2>
           <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
-            Archived rosters from previous Rotary years, shown on the public Leadership page.
+            Earlier Rotary years, also shown on the Leadership page.
           </p>
         </div>
         <Button variant="secondary" size="sm" onClick={() => setShowArchiveForm((v) => !v)}>
-          Archive current board
+          Archive this board
         </Button>
       </div>
 
@@ -408,7 +406,7 @@ function PastBoardsSection({ isPresident }: { isPresident: boolean }) {
       {loading ? (
         <div className="py-8 flex justify-center"><Spinner /></div>
       ) : boards.length === 0 ? (
-        <div className="text-center py-8 bg-white dark:bg-gray-900 rounded-xl border border-dashed border-gray-200 dark:border-gray-800">
+        <div className="p-card px-6 py-8">
           <p className="text-sm text-gray-600 dark:text-gray-400">No past boards archived yet.</p>
         </div>
       ) : (
@@ -420,7 +418,7 @@ function PastBoardsSection({ isPresident }: { isPresident: boolean }) {
                   onClick={() => setExpandedYear(expandedYear === pb.year ? null : pb.year)}
                   className="flex-1 flex items-center gap-2 text-left"
                 >
-                  <span className="text-sm font-semibold text-brand">{pb.year}</span>
+                  <span className="text-sm font-semibold text-gray-900 dark:text-white">{pb.year}</span>
                   <span className="text-xs text-gray-600 dark:text-gray-400">{pb.members.length} members</span>
                 </button>
                 {isPresident && (
@@ -434,7 +432,7 @@ function PastBoardsSection({ isPresident }: { isPresident: boolean }) {
                 )}
               </div>
               {expandedYear === pb.year && (
-                <ul className="px-4 pb-3 space-y-1.5 border-t border-gray-100 dark:border-gray-800 pt-3">
+                <ul className="px-4 pb-4 space-y-2">
                   {pb.members.map((m, i) => (
                     <li key={`${m.name}-${i}`} className="flex items-center gap-2 text-sm">
                       <Avatar src={m.photoURL} alt={m.name} size="sm" />
@@ -625,60 +623,33 @@ export default function BoardManagerPage() {
   if (!member || !hasAccess) return null;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 pb-16">
-      {/* Header */}
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
-            Board Manager
-          </h1>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-            Manages the active board roster on the public{' '}
-            <a
-              href="/leadership"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-brand hover:underline inline-flex items-center gap-0.5"
-            >
-              Leadership page <ExternalLink className="w-3 h-3" />
+    <div className="max-w-5xl mx-auto page-enter pb-16">
+    <div className="max-w-3xl space-y-6">
+      <PageHeader
+        title="Board"
+        subtitle={
+          <>
+            Who appears on the public{' '}
+            <a href="/leadership" target="_blank" rel="noopener noreferrer" className="font-medium text-brand hover:underline">
+              Leadership page
             </a>
-            . Changes save and publish immediately.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <Button onClick={() => setShowAdd(true)}>
-            <Plus className="w-4 h-4 mr-1" /> Add Board Member
-          </Button>
-        </div>
-      </div>
+            , in this order. Changes go live right away.
+          </>
+        }
+        actions={<Button onClick={() => setShowAdd(true)}>Add a board member</Button>}
+      />
 
-      {/* Info banner */}
-      <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl px-4 py-3 text-sm text-blue-800 dark:text-blue-300">
-        <strong>How this works:</strong> Adding someone here grants them admin
-        access to the portal and emails them a board-invite. They appear on the
-        public Leadership page immediately.
-        {!isPresident && (
-          <span className="block mt-1 text-xs text-blue-700 dark:text-blue-400">
-            You can promote members to <em>Board</em>. Only the President can
-            assign <em>Treasurer</em> or <em>President</em>, or remove someone
-            from the board.
-          </span>
-        )}
-      </div>
+      <p className="p-card px-6 py-5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+        Adding someone gives them admin access to the portal and emails them an invitation.
+        {!isPresident && ' You can add people as Board. Only the president can name a treasurer or president, or take someone off the board.'}
+      </p>
+
 
       {/* Roster */}
       {board.length === 0 ? (
-        <div className="text-center py-16 p-card">
-          <Users className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
-          <h3 className="font-display font-bold text-gray-900 dark:text-white mb-2">
-            No board members yet
-          </h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
-            Promote an existing active member to the board.
-          </p>
-          <Button onClick={() => setShowAdd(true)}>
-            <Plus className="w-4 h-4 mr-1" /> Add First Board Member
-          </Button>
+        <div className="p-card px-6 py-10">
+          <h2 className="font-display text-lg font-bold text-gray-900 dark:text-white">No board members yet</h2>
+          <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">Add an active member to start the board.</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -692,25 +663,22 @@ export default function BoardManagerPage() {
                 <button
                   onClick={() => move(i, -1)}
                   disabled={i === 0 || savingId !== null}
-                  className="p-0.5 text-gray-300 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-300 disabled:opacity-20 disabled:cursor-not-allowed"
+                  className="p-0.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-300 disabled:opacity-20 disabled:cursor-not-allowed"
                   title="Move up"
+                  aria-label="Move up"
                 >
                   <ArrowUp className="w-3.5 h-3.5" />
                 </button>
                 <button
                   onClick={() => move(i, 1)}
                   disabled={i === board.length - 1 || savingId !== null}
-                  className="p-0.5 text-gray-300 dark:text-gray-600 hover:text-gray-600 dark:hover:text-gray-300 disabled:opacity-20 disabled:cursor-not-allowed"
+                  className="p-0.5 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-300 disabled:opacity-20 disabled:cursor-not-allowed"
                   title="Move down"
+                  aria-label="Move down"
                 >
                   <ArrowDown className="w-3.5 h-3.5" />
                 </button>
               </div>
-
-              {/* Position number */}
-              <span className="text-xs font-mono text-gray-300 dark:text-gray-600 w-4 text-center shrink-0">
-                {i + 1}
-              </span>
 
               {/* Avatar */}
               <Avatar src={entry.photoURL} alt={entry.displayName} size="sm" />
@@ -720,16 +688,13 @@ export default function BoardManagerPage() {
                 <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">
                   {entry.displayName}
                 </p>
-                <p className="text-xs text-brand font-medium">
+                <p className="text-sm text-gray-600 dark:text-gray-400">
                   {entry.boardTitle ||
                     (entry.role === 'president'
                       ? 'President'
                       : entry.role === 'treasurer'
                       ? 'Treasurer'
                       : 'Board Member')}
-                  <span className="ml-1.5 text-gray-600 dark:text-gray-400 font-normal">
-                   , {entry.role}
-                  </span>
                 </p>
               </div>
 
@@ -740,6 +705,7 @@ export default function BoardManagerPage() {
                   disabled={savingId !== null}
                   className="p-1.5 rounded-lg text-gray-600 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-30"
                   title="Edit title"
+                  aria-label="Edit title"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                 </button>
@@ -749,6 +715,7 @@ export default function BoardManagerPage() {
                     disabled={savingId !== null}
                     className="p-1.5 rounded-lg text-gray-600 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors disabled:opacity-30"
                     title="Remove from board"
+                  aria-label="Remove from board"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -779,6 +746,7 @@ export default function BoardManagerPage() {
           onClose={() => setEditTitleFor(null)}
         />
       )}
+    </div>
     </div>
   );
 }
