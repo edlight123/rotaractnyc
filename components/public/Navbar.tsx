@@ -213,10 +213,10 @@ export default function Navbar() {
                     'px-4 py-2 rounded-lg text-sm font-medium transition-colors inline-flex items-center',
                     isActive(item.href)
                       ? scrolled
-                        ? 'text-cranberry bg-cranberry-50 dark:bg-cranberry-900/20'
+                        ? 'text-brand bg-cranberry-50 dark:bg-cranberry-900/20'
                         : 'text-white bg-white/20'
                       : scrolled
-                      ? 'text-gray-700 hover:text-cranberry hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800'
+                      ? 'text-gray-700 hover:text-brand hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800'
                       : 'text-white/90 hover:text-white hover:bg-white/10'
                   )}
                 >
@@ -232,10 +232,10 @@ export default function Navbar() {
                     'px-4 py-2 rounded-lg text-sm font-medium transition-colors',
                     isActive(item.href)
                       ? scrolled
-                        ? 'text-cranberry bg-cranberry-50 dark:bg-cranberry-900/20'
+                        ? 'text-brand bg-cranberry-50 dark:bg-cranberry-900/20'
                         : 'text-white bg-white/20'
                       : scrolled
-                      ? 'text-gray-700 hover:text-cranberry hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800'
+                      ? 'text-gray-700 hover:text-brand hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800'
                       : 'text-white/90 hover:text-white hover:bg-white/10'
                   )}
                 >
@@ -263,8 +263,8 @@ export default function Navbar() {
                       className={cn(
                         'block px-4 py-2.5 text-sm transition-colors',
                         isActive(child.href)
-                          ? 'text-cranberry bg-cranberry-50 dark:bg-cranberry-900/20'
-                          : 'text-gray-700 hover:text-cranberry hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800'
+                          ? 'text-brand bg-cranberry-50 dark:bg-cranberry-900/20'
+                          : 'text-gray-700 hover:text-brand hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800'
                       )}
                     >
                       {child.label}
@@ -292,14 +292,14 @@ export default function Navbar() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </button>
-          <DarkModeToggle />
+          <DarkModeToggle className={cn('min-h-[44px] min-w-[44px] flex items-center justify-center', !scrolled && '!text-white/80 hover:!text-white hover:!bg-white/10')} />
           <Link
             href="/portal/login"
             className={cn(
               // Phones get this link from the hamburger menu; here it wraps and crowds the logo
               'hidden sm:inline-flex items-center whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium transition-colors',
               scrolled
-                ? 'text-gray-700 hover:text-cranberry hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800'
+                ? 'text-gray-700 hover:text-brand hover:bg-gray-50 dark:text-gray-300 dark:hover:text-white dark:hover:bg-gray-800'
                 : 'text-white/90 hover:text-white hover:bg-white/10'
             )}
           >
@@ -356,8 +356,8 @@ export default function Navbar() {
                   className={cn(
                     'block px-4 py-3 rounded-lg text-base font-medium transition-colors',
                     isActive(item.href)
-                      ? 'text-cranberry bg-cranberry-50 dark:bg-cranberry-900/20'
-                      : 'text-gray-700 hover:text-cranberry hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800'
+                      ? 'text-brand bg-cranberry-50 dark:bg-cranberry-900/20'
+                      : 'text-gray-700 hover:text-brand hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800'
                   )}
                 >
                   {item.label}
@@ -368,7 +368,7 @@ export default function Navbar() {
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="block px-4 py-3 rounded-lg text-sm text-gray-500 hover:text-cranberry hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800"
+                        className="block px-4 py-3 rounded-lg text-sm text-gray-500 hover:text-brand hover:bg-gray-50 dark:text-gray-400 dark:hover:bg-gray-800"
                       >
                         {child.label}
                       </Link>

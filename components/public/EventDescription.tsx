@@ -161,7 +161,7 @@ function renderLinks(text: string, keyPrefix: string): React.ReactNode[] {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-cranberry hover:text-cranberry-700 dark:text-cranberry-400 underline underline-offset-2"
+          className="text-brand hover:text-cranberry-700 dark:text-cranberry-400 underline underline-offset-2"
         >
           {url}
         </a>,
@@ -172,7 +172,7 @@ function renderLinks(text: string, keyPrefix: string): React.ReactNode[] {
         <a
           key={key}
           href={`mailto:${email}`}
-          className="text-cranberry hover:text-cranberry-700 dark:text-cranberry-400 underline underline-offset-2"
+          className="text-brand hover:text-cranberry-700 dark:text-cranberry-400 underline underline-offset-2"
         >
           {email}
         </a>,
@@ -188,7 +188,7 @@ function renderLinks(text: string, keyPrefix: string): React.ReactNode[] {
           href={`https://instagram.com/${h}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-cranberry hover:text-cranberry-700 dark:text-cranberry-400 underline underline-offset-2"
+          className="text-brand hover:text-cranberry-700 dark:text-cranberry-400 underline underline-offset-2"
         >
           {handle}
         </a>,

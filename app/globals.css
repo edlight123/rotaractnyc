@@ -136,7 +136,8 @@
   }
   .btn-outline {
     @apply border-2 border-cranberry text-cranberry hover:bg-cranberry hover:text-white
-           focus-visible:ring-cranberry-500;
+           focus-visible:ring-cranberry-500
+           dark:border-cranberry-400 dark:text-cranberry-300 dark:hover:border-cranberry dark:hover:text-white;
   }
   .btn-ghost {
     @apply text-gray-600 hover:text-gray-900 hover:bg-gray-100
@@ -325,6 +326,15 @@
 }
 
 @layer utilities {
+  /* Brand red as TEXT. #9B1B30 is only 2.2:1 on the dark canvas, so dark mode
+     uses a lighter step. Keep text-cranberry for text on white surfaces. */
+  .text-brand {
+    @apply text-cranberry;
+  }
+  .dark .text-brand {
+    @apply text-cranberry-400;
+  }
+
   /* Safe area padding for iOS notch / home indicator */
   .pb-safe {
     padding-bottom: env(safe-area-inset-bottom);

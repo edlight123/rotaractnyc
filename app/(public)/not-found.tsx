@@ -9,7 +9,7 @@ export default function PublicNotFound() {
         <div className="mx-auto mb-8 w-32 h-32 rounded-full bg-cranberry-50 dark:bg-cranberry-900/20 flex items-center justify-center">
           <svg
             aria-hidden="true"
-            className="w-16 h-16 text-cranberry"
+            className="w-16 h-16 text-brand"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -23,7 +23,7 @@ export default function PublicNotFound() {
           </svg>
         </div>
 
-        <p className="text-7xl font-display font-bold text-cranberry mb-4" aria-hidden="true">
+        <p className="text-7xl font-display font-bold text-brand mb-4" aria-hidden="true">
           404
         </p>
         <h1 className="text-2xl md:text-3xl font-display font-bold text-gray-900 dark:text-white mb-3">
@@ -32,7 +32,7 @@ export default function PublicNotFound() {
         <p className="text-gray-600 dark:text-gray-400 mb-10 leading-relaxed">
           Sorry, the page you&apos;re looking for doesn&apos;t exist or has been moved.
           If you think this is a mistake, feel free to{' '}
-          <Link href="/contact" className="text-cranberry hover:text-cranberry-800 underline underline-offset-2 transition-colors">
+          <Link href="/contact" className="text-brand hover:text-cranberry-800 underline underline-offset-2 transition-colors">
             contact us
           </Link>.
         </p>

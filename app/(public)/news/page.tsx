@@ -54,7 +54,7 @@ export default async function NewsPage() {
                     <Badge variant={categoryColors[article.category] || 'gray'}>{article.category}</Badge>
                     <span className="text-xs text-gray-500 dark:text-gray-400">{article.publishedAt ? formatDate(article.publishedAt) : ''}</span>
                   </div>
-                  <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white group-hover:text-cranberry transition-colors line-clamp-2">
+                  <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white group-hover:text-brand transition-colors line-clamp-2">
                     {article.title}
                   </h3>
                   <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 line-clamp-3">

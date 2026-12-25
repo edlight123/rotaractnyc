@@ -132,9 +132,6 @@ export default function PartnersPage() {
       <section className="section-padding bg-white dark:bg-gray-950">
         <div className="container-page">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-sm font-semibold text-gold uppercase tracking-wider mb-3">
-              Why Partner With Us
-            </p>
             <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white">
               Support the next generation of leaders
             </h2>
@@ -163,9 +160,6 @@ export default function PartnersPage() {
       <section className="section-padding bg-gray-50 dark:bg-gray-900/50">
         <div className="container-page">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-sm font-semibold text-gold uppercase tracking-wider mb-3">
-              Sponsorship Levels
-            </p>
             <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white">
               Choose your level of engagement
             </h2>
@@ -190,7 +184,7 @@ export default function PartnersPage() {
                 <h3 className="text-xl font-display font-bold text-gray-900 dark:text-white">
                   {tier.name}
                 </h3>
-                <p className="text-2xl font-bold text-cranberry mt-2">{tier.price}</p>
+                <p className="text-2xl font-bold text-brand mt-2">{tier.price}</p>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-3 mb-6">
                   {tier.description}
                 </p>
@@ -224,9 +218,6 @@ export default function PartnersPage() {
       <section className="section-padding bg-white dark:bg-gray-950">
         <div className="container-page">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-sm font-semibold text-gold uppercase tracking-wider mb-3">
-              Organizations We Serve With
-            </p>
             <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white">
               Our community partners
             </h2>
@@ -242,7 +233,7 @@ export default function PartnersPage() {
                 className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 border border-gray-100 dark:border-gray-800 flex flex-col"
               >
                 <h3 className="font-display font-bold text-gray-900 dark:text-white">{p.name}</h3>
-                <p className="text-xs font-semibold text-cranberry uppercase tracking-wide mt-1 mb-3">
+                <p className="text-xs font-semibold text-brand uppercase tracking-wide mt-1 mb-3">
                   {p.focus}
                 </p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">{p.description}</p>
@@ -250,9 +241,6 @@ export default function PartnersPage() {
             ))}
           </div>
           <div className="text-center max-w-2xl mx-auto mt-14 pt-10 border-t border-gray-100 dark:border-gray-800">
-            <p className="text-sm font-semibold text-gold uppercase tracking-wider mb-3">
-              Our Network
-            </p>
             <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white">
               Proud to be part of Rotary International
             </h2>

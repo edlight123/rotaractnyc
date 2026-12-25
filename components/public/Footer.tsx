@@ -147,15 +147,15 @@ export default function Footer() {
             <h2 className="text-sm font-semibold text-white">Find us</h2>
             <dl className="mt-4 space-y-3.5 text-sm">
               <div>
-                <dt className="text-gray-500">We meet</dt>
+                <dt className="text-gray-400">We meet</dt>
                 <dd className="mt-0.5 text-gray-300">{SITE.meetingSchedule}</dd>
               </div>
               <div>
-                <dt className="text-gray-500">Address</dt>
+                <dt className="text-gray-400">Address</dt>
                 <dd className="mt-0.5 text-gray-300">{SITE.address}</dd>
               </div>
               <div>
-                <dt className="text-gray-500">General enquiries</dt>
+                <dt className="text-gray-400">General enquiries</dt>
                 <dd className="mt-0.5">
                   <a
                     href={`mailto:${SITE.email}`}
@@ -166,7 +166,7 @@ export default function Footer() {
                 </dd>
               </div>
               <div>
-                <dt className="text-gray-500">Joining the club</dt>
+                <dt className="text-gray-400">Joining the club</dt>
                 <dd className="mt-0.5">
                   <a
                     href={`mailto:${SITE.membershipEmail}`}
@@ -187,7 +187,7 @@ export default function Footer() {
               Hear what the club is up to
             </h2>
             <p className="mt-1 text-sm text-gray-400">
-              Events, service projects, and stories — about once a month.
+              Events, service projects, and stories, about once a month.
             </p>
           </div>
           <NewsletterSignup source="footer" className="lg:w-[420px] lg:shrink-0" />
@@ -195,7 +195,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-gray-800/80">
-        <div className="container-page py-6 flex flex-col gap-3 text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page py-6 flex flex-col gap-3 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.name}. Chartered by{' '}
             <span className="text-gray-400">{SITE.sponsor}</span>.

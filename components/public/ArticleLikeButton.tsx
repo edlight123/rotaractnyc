@@ -98,8 +98,8 @@ export default function ArticleLikeButton({
       onClick={toggleLike}
       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
         liked
-          ? 'text-cranberry bg-cranberry-50 dark:bg-cranberry-900/30 hover:bg-cranberry-100 dark:hover:bg-cranberry-900/50'
-          : 'text-gray-500 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-cranberry'
+          ? 'text-brand bg-cranberry-50 dark:bg-cranberry-900/30 hover:bg-cranberry-100 dark:hover:bg-cranberry-900/50'
+          : 'text-gray-500 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 hover:text-brand'
       }`}
       aria-label={liked ? 'Unlike this article' : 'Like this article'}
       aria-pressed={liked}

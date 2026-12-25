@@ -119,7 +119,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
           <SafeHtml
             html={article.content}
             as="article"
-            className="max-w-3xl mx-auto prose prose-lg dark:prose-invert prose-headings:font-display prose-a:text-cranberry hover:prose-a:text-cranberry-700 prose-img:rounded-xl prose-img:shadow-lg"
+            className="max-w-3xl mx-auto prose prose-lg dark:prose-invert prose-headings:font-display prose-a:text-brand hover:prose-a:text-cranberry-700 prose-img:rounded-xl prose-img:shadow-lg"
           />
 
           {/* Share & engagement */}
@@ -130,7 +130,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
                 <span>👁 {article.viewCount} views</span>
               )}
             </div>
-            <Link href="/news" className="text-sm text-cranberry hover:text-cranberry-700 font-medium transition-colors">
+            <Link href="/news" className="text-sm text-brand hover:text-cranberry-700 font-medium transition-colors">
               ← More articles
             </Link>
           </div>

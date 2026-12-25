@@ -35,7 +35,6 @@ export default async function AboutPage() {
       <section className="section-padding bg-white dark:bg-gray-950">
         <div className="container-page">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-sm font-semibold text-gold uppercase tracking-wider mb-3">Who We Are</p>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-gray-900 dark:text-white mb-6">
               The {SITE.name}
             </h2>
@@ -55,7 +54,7 @@ export default async function AboutPage() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
             {impactStats.map((stat) => (
               <div key={stat.label}>
-                <p className="text-3xl sm:text-4xl font-display font-bold text-gold">{stat.value}</p>
+                <p className="text-3xl sm:text-4xl font-display font-bold text-gold">{stat.value.replace(/^\$+/, '$')}</p>
                 <p className="mt-1 text-cranberry-200 text-sm font-medium">{stat.label}</p>
               </div>
             ))}
@@ -67,7 +66,6 @@ export default async function AboutPage() {
       <section className="section-padding bg-gray-50 dark:bg-gray-900/50">
         <div className="container-page">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-sm font-semibold text-gold uppercase tracking-wider mb-3">Areas of Focus</p>
             <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white">
               Aligned with Rotary International
             </h2>

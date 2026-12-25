@@ -99,13 +99,15 @@ export default function SandraChat({ variant = 'public' }: { variant?: Variant }
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? 'Close Sandra' : 'Ask Sandra'}
         aria-expanded={open}
-        className="fixed z-[60] bottom-[calc(env(safe-area-inset-bottom)+5rem)] right-4 lg:bottom-6 lg:right-6
+        // The portal has a tab bar on phones to clear; the public site doesn't.
+        className={`${variant === 'portal' ? 'bottom-[calc(env(safe-area-inset-bottom)+5rem)]' : 'bottom-[calc(env(safe-area-inset-bottom)+1rem)]'}
+                   fixed z-[60] right-4 lg:bottom-6 lg:right-6
                    flex items-center gap-2 rounded-full bg-cranberry text-white px-5 py-3
                    shadow-lg hover:bg-cranberry-800 hover:shadow-xl transition-all
-                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500 focus-visible:ring-offset-2"
+                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500 focus-visible:ring-offset-2 ${variant === 'public' && !open ? 'max-sm:h-12 max-sm:w-12 max-sm:justify-center max-sm:!p-0' : ''}`}
       >
-        {open && <X className="w-5 h-5" />}
-        <span className="text-sm font-semibold">{open ? 'Close' : 'Ask Sandra'}</span>
+        {open ? <X className="w-5 h-5" /> : <MessageCircle aria-hidden="true" className={`w-5 h-5 ${variant === 'public' ? 'sm:hidden' : 'hidden'}`} />}
+        <span className={`text-sm font-semibold ${variant === 'public' && !open ? 'max-sm:hidden' : ''}`}>{open ? 'Close' : 'Ask Sandra'}</span>
       </button>
 
       {/* Panel */}
