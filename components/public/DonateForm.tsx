@@ -8,23 +8,6 @@ import Button from '@/components/ui/Button';
 
 /* ── Lucide icons (inline to avoid pulling the whole lib) ─────────────── */
 
-function HeartIcon({ className = 'w-5 h-5' }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-    </svg>
-  );
-}
-
 function ShieldCheckIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
     <svg
@@ -102,7 +85,7 @@ function ArrowLeftIcon({ className = 'w-4 h-4' }: { className?: string }) {
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '');
 
-/* ── Donation presets — copy + dollar amount only, no emoji ───────────── */
+/* ── Donation presets: copy + dollar amount only, no emoji ───────────── */
 
 interface PresetTier {
   amount: number;
@@ -129,6 +112,8 @@ interface DonateFormProps {
   presetAmounts?: number[];
   /** Hide the page-level wrapper / use tighter padding when embedded inside a card. */
   compact?: boolean;
+  /** Fill the parent's width instead of centring in a page container. */
+  bare?: boolean;
 }
 
 export default function DonateForm({
@@ -137,6 +122,7 @@ export default function DonateForm({
   eventSlug,
   presetAmounts,
   compact = false,
+  bare = false,
 }: DonateFormProps = {}) {
   const searchParams = useSearchParams();
 
@@ -256,8 +242,8 @@ export default function DonateForm({
 
   if (verifying) {
     return (
-      <Wrapper compact={compact}>
-        <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-10 text-center">
+      <Wrapper compact={compact || bare}>
+        <div className="rounded-2xl border border-transparent bg-white dark:bg-gray-800 p-10 text-center">
           <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800">
             <svg aria-hidden="true" className="animate-spin h-5 w-5 text-gray-500" viewBox="0 0 24 24">
               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
@@ -272,7 +258,7 @@ export default function DonateForm({
 
   if (verified === true) {
     return (
-      <Wrapper compact={compact}>
+      <Wrapper compact={compact || bare}>
         <div className="rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/30 p-10 text-center">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
             <CheckCircleIcon className="h-7 w-7" />
@@ -290,7 +276,7 @@ export default function DonateForm({
 
   if (verified === false) {
     return (
-      <Wrapper compact={compact}>
+      <Wrapper compact={compact || bare}>
         <div className="rounded-2xl border border-red-200 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30 p-8 text-center">
           <AlertCircleIcon className="mx-auto h-6 w-6 text-red-600 dark:text-red-300" />
           <p className="mt-3 text-sm text-red-800 dark:text-red-200">
@@ -305,7 +291,7 @@ export default function DonateForm({
 
   if (clientSecret) {
     return (
-      <Wrapper compact={compact}>
+      <Wrapper compact={compact || bare}>
         <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 overflow-hidden">
           <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 px-5 py-3">
             <button
@@ -316,7 +302,7 @@ export default function DonateForm({
               <ArrowLeftIcon className="h-3.5 w-3.5" />
               Edit details
             </button>
-            <p className="inline-flex items-center gap-1.5 text-[11px] text-gray-600">
+            <p className="inline-flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400">
               <ShieldCheckIcon className="h-3.5 w-3.5" />
               Secured by Stripe
             </p>
@@ -337,36 +323,33 @@ export default function DonateForm({
   /* ── Default form view ───────────────────────────────────────────── */
 
   return (
-    <Wrapper compact={compact}>
+    <Wrapper compact={compact || bare}>
       {cancelled && (
         <div className="mb-6 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 flex items-start gap-2">
           <AlertCircleIcon className="h-4 w-4 mt-0.5 flex-none" />
-          <span>Your last checkout was cancelled. No payment was taken — feel free to try again.</span>
+          <span>Your last checkout was cancelled. No payment was taken. You can try again.</span>
         </div>
       )}
 
       <div
-        className={`rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-950 ${compact ? 'p-6' : 'p-8 sm:p-10'} shadow-sm`}
+        className={`rounded-2xl bg-gray-50 dark:bg-gray-900 ${compact ? 'p-6' : 'p-6 sm:p-10'}`}
       >
-        <div className="flex items-start gap-3">
-          <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cranberry/10 text-brand">
-            <HeartIcon className="h-5 w-5" />
-          </div>
-          <div className="flex-1 min-w-0">
+        <div>
+          <div>
             <h2 className={`font-display font-semibold text-gray-900 dark:text-white ${compact ? 'text-xl' : 'text-2xl'}`}>
-              {eventTitle ? `Make a donation toward ${eventTitle}` : 'Support Rotaract NYC'}
+              {eventTitle ? `Make a donation toward ${eventTitle}` : 'Make a donation'}
             </h2>
-            <p className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+            <p className="mt-2 leading-relaxed text-gray-600 dark:text-gray-400">
               {eventTitle
                 ? `Every contribution helps cover event costs and amplifies the community programs this event supports. 100% goes directly to the event and our service work.`
-                : `Your gift powers food drives, park cleanups, education programs, and international service initiatives — locally and abroad. 100% goes directly to our project funds.`}
+                : `Your gift powers food drives, park cleanups, education programs, and international service, locally and abroad. 100% goes directly to our project funds.`}
             </p>
           </div>
         </div>
 
         {/* Amount selection */}
         <fieldset className="mt-7">
-          <legend className="text-xs font-semibold uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">
+          <legend className="font-semibold text-gray-900 dark:text-white">
             Choose an amount
           </legend>
           <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Donation amount presets">
@@ -379,16 +362,16 @@ export default function DonateForm({
                   role="radio"
                   aria-checked={active}
                   onClick={() => { setSelected(p.amount); setCustomAmount(''); setError(''); }}
-                  className={`group relative rounded-xl border text-left p-4 transition-all ${
+                  className={`rounded-xl border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900 ${
                     active
-                      ? 'border-cranberry ring-2 ring-cranberry/20 bg-cranberry/[0.03]'
-                      : 'border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 bg-white dark:bg-gray-950'
+                      ? 'border-transparent bg-cranberry text-white'
+                      : 'border-transparent bg-white hover:bg-cranberry-50 dark:bg-gray-800 dark:hover:bg-gray-700'
                   }`}
                 >
-                  <p className={`font-display text-2xl font-semibold ${active ? 'text-brand' : 'text-gray-900 dark:text-white'}`}>
+                  <p className={`font-display text-2xl font-semibold ${active ? 'text-white' : 'text-gray-900 dark:text-white'}`}>
                     {p.label}
                   </p>
-                  <p className="mt-1 text-xs leading-snug text-gray-500 dark:text-gray-400">
+                  <p className={`mt-1 text-sm leading-snug ${active ? 'text-white/85' : 'text-gray-600 dark:text-gray-300'}`}>
                     {p.description}
                   </p>
                 </button>
@@ -397,7 +380,7 @@ export default function DonateForm({
           </div>
 
           <div className="mt-4">
-            <label htmlFor="custom-amount" className="block text-xs font-medium text-gray-600 dark:text-gray-400">
+            <label htmlFor="custom-amount" className="block text-sm font-medium text-gray-800 dark:text-gray-200">
               Or enter a custom amount
             </label>
             <div className="relative mt-1.5 max-w-[200px]">
@@ -411,17 +394,17 @@ export default function DonateForm({
                 placeholder="Other"
                 value={customAmount}
                 onChange={(e) => { setCustomAmount(e.target.value); setSelected(null); setError(''); }}
-                className="w-full rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 pl-7 pr-3 py-2.5 text-sm font-medium text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-cranberry focus:ring-2 focus:ring-cranberry/20"
+                className="w-full rounded-xl border border-transparent bg-white dark:bg-gray-800 pl-7 pr-3 py-3 text-base font-medium text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:border-cranberry focus:ring-2 focus:ring-cranberry/20"
               />
             </div>
-            <p className="mt-1 text-[11px] text-gray-600">$5 minimum.</p>
+            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">$5 minimum.</p>
           </div>
         </fieldset>
 
         {/* Donor details */}
         <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="donor-name" className="block text-xs font-medium text-gray-600 dark:text-gray-400">
+            <label htmlFor="donor-name" className="block text-sm font-medium text-gray-800 dark:text-gray-200">
               Full name <span className="text-brand">*</span>
             </label>
             <input
@@ -431,11 +414,11 @@ export default function DonateForm({
               placeholder="Jane Doe"
               value={donorName}
               onChange={(e) => { setDonorName(e.target.value); setError(''); }}
-              className="mt-1.5 w-full rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 px-3 py-2.5 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-cranberry focus:ring-2 focus:ring-cranberry/20"
+              className="mt-1.5 w-full rounded-xl border border-transparent bg-white dark:bg-gray-800 px-3 py-3 text-base text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:border-cranberry focus:ring-2 focus:ring-cranberry/20"
             />
           </div>
           <div>
-            <label htmlFor="donor-email" className="block text-xs font-medium text-gray-600 dark:text-gray-400">
+            <label htmlFor="donor-email" className="block text-sm font-medium text-gray-800 dark:text-gray-200">
               Email for receipt <span className="text-brand">*</span>
             </label>
             <input
@@ -445,7 +428,7 @@ export default function DonateForm({
               placeholder="jane@example.com"
               value={donorEmail}
               onChange={(e) => { setDonorEmail(e.target.value); setError(''); }}
-              className="mt-1.5 w-full rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 px-3 py-2.5 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-cranberry focus:ring-2 focus:ring-cranberry/20"
+              className="mt-1.5 w-full rounded-xl border border-transparent bg-white dark:bg-gray-800 px-3 py-3 text-base text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:border-cranberry focus:ring-2 focus:ring-cranberry/20"
             />
           </div>
         </div>
@@ -453,10 +436,10 @@ export default function DonateForm({
         {/* Optional message */}
         <div className="mt-4">
           <div className="flex items-baseline justify-between">
-            <label htmlFor="donor-message" className="block text-xs font-medium text-gray-600 dark:text-gray-400">
+            <label htmlFor="donor-message" className="block text-sm font-medium text-gray-800 dark:text-gray-200">
               {eventTitle ? `Add a note for the ${eventTitle} team` : 'Add a note (optional)'}
             </label>
-            <span className="text-[11px] text-gray-600">{message.length}/{MAX_MESSAGE_LENGTH}</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">{message.length}/{MAX_MESSAGE_LENGTH}</span>
           </div>
           <textarea
             id="donor-message"
@@ -469,7 +452,7 @@ export default function DonateForm({
             }
             value={message}
             onChange={(e) => setMessage(e.target.value.slice(0, MAX_MESSAGE_LENGTH))}
-            className="mt-1.5 w-full rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 px-3 py-2.5 text-sm text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:border-cranberry focus:ring-2 focus:ring-cranberry/20 resize-none"
+            className="mt-1.5 w-full rounded-xl border border-transparent bg-white dark:bg-gray-800 px-3 py-3 text-base text-gray-900 dark:text-white placeholder:text-gray-500 dark:placeholder:text-gray-400 focus:outline-none focus:border-cranberry focus:ring-2 focus:ring-cranberry/20 resize-none"
           />
         </div>
 
@@ -481,7 +464,7 @@ export default function DonateForm({
         )}
 
         <div className="mt-7 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4">
-          <p className="inline-flex items-center gap-1.5 text-[11px] text-gray-600">
+          <p className="inline-flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400">
             <ShieldCheckIcon className="h-3.5 w-3.5" />
             Secure payment powered by Stripe. Tax-deductible to the extent allowed by law.
           </p>
@@ -495,7 +478,7 @@ export default function DonateForm({
             {loading
               ? 'Preparing checkout…'
               : chosenAmount
-                ? `Continue · $${chosenAmount}`
+                ? `Continue with $${chosenAmount}`
                 : 'Continue'}
           </Button>
         </div>

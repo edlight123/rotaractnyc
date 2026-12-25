@@ -8,6 +8,7 @@ import { formatDate, toPlainText } from '@/lib/utils/format';
 import { resolveHost } from '@/lib/utils/eventAudience';
 import EventPoster from '@/components/public/EventPoster';
 import NextEventNote from '@/components/public/NextEventNote';
+import StoryCard from '@/components/public/StoryCard';
 import HeroSlideshow from '@/components/public/HeroSlideshow';
 import TestimonialsCarousel from '@/components/public/TestimonialsCarousel';
 import MostLikedCarousel from '@/components/public/MostLikedCarousel';
@@ -238,40 +239,9 @@ export default async function HomePage() {
               <Link href="/news" className="shrink-0 py-2 font-semibold text-brand hover:underline">All news</Link>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid gap-x-6 gap-y-10 md:grid-cols-3">
               {recentArticles.map((article) => (
-                <Link
-                  key={article.id}
-                  href={`/news/${article.slug}`}
-                  className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500 focus-visible:ring-offset-4 dark:focus-visible:ring-offset-gray-950"
-                >
-                  {/* Cover image or placeholder — mirrors /news so the two
-                      listings of the same articles don't disagree. Every
-                      published article currently has a coverImage; the
-                      homepage was the only place ignoring it. */}
-                  <div className="relative aspect-[3/2] rounded-2xl bg-gradient-to-br from-cranberry-100 to-cranberry-50 dark:from-cranberry-900/20 dark:to-cranberry-950/30 flex items-center justify-center overflow-hidden">
-                    {article.coverImage ? (
-                      <Image
-                        src={article.coverImage}
-                        alt={article.title}
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-300"
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                      />
-                    ) : (
-                      <svg aria-hidden="true" className="w-10 h-10 text-cranberry-300 dark:text-cranberry-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                      </svg>
-                    )}
-                  </div>
-                  <div className="pt-4">
-                    <p className="mb-1 text-sm text-gray-600 dark:text-gray-400">
-                      {[article.category, article.publishedAt && formatDate(article.publishedAt)].filter(Boolean).join(', ')}
-                    </p>
-                    <h3 className="font-display font-bold text-gray-900 dark:text-white group-hover:text-brand transition-colors line-clamp-2">{article.title}</h3>
-                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 line-clamp-2">{article.excerpt}</p>
-                  </div>
-                </Link>
+                <StoryCard key={article.id} article={article} />
               ))}
             </div>
           </div>

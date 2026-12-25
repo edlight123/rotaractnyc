@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import HeroSection from '@/components/public/HeroSection';
 import { SITE } from '@/lib/constants';
@@ -7,18 +8,25 @@ import { getImpactStats } from '@/lib/firebase/queries';
 
 export const metadata: Metadata = generateMeta({
   title: 'About',
-  description: `Learn about ${SITE.name} — our mission, vision, and impact.`,
+  description: `Learn about ${SITE.name}: our mission, vision, and impact.`,
   path: '/about',
 });
 
+/** Rotary International's seven areas of focus. */
 const focusAreas = [
-  { title: 'Peace & Conflict Resolution', icon: '🕊️' },
-  { title: 'Disease Prevention', icon: '🏥' },
-  { title: 'Water & Sanitation', icon: '💧' },
-  { title: 'Maternal & Child Health', icon: '👶' },
-  { title: 'Basic Education & Literacy', icon: '📚' },
-  { title: 'Economic Development', icon: '📈' },
-  { title: 'Environmental Sustainability', icon: '🌍' },
+  'Peacebuilding and conflict prevention',
+  'Disease prevention and treatment',
+  'Water, sanitation and hygiene',
+  'Maternal and child health',
+  'Basic education and literacy',
+  'Community economic development',
+  'Environment',
+];
+
+const photos = [
+  { src: '/media/albums/rotary-day-of-service/photo_0002.jpg', alt: 'Gloved hands finishing rows of fresh salads for a community meal' },
+  { src: '/media/albums/pickleball-2025/photo_0029.jpg', alt: 'Members and friends together at the 2025 pickleball social' },
+  { src: '/media/albums/gala-2026/photo_0004.jpg', alt: 'Three guests at the 2026 gala' },
 ];
 
 export default async function AboutPage() {
@@ -27,80 +35,66 @@ export default async function AboutPage() {
   return (
     <>
       <HeroSection
-        title="Our Mission"
-        subtitle="We develop young leaders through service, professional development, and global fellowship — guided by Rotary's principle of Service Above Self."
+        title="Service above self, in New York City"
+        subtitle="We develop young leaders through service, professional development and global fellowship."
+        image="/media/albums/nyc-pride-2026/photo_0004.jpg"
+        imagePosition="50% 40%"
       />
 
-      {/* Mission Statement */}
       <section className="section-padding bg-white dark:bg-gray-950">
-        <div className="container-page">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl sm:text-4xl font-display font-bold text-gray-900 dark:text-white mb-6">
-              The {SITE.name}
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-              Founded as part of Rotary International, we are a vibrant community of young professionals and emerging leaders in the heart of New York City. Membership is generally open to adults, with most new members joining in the {SITE.ageRange} range. Sponsored by {SITE.sponsor}, we bring together diverse individuals united by a shared passion for making a difference.
-            </p>
-            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
-              We meet {SITE.meetingSchedule.toLowerCase()} at our home base near the United Nations headquarters, fostering connections between young leaders from all walks of life and all corners of the globe.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Impact Stats */}
-      <section className="py-12 bg-cranberry text-white">
-        <div className="container-page">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-            {impactStats.map((stat) => (
-              <div key={stat.label}>
-                <p className="text-3xl sm:text-4xl font-display font-bold text-gold">{stat.value.replace(/^\$+/, '$')}</p>
-                <p className="mt-1 text-cranberry-200 text-sm font-medium">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Focus Areas */}
-      <section className="section-padding bg-gray-50 dark:bg-gray-900/50">
-        <div className="container-page">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white">
-              Aligned with Rotary International
-            </h2>
-            <p className="mt-4 text-gray-600 dark:text-gray-400">
-              Our projects and initiatives align with Rotary&apos;s seven areas of focus, addressing some of the world&apos;s most pressing challenges.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {focusAreas.map((area) => (
-              <div key={area.title} className="bg-white dark:bg-gray-900 rounded-2xl p-6 text-center border border-gray-100 dark:border-gray-800 hover:shadow-md transition-shadow">
-                <div className="text-3xl mb-3">{area.icon}</div>
-                <p className="font-semibold text-sm text-gray-900 dark:text-white">{area.title}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="section-padding bg-white dark:bg-gray-950">
-        <div className="container-page text-center">
-          <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white mb-4">
-            Want to learn more?
+        <div className="container-page grid gap-8 lg:grid-cols-2 lg:gap-16">
+          <h2 className="font-display text-3xl font-bold leading-tight text-gray-900 text-balance dark:text-white sm:text-4xl">
+            A club of young professionals who show up for the city and for each other
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-8 max-w-lg mx-auto">
-            Attend one of our meetings, meet our members, and see if {SITE.name} is the right fit for you.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="/membership" className="btn-md btn-primary">
-              Membership Info
-            </Link>
-            <Link href="/contact" className="btn-md btn-secondary">
-              Contact Us
-            </Link>
+          <div className="space-y-5 text-lg leading-relaxed text-gray-600 dark:text-gray-400">
+            <p>
+              The {SITE.name} is part of Rotary International and sponsored by {SITE.sponsor}. Membership is generally open to
+              adults, and most new members join in the {SITE.ageRange} range.
+            </p>
+            <p>
+              We meet {SITE.meetingSchedule.charAt(0).toLowerCase()}
+              {SITE.meetingSchedule.slice(1)}, near the United Nations headquarters. Our members come from many countries,
+              industries and walks of life.
+            </p>
+            <p className="flex flex-wrap gap-x-6 gap-y-2 text-base font-semibold">
+              <Link href="/leadership" className="py-1 text-brand hover:underline">Meet the board</Link>
+              <Link href="/events" className="py-1 text-brand hover:underline">Come to an event</Link>
+            </p>
           </div>
+        </div>
+        <div className="container-page mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+          {photos.map((photo, i) => (
+            <div key={photo.src} className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-800 ${i === 0 ? 'col-span-2 md:col-span-1' : ''}`}>
+              <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="Impact statistics" className="bg-cranberry text-white">
+        <dl className="container-page grid grid-cols-2 gap-6 py-10 lg:grid-cols-4">
+          {impactStats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse justify-end">
+              <dt className="text-sm text-white/85">{stat.label}</dt>
+              <dd className="font-display text-3xl font-extrabold tabular-nums sm:text-4xl">{stat.value.replace(/^\$+/, '$')}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="section-padding bg-white dark:bg-gray-950">
+        <div className="container-page grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          <div>
+            <h2 className="font-display text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">What we work on</h2>
+            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+              Our projects follow Rotary&apos;s seven areas of focus, shared by clubs around the world.
+            </p>
+          </div>
+          <ul className="space-y-3 font-display text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
+            {focusAreas.map((area) => (
+              <li key={area}>{area}</li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

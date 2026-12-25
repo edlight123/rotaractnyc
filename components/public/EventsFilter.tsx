@@ -3,6 +3,8 @@
 import { useState, useMemo } from 'react';
 import EventPoster from '@/components/public/EventPoster';
 import { cn } from '@/lib/utils/cn';
+import { localMediaUrl } from '@/lib/media/localMedia';
+import { eventPriceLabel } from '@/lib/utils/eventDisplay';
 import { HOST_LABELS, resolveHost } from '@/lib/utils/eventAudience';
 import type { RotaractEvent, EventType, EventHost } from '@/types';
 
@@ -13,6 +15,13 @@ const typeLabels: Record<EventType | 'all', string> = {
   service: 'Service',
   hybrid: 'Hybrid',
 };
+
+/** "Free" means free to attend, whatever kind of event it is, to match the price on the card. */
+const matchesType = (e: RotaractEvent, type: EventType | 'all') =>
+  type === 'all' || (type === 'free' ? eventPriceLabel(e) === 'Free' : e.type === type);
+
+/** Whether we hold a copy of the picture, so it will load. */
+const hasPicture = (e: RotaractEvent) => Boolean(localMediaUrl(e.imageURL)?.startsWith('/'));
 
 const HOSTS = ['rotaract', 'rotary', 'community'] as const;
 const GRID = 'grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6';
@@ -58,8 +67,7 @@ export default function EventsFilter({ events, initialHost = 'all' }: EventsFilt
 
   // Only offer types that would return something.
   const types = useMemo(() => {
-    const present = new Set(events.map((e) => e.type));
-    return (['free', 'paid', 'service', 'hybrid'] as const).filter((t) => present.has(t));
+    return (['free', 'paid', 'service', 'hybrid'] as const).filter((t) => events.some((e) => matchesType(e, t)));
   }, [events]);
 
   const { upcoming, past } = useMemo(() => {
@@ -73,7 +81,7 @@ export default function EventsFilter({ events, initialHost = 'all' }: EventsFilt
       // Independent of type: "whose event is it" vs "what does it cost".
       return (
         matchSearch &&
-        (typeFilter === 'all' || e.type === typeFilter) &&
+        matchesType(e, typeFilter) &&
         (hostFilter === 'all' || resolveHost(e) === hostFilter)
       );
     });
@@ -99,7 +107,9 @@ export default function EventsFilter({ events, initialHost = 'all' }: EventsFilt
   const shown = timeTab === 'upcoming' ? upcoming : past;
   const filtering = Boolean(search) || typeFilter !== 'all' || hostFilter !== 'all';
   // A quiet month shouldn't look like an empty club.
-  const recent = timeTab === 'upcoming' && upcoming.length < 4 ? past.slice(0, 4) : [];
+  // Events with a picture go first here; the Past tab still lists every one by date.
+  const pictured = past.filter(hasPicture);
+  const recent = timeTab === 'upcoming' && upcoming.length < 4 ? (pictured.length >= 4 ? pictured : past).slice(0, 4) : [];
 
   const clear = () => {
     setSearch('');
@@ -192,9 +202,9 @@ export default function EventsFilter({ events, initialHost = 'all' }: EventsFilt
       )}
 
       {recent.length > 0 && (
-        <div className="mt-16">
+        <div className="mt-20">
           <div className="flex items-baseline justify-between gap-4">
-            <h2 className="text-2xl font-display font-bold text-gray-900 dark:text-white">Recent events</h2>
+            <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white">Recent events</h2>
             <button type="button" onClick={() => { setTimeTab('past'); window.scrollTo({ top: 0 }); }} className="min-h-[40px] text-sm font-semibold text-brand hover:underline">
               See all past events
             </button>
