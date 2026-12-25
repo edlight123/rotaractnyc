@@ -7,7 +7,7 @@ import { getPublicEvents, getPublishedArticles, getHeroSlides, getCarouselPhotos
 import { formatDate, toPlainText } from '@/lib/utils/format';
 import { resolveHost } from '@/lib/utils/eventAudience';
 import EventPoster from '@/components/public/EventPoster';
-import NextEventCard from '@/components/public/NextEventCard';
+import NextEventNote from '@/components/public/NextEventNote';
 import HeroSlideshow from '@/components/public/HeroSlideshow';
 import TestimonialsCarousel from '@/components/public/TestimonialsCarousel';
 import MostLikedCarousel from '@/components/public/MostLikedCarousel';
@@ -121,7 +121,7 @@ export default async function HomePage() {
       <section aria-label="Hero" className="relative flex min-h-[100svh] items-end overflow-hidden bg-gray-950">
         <HeroSlideshow slides={heroSlides} />
 
-        <div className="container-page relative z-10 grid w-full gap-10 pb-24 pt-32 sm:pb-10 lg:grid-cols-[1fr_340px] lg:items-end lg:gap-16 lg:pb-16">
+        <div className="container-page relative z-10 grid w-full gap-10 pb-24 pt-32 sm:pb-10 lg:grid-cols-[1fr_300px] lg:items-end lg:gap-16 lg:pb-16">
           <div className="max-w-2xl">
             <h1 className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-white text-balance sm:text-6xl lg:text-7xl">
               Meet good people. Do good in New York.
@@ -137,7 +137,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          {nextEvent && <NextEventCard event={nextEvent} />}
+          {nextEvent && <NextEventNote event={nextEvent} />}
         </div>
       </section>
 
