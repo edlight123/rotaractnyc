@@ -1,5 +1,6 @@
 import { google, type drive_v3 } from 'googleapis';
 import { Readable } from 'stream';
+import sharp from 'sharp';
 
 /**
  * Photo storage in the club's shared Drive.
@@ -60,10 +61,28 @@ function drive(): drive_v3.Drive {
   return client;
 }
 
-export async function saveDrivePhoto(name: string, type: PhotoType, bytes: Buffer): Promise<string> {
+/**
+ * Re-encode a photo before it is stored. This drops hidden details such as the
+ * GPS location phones add, and keeps the picture the right way up.
+ */
+export async function cleanPhoto(bytes: Buffer, type: PhotoType): Promise<Buffer> {
+  if (type === 'image/gif') return sharp(bytes, { animated: true }).gif().toBuffer();
+  const image = sharp(bytes).rotate();
+  if (type === 'image/png') return image.png().toBuffer();
+  if (type === 'image/webp') return image.webp({ quality: 88 }).toBuffer();
+  return image.jpeg({ quality: 88 }).toBuffer();
+}
+
+/** `folder` and `owner` are kept with the file and decide who may see it. */
+export async function saveDrivePhoto(
+  name: string,
+  type: PhotoType,
+  bytes: Buffer,
+  access: { folder: string; owner: string },
+): Promise<string> {
   const res = await drive().files.create({
     supportsAllDrives: true,
-    requestBody: { name, parents: [drivePhotosFolderId()] },
+    requestBody: { name, parents: [drivePhotosFolderId()], appProperties: access },
     media: { mimeType: type, body: Readable.from(bytes) },
     fields: 'id',
   });
@@ -71,20 +90,34 @@ export async function saveDrivePhoto(name: string, type: PhotoType, bytes: Buffe
   return res.data.id;
 }
 
+export interface DrivePhotoInfo {
+  type: PhotoType;
+  folder: string;
+  owner: string;
+}
+
 /** Returns null unless the file is a photo sitting directly in the photo folder. */
-export async function readDrivePhoto(id: string): Promise<{ type: PhotoType; bytes: Buffer } | null> {
-  const { data: meta } = await drive().files.get({
+export async function getDrivePhotoInfo(id: string): Promise<DrivePhotoInfo | null> {
+  const { data } = await drive().files.get({
     fileId: id,
     supportsAllDrives: true,
-    fields: 'mimeType,parents,trashed',
+    fields: 'mimeType,parents,trashed,appProperties',
   });
   // The service account can read other club folders, so this check is what
   // stops the public route from serving anything else.
-  if (meta.trashed || !meta.parents?.includes(drivePhotosFolderId())) return null;
-  if (!PHOTO_TYPES.includes(meta.mimeType as PhotoType)) return null;
+  if (data.trashed || !data.parents?.includes(drivePhotosFolderId())) return null;
+  if (!PHOTO_TYPES.includes(data.mimeType as PhotoType)) return null;
+  return {
+    type: data.mimeType as PhotoType,
+    folder: data.appProperties?.folder ?? '',
+    owner: data.appProperties?.owner ?? '',
+  };
+}
+
+export async function readDrivePhoto(id: string): Promise<Buffer> {
   const res = await drive().files.get(
     { fileId: id, alt: 'media', supportsAllDrives: true },
     { responseType: 'arraybuffer' },
   );
-  return { type: meta.mimeType as PhotoType, bytes: Buffer.from(res.data as unknown as ArrayBuffer) };
+  return Buffer.from(res.data as unknown as ArrayBuffer);
 }

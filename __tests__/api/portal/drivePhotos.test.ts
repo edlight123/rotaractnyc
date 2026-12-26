@@ -20,15 +20,26 @@ jest.mock('googleapis', () => ({
   },
 }));
 
+import sharp from 'sharp';
+import { cookies } from 'next/headers';
 import { POST } from '@/app/api/portal/upload/photo/route';
 import { GET } from '@/app/api/photos/[id]/route';
 
 const ID = 'abcdefghijklmnopqrstuvwxyz';
-const JPEG = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(40)]);
+let JPEG: Buffer;
+beforeAll(async () => {
+  JPEG = await sharp({ create: { width: 8, height: 8, channels: 3, background: '#c1123f' } })
+    .withExif({ IFD0: { Copyright: 'secret-place' } }).jpeg().toBuffer();
+});
+const member = (over: object) => ({ role: 'member', status: 'active', ...over });
+const signedOut = () => (cookies as unknown as jest.Mock).mockResolvedValueOnce({ get: () => undefined });
+const inFolder = (folder: string, owner = 'u2') =>
+  mockGet.mockResolvedValueOnce({ data: { mimeType: 'image/jpeg', parents: ['folder1'], appProperties: { folder, owner } } })
+    .mockResolvedValueOnce({ data: new Uint8Array(JPEG).buffer });
 
-function upload(folder: string, subPath = '', bytes: Buffer = JPEG) {
+function upload(folder: string, subPath = '', bytes?: Buffer) {
   const form = new FormData();
-  form.set('file', new File([new Uint8Array(bytes)], 'a b.jpg', { type: 'image/jpeg' }));
+  form.set('file', new File([new Uint8Array(bytes ?? JPEG)], 'a b.jpg', { type: 'image/jpeg' }));
   form.set('folder', folder);
   form.set('subPath', subPath);
   return POST({ formData: async () => form } as never);
@@ -37,6 +48,8 @@ const view = (id = ID) => GET({} as Request, { params: Promise.resolve({ id }) }
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockGet.mockReset();
+  (cookies as unknown as jest.Mock).mockReset().mockResolvedValue({ get: () => ({ value: 's' }) });
   process.env.DRIVE_PHOTOS_FOLDER_ID = 'folder1';
   process.env.FIREBASE_SERVICE_ACCOUNT = JSON.stringify({ client_email: 'a@b', private_key: 'k' });
   mockVerify.mockResolvedValue({ uid: 'u1' });
@@ -70,6 +83,16 @@ describe('uploading', () => {
   it('refuses a file that only claims to be a photo', async () => {
     expect((await upload('post-attachments', '', Buffer.from('<svg onload="x()"></svg>'))).status).toBe(400);
   });
+  it('removes hidden details such as location before saving', async () => {
+    expect(JPEG.includes('secret-place')).toBe(true);
+    await upload('post-attachments');
+    const chunks: Buffer[] = [];
+    for await (const c of mockCreate.mock.calls[0][0].media.body) chunks.push(c as Buffer);
+    const saved = Buffer.concat(chunks);
+    expect(saved.length).toBeGreaterThan(0);
+    expect((await sharp(saved).metadata()).exif).toBeUndefined();
+    expect(mockCreate.mock.calls[0][0].requestBody.appProperties).toEqual({ folder: 'post-attachments', owner: 'u1' });
+  });
   it('needs a valid session', async () => {
     mockVerify.mockRejectedValue(new Error('expired'));
     expect((await upload('post-attachments')).status).toBe(401);
@@ -84,12 +107,39 @@ describe('uploading', () => {
 });
 
 describe('viewing', () => {
-  it('serves a photo from the folder', async () => {
-    mockGet.mockResolvedValueOnce({ data: { mimeType: 'image/jpeg', parents: ['folder1'] } })
-      .mockResolvedValueOnce({ data: new Uint8Array(JPEG).buffer });
+  it('shows event photos to everyone, with a short cache', async () => {
+    signedOut();
+    inFolder('event-images');
     const res = await view();
     expect(res.status).toBe(200);
     expect(res.headers.get('content-type')).toBe('image/jpeg');
+    expect(res.headers.get('cache-control')).toBe('public, max-age=300, s-maxage=3600');
+  });
+  it.each(['post-attachments', 'profile-photos', ''])('hides %p photos from visitors', async (folder) => {
+    signedOut();
+    inFolder(folder);
+    expect((await view()).status).toBe(404);
+    expect(mockGet).toHaveBeenCalledTimes(1);
+  });
+  it('shows member photos to active members, never in a shared cache', async () => {
+    inFolder('post-attachments');
+    const res = await view();
+    expect(res.status).toBe(200);
+    expect(res.headers.get('cache-control')).toMatch(/^private/);
+  });
+  it('hides member photos from inactive members, except their own', async () => {
+    mockMember.mockReturnValue(member({ status: 'pending' }));
+    inFolder('profile-photos', 'u2');
+    expect((await view()).status).toBe(404);
+    mockGet.mockReset();
+    inFolder('profile-photos', 'u1');
+    expect((await view()).status).toBe(200);
+  });
+  it('shows board profile photos publicly, as on the Leadership page', async () => {
+    signedOut();
+    mockMember.mockReturnValue(member({ role: 'board' }));
+    inFolder('profile-photos');
+    expect((await view()).status).toBe(200);
   });
   it.each([
     ['another club folder', { mimeType: 'image/jpeg', parents: ['private'] }],

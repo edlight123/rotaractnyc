@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { adminAuth, adminDb } from '@/lib/firebase/admin';
 import { rateLimit, getRateLimitKey, rateLimitResponse } from '@/lib/rateLimit';
-import { isDrivePhotosConfigured, saveDrivePhoto, sniffPhotoType } from '@/lib/media/drivePhotos';
+import { cleanPhoto, isDrivePhotosConfigured, saveDrivePhoto, sniffPhotoType } from '@/lib/media/drivePhotos';
 import { SITE } from '@/lib/constants';
 
 export const dynamic = 'force-dynamic';
@@ -62,8 +62,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Use a JPEG, PNG, WebP or GIF photo.' }, { status: 400 });
     }
 
+    let clean: Buffer;
+    try {
+      clean = await cleanPhoto(bytes, type);
+    } catch {
+      return NextResponse.json({ error: 'This photo could not be read. Try another one.' }, { status: 400 });
+    }
+
     const safe = (file.name || 'photo').replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80);
-    const id = await saveDrivePhoto(`${folder}_${Date.now()}_${safe}`, type, bytes);
+    const id = await saveDrivePhoto(`${folder}_${Date.now()}_${safe}`, type, clean, {
+      folder,
+      owner: folder === 'profile-photos' ? owner || uid : uid,
+    });
     // Absolute, because the same link is used in emails and link previews.
     return NextResponse.json({ url: `${SITE.url.replace(/\/$/, '')}/api/photos/${id}`, path: `drive:${id}` });
   } catch (error) {
