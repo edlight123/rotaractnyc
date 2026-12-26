@@ -1,5 +1,8 @@
 'use client';
 
+import StatCard from '@/components/ui/StatCard';
+import NoAccess from '@/components/portal/NoAccess';
+import PageHeader from '@/components/portal/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/lib/firebase/auth';
 import { apiGet, apiPost, apiDelete } from '@/hooks/useFirestore';
@@ -158,17 +161,7 @@ export default function FinancePage() {
   if (loading) return <div className="flex justify-center py-16"><Spinner /></div>;
 
   if (forbidden) {
-    return (
-      <div className="max-w-lg mx-auto py-20 text-center">
-        <div className="w-16 h-16 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-          <svg aria-hidden="true" className="w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-        <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">Access Restricted</h2>
-        <p className="text-gray-600 dark:text-gray-400">The finance dashboard is only available to the Treasurer and President.</p>
-      </div>
-    );
+    return <NoAccess message="Finance is open to the treasurer and the president." />;
   }
 
   // Filtered transactions
@@ -188,10 +181,25 @@ export default function FinancePage() {
   return (
     <>
     <div className="max-w-5xl mx-auto space-y-6 page-enter">
-      <div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Finance Dashboard</h1>
-        <p className="text-gray-600 dark:text-gray-400 mt-1">Club financial overview, income, expenses, and transaction history.</p>
-      </div>
+      <PageHeader
+        title="Finance"
+        subtitle="What came in, what went out, and what is left."
+        actions={
+          <>
+            <Button
+              variant="secondary"
+              onClick={() => { setRecordType('income'); resetRecordForm(); setRecordForm((f) => ({ ...f, category: 'donations' })); setShowRecordModal(true); }}
+            >
+              Record income
+            </Button>
+            <Button
+              onClick={() => { setRecordType('expense'); resetRecordForm(); setRecordForm((f) => ({ ...f, category: 'venue' })); setShowRecordModal(true); }}
+            >
+              Record expense
+            </Button>
+          </>
+        }
+      />
 
       <Tabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
 
@@ -200,55 +208,14 @@ export default function FinancePage() {
         <div className="space-y-6">
           {/* Stat Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="p-card p-5">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center">
-                  <svg aria-hidden="true" className="w-4.5 h-4.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                </div>
-              </div>
-              <p className="text-2xl font-display font-bold text-gray-900 dark:text-white">{formatCurrency(summary.totalIncome)}</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Total Income</p>
-            </div>
-            <div className="p-card p-5">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-900/20 flex items-center justify-center">
-                  <svg aria-hidden="true" className="w-4.5 h-4.5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
-                </div>
-              </div>
-              <p className="text-2xl font-display font-bold text-gray-900 dark:text-white">{formatCurrency(summary.totalExpenses)}</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Total Expenses</p>
-            </div>
-            <div className="p-card p-5">
-              <div className="flex items-center gap-3 mb-2">
-                <div className="w-9 h-9 rounded-xl bg-azure-50 dark:bg-azure-900/20 flex items-center justify-center">
-                  <svg aria-hidden="true" className="w-4.5 h-4.5 text-azure" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-                </div>
-              </div>
-              <p className={`text-2xl font-display font-bold ${summary.balance >= 0 ? 'text-emerald-600' : 'text-red-600'}`}>{formatCurrency(summary.balance)}</p>
-              <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">Balance</p>
-            </div>
+            <StatCard label="Income" value={formatCurrency(summary.totalIncome)} />
+            <StatCard label="Expenses" value={formatCurrency(summary.totalExpenses)} />
+            <StatCard label="Balance" value={formatCurrency(summary.balance)} />
           </div>
+
 
           {/* Monthly Overview Chart */}
           <FinanceCharts summary={summary} />
-
-          {/* Quick Actions */}
-          <div className="grid grid-cols-2 sm:flex sm:gap-3 gap-2">
-            <Button
-              variant="primary"
-              onClick={() => { setRecordType('expense'); resetRecordForm(); setRecordForm((f) => ({ ...f, category: 'venue' })); setShowRecordModal(true); }}
-            >
-              <svg aria-hidden="true" className="w-4 h-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
-              Record Expense
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => { setRecordType('income'); resetRecordForm(); setRecordForm((f) => ({ ...f, category: 'donations' })); setShowRecordModal(true); }}
-            >
-              <svg aria-hidden="true" className="w-4 h-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" /></svg>
-              Record Income
-            </Button>
-          </div>
         </div>
       )}
 
@@ -259,51 +226,36 @@ export default function FinancePage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 flex-wrap">
               {/* Type filter */}
-              {['all', 'income', 'expense'].map((f) => (
-                <button
-                  key={f}
-                  onClick={() => setTypeFilter(f)}
-                  className={`text-xs px-3 py-1.5 rounded-full font-medium transition-colors ${
-                    typeFilter === f
-                      ? 'bg-cranberry text-white'
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400'
-                  }`}
-                >
-                  {f === 'all' ? 'All' : f.charAt(0).toUpperCase() + f.slice(1)}
-                </button>
-              ))}
+              <Tabs
+                tabs={[
+                  { id: 'all', label: 'All' },
+                  { id: 'income', label: 'Income' },
+                  { id: 'expense', label: 'Expenses' },
+                ]}
+                activeTab={typeFilter}
+                onChange={setTypeFilter}
+              />
               {/* Category filter */}
               {uniqueCategories.length > 1 && (
                 <select
-                  className="text-xs px-3 py-1.5 rounded-full bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400"
+                  aria-label="Category"
+                  className="text-sm px-3 py-2.5 rounded-xl bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300"
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
                 >
-                  <option value="all">All Categories</option>
+                  <option value="all">All categories</option>
                   {uniqueCategories.map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>
               )}
             </div>
-            <div className="flex items-center gap-2">
-              <Button size="sm" variant="ghost" onClick={exportCSV}>
-                <svg aria-hidden="true" className="w-4 h-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-                Export CSV
-              </Button>
-              <Button
-                size="sm"
-                onClick={() => { setRecordType('expense'); resetRecordForm(); setRecordForm((f) => ({ ...f, category: 'venue' })); setShowRecordModal(true); }}
-              >
-                + Record
-              </Button>
-            </div>
+            <Button size="sm" variant="ghost" onClick={exportCSV}>Export CSV</Button>
           </div>
 
           {/* Transaction List */}
           {filtered.length === 0 ? (
             <EmptyState
-              icon={<svg aria-hidden="true" className="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>}
               title="No transactions"
               description={typeFilter !== 'all' ? 'No matching transactions found.' : 'Transactions will appear here as dues are paid and expenses are recorded.'}
             />
@@ -313,7 +265,7 @@ export default function FinancePage() {
               <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-gray-200 dark:border-gray-800 text-left">
+                    <tr className="bg-gray-50 text-left dark:bg-gray-800/60">
                       <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400">Date</th>
                       <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400">Description</th>
                       <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400">Category</th>
@@ -322,28 +274,21 @@ export default function FinancePage() {
                       <th className="px-5 py-3 font-semibold text-gray-600 dark:text-gray-400 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+                  <tbody>
                     {filtered.map((tx) => (
                       <tr key={tx.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
                         <td className="px-5 py-3 text-gray-600 dark:text-gray-400 whitespace-nowrap">{formatDate(tx.date, { month: 'short' })}</td>
                         <td className="px-5 py-3">
                           <div className="flex items-center gap-2">
-                            <div className={`w-6 h-6 rounded flex items-center justify-center flex-shrink-0 ${tx.type === 'income' ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400' : 'bg-red-100 text-red-600 dark:bg-red-900/20 dark:text-red-400'}`}>
-                              <svg aria-hidden="true" className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                                {tx.type === 'income'
-                                  ? <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-                                  : <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />}
-                              </svg>
-                            </div>
                             <span className="font-medium text-gray-900 dark:text-white">{tx.description}</span>
                             {(tx as any).receiptUrl && (
-                              <a href={(tx as any).receiptUrl} target="_blank" rel="noopener noreferrer" className="text-azure hover:underline text-xs flex-shrink-0">📎</a>
+                              <a href={(tx as any).receiptUrl} target="_blank" rel="noopener noreferrer" className="text-brand hover:underline text-xs flex-shrink-0">Receipt</a>
                             )}
                           </div>
                         </td>
                         <td className="px-5 py-3"><Badge variant="gray">{tx.category}</Badge></td>
-                        <td className="px-5 py-3 text-gray-600 dark:text-gray-400 text-xs capitalize">{(tx as any).paymentMethod || '—'}</td>
-                        <td className={`px-5 py-3 text-right font-semibold whitespace-nowrap ${tx.type === 'income' ? 'text-emerald-600' : 'text-red-600'}`}>
+                        <td className="px-5 py-3 text-gray-600 dark:text-gray-400 text-xs capitalize">{(tx as any).paymentMethod || ''}</td>
+                        <td className={`px-5 py-3 text-right font-semibold whitespace-nowrap ${tx.type === 'income' ? 'text-emerald-700 dark:text-emerald-400' : 'text-gray-900 dark:text-white'}`}>
                           {tx.type === 'income' ? '+' : '-'}${(tx.amount / 100).toFixed(2)}
                         </td>
                         <td className="px-5 py-3 text-right">
@@ -361,13 +306,13 @@ export default function FinancePage() {
                 </table>
               </div>
               {/* Summary row */}
-              <div className="px-5 py-3 border-t border-gray-200 dark:border-gray-800 flex justify-between text-sm">
+              <div className="px-5 py-4 bg-gray-50 dark:bg-gray-800/60 flex justify-between text-sm">
                 <span className="text-gray-600 dark:text-gray-400">{filtered.length} transaction{filtered.length !== 1 ? 's' : ''}</span>
                 <div className="flex gap-4">
-                  <span className="text-emerald-600 font-medium">
+                  <span className="text-emerald-700 dark:text-emerald-400 font-medium">
                     +${(filtered.filter((t) => t.type === 'income').reduce((sum, t) => sum + t.amount, 0) / 100).toFixed(2)}
                   </span>
-                  <span className="text-red-600 font-medium">
+                  <span className="text-gray-900 dark:text-white font-medium">
                     -${(filtered.filter((t) => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0) / 100).toFixed(2)}
                   </span>
                 </div>
@@ -380,19 +325,12 @@ export default function FinancePage() {
                 <div key={tx.id} className="p-card p-4 space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 ${tx.type === 'income' ? 'bg-emerald-100 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400' : 'bg-red-100 text-red-600 dark:bg-red-900/20 dark:text-red-400'}`}>
-                        <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                          {tx.type === 'income'
-                            ? <path strokeLinecap="round" strokeLinejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
-                            : <path strokeLinecap="round" strokeLinejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />}
-                        </svg>
-                      </div>
                       <div className="min-w-0">
                         <p className="font-medium text-gray-900 dark:text-white text-sm truncate">{tx.description}</p>
                         <p className="text-xs text-gray-600 dark:text-gray-400">{formatDate(tx.date, { month: 'short' })}, <span className="capitalize">{tx.category}</span></p>
                       </div>
                     </div>
-                    <p className={`text-sm font-bold whitespace-nowrap ${tx.type === 'income' ? 'text-emerald-600' : 'text-red-600'}`}>
+                    <p className={`text-sm font-bold whitespace-nowrap ${tx.type === 'income' ? 'text-emerald-700 dark:text-emerald-400' : 'text-gray-900 dark:text-white'}`}>
                       {tx.type === 'income' ? '+' : '-'}${(tx.amount / 100).toFixed(2)}
                     </p>
                   </div>
@@ -412,10 +350,10 @@ export default function FinancePage() {
               <div className="flex justify-between text-sm px-1 pt-2">
                 <span className="text-gray-600 dark:text-gray-400">{filtered.length} transaction{filtered.length !== 1 ? 's' : ''}</span>
                 <div className="flex gap-3">
-                  <span className="text-emerald-600 font-medium">
+                  <span className="text-emerald-700 dark:text-emerald-400 font-medium">
                     +${(filtered.filter((t) => t.type === 'income').reduce((sum, t) => sum + t.amount, 0) / 100).toFixed(2)}
                   </span>
-                  <span className="text-red-600 font-medium">
+                  <span className="text-gray-900 dark:text-white font-medium">
                     -${(filtered.filter((t) => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0) / 100).toFixed(2)}
                   </span>
                 </div>
@@ -432,21 +370,18 @@ export default function FinancePage() {
       <Modal open={showRecordModal} onClose={() => setShowRecordModal(false)} title={`Record ${recordType === 'income' ? 'Income' : 'Expense'}`} size="sm">
         <div className="space-y-4">
           {/* Type Toggle */}
-          <div className="flex rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700">
-            {(['expense', 'income'] as const).map((t) => (
-              <button
-                key={t}
-                onClick={() => { setRecordType(t); setRecordForm((f) => ({ ...f, category: CATEGORIES[t][0] })); }}
-                className={`flex-1 py-2 text-sm font-medium transition-colors ${
-                  recordType === t
-                    ? t === 'expense' ? 'bg-red-500 text-white' : 'bg-emerald-500 text-white'
-                    : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400'
-                }`}
-              >
-                {t === 'expense' ? 'Expense' : 'Income'}
-              </button>
-            ))}
-          </div>
+          <Tabs
+            tabs={[
+              { id: 'expense', label: 'Expense' },
+              { id: 'income', label: 'Income' },
+            ]}
+            activeTab={recordType}
+            onChange={(id) => {
+              const t = id as 'expense' | 'income';
+              setRecordType(t);
+              setRecordForm((f) => ({ ...f, category: CATEGORIES[t][0] }));
+            }}
+          />
 
           <Input
             label="Description"

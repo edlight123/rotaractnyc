@@ -1,5 +1,7 @@
 'use client';
 
+import NoAccess from '@/components/portal/NoAccess';
+import PageHeader from '@/components/portal/PageHeader';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useAuth } from '@/lib/firebase/auth';
@@ -77,7 +79,7 @@ const sections: GuideSection[] = [
     title: 'Member Management',
     content: (
       <div className="space-y-4">
-        <p><strong>Path:</strong> Portal → Directory</p>
+        <p>In the portal, open <strong>Directory</strong>.</p>
         <Card title="Approving New Members">
           <ol className="list-decimal ml-5 space-y-1">
             <li>New sign-ups appear with a <span className="badge-amber">Pending</span> status</li>
@@ -87,7 +89,7 @@ const sections: GuideSection[] = [
         </Card>
         <Card title="Inviting Members">
           <ol className="list-decimal ml-5 space-y-1">
-            <li>Go to <strong>Portal → Directory</strong></li>
+            <li>Go to <strong>Directory</strong></li>
             <li>Click <strong>&ldquo;Add Member&rdquo;</strong> or <strong>&ldquo;Import&rdquo;</strong></li>
             <li>Enter their email & name. When they sign in with that Google account, they&rsquo;re auto-approved</li>
           </ol>
@@ -103,7 +105,7 @@ const sections: GuideSection[] = [
     title: 'Event Management',
     content: (
       <div className="space-y-4">
-        <p><strong>Path:</strong> Portal → Events</p>
+        <p>In the portal, open <strong>Events</strong>.</p>
         <Card title="Creating an Event">
           <p>Click <strong>&ldquo;Create Event&rdquo;</strong> and fill in:</p>
           <div className="overflow-x-auto mt-2" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
@@ -140,7 +142,7 @@ const sections: GuideSection[] = [
     title: 'Dues & Payment Management',
     content: (
       <div className="space-y-4">
-        <p><strong>Path:</strong> Portal → Dues & Billing → <strong>Manage</strong> tab (treasurer / president)</p>
+        <p>In the portal, open <strong>Dues & Billing</strong>, then <strong>Manage</strong> tab (treasurer / president).</p>
         <Card title="Creating a Dues Cycle">
           <ol className="list-decimal ml-5 space-y-1">
             <li>Go to the <strong>Manage</strong> tab, click <strong>&ldquo;New Cycle&rdquo;</strong></li>
@@ -152,7 +154,7 @@ const sections: GuideSection[] = [
           <p>Members can pay via Zelle/Venmo/CashApp and upload proof. You&rsquo;ll see <span className="badge-amber">Pending Offline</span>. Click <strong>&ldquo;Approve&rdquo;</strong> to confirm.</p>
         </Card>
         <Card title="Waiving Dues">
-          <p>Find the member in the Manage table → click <strong>&ldquo;Waive&rdquo;</strong> for financial hardship or other reasons.</p>
+          <p>Find the member in the Manage table, then click <strong>&ldquo;Waive&rdquo;</strong> for financial hardship or other reasons.</p>
         </Card>
         <Tip>The Manage tab shows real-time collection statistics: total collected, collection rate, and paid/unpaid/waived breakdown.</Tip>
       </div>
@@ -163,7 +165,7 @@ const sections: GuideSection[] = [
     title: 'Service Hours Review',
     content: (
       <div className="space-y-4">
-        <p><strong>Path:</strong> Portal → Service Hours → <strong>Review</strong> tab</p>
+        <p>In the portal, open <strong>Service Hours</strong>, then <strong>Review</strong> tab.</p>
         <Card title="Approval Workflow">
           <ol className="list-decimal ml-5 space-y-1">
             <li>Members submit hours after volunteering</li>
@@ -181,7 +183,7 @@ const sections: GuideSection[] = [
     title: 'Forms & Surveys',
     content: (
       <div className="space-y-4">
-        <p><strong>Path:</strong> Portal → Forms & Surveys</p>
+        <p>In the portal, open <strong>Forms & Surveys</strong>.</p>
         <Card title="Creating a Form">
           <ol className="list-decimal ml-5 space-y-1">
             <li>Click <strong>&ldquo;New Form&rdquo;</strong></li>
@@ -216,7 +218,7 @@ const sections: GuideSection[] = [
     title: 'Articles & Content',
     content: (
       <div className="space-y-4">
-        <p><strong>Path:</strong> Portal → Articles</p>
+        <p>In the portal, open <strong>Articles</strong>.</p>
         <Card title="Writing an Article">
           <ol className="list-decimal ml-5 space-y-1">
             <li>Click <strong>&ldquo;New Article&rdquo;</strong></li>
@@ -234,7 +236,7 @@ const sections: GuideSection[] = [
     title: 'Document Management',
     content: (
       <div className="space-y-4">
-        <p><strong>Path:</strong> Portal → Documents</p>
+        <p>In the portal, open <strong>Documents</strong>.</p>
         <Card title="Uploading Documents">
           <ol className="list-decimal ml-5 space-y-1">
             <li>Click <strong>&ldquo;Upload&rdquo;</strong> and select a file (PDF, DOC, XLS, etc.)</li>
@@ -250,7 +252,7 @@ const sections: GuideSection[] = [
     title: 'Committee Management',
     content: (
       <div className="space-y-4">
-        <p><strong>Path:</strong> Portal → Committees</p>
+        <p>In the portal, open <strong>Committees</strong>.</p>
         <Card title="Creating a Committee">
           <ol className="list-decimal ml-5 space-y-1">
             <li>Click <strong>&ldquo;New Committee&rdquo;</strong></li>
@@ -267,7 +269,7 @@ const sections: GuideSection[] = [
     title: 'Email Broadcasts',
     content: (
       <div className="space-y-4">
-        <p><strong>Path:</strong> Portal → Admin → Broadcasts</p>
+        <p>In the portal, open <strong>Admin</strong>, then <strong>Broadcasts</strong>.</p>
         <Card title="Sending a Broadcast">
           <ol className="list-decimal ml-5 space-y-1">
             <li>Click <strong>&ldquo;New Broadcast&rdquo;</strong></li>
@@ -285,7 +287,7 @@ const sections: GuideSection[] = [
     title: 'Analytics & Reports',
     content: (
       <div className="space-y-4">
-        <p><strong>Path:</strong> Portal → Admin → Analytics / Reports</p>
+        <p>In the portal, open <strong>Admin</strong>, then <strong>Analytics / Reports</strong>.</p>
         <Card title="Analytics Dashboard">
           <ul className="list-disc ml-5 space-y-1">
             <li><strong>Member Growth</strong>: sign-ups over time</li>
@@ -306,7 +308,7 @@ const sections: GuideSection[] = [
     title: 'Site Settings',
     content: (
       <div className="space-y-4">
-        <p><strong>Path:</strong> Portal → Admin → Site Settings</p>
+        <p>In the portal, open <strong>Admin</strong>, then <strong>Site Settings</strong>.</p>
         <Card title="What You Can Configure">
           <ul className="list-disc ml-5 space-y-1">
             <li><strong>Club Info</strong>: name, tagline, description, address, phone, email</li>
@@ -369,42 +371,28 @@ export default function AdminGuidePage() {
   }
 
   if (!hasAccess) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="text-center">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white mb-2">Access Denied</h1>
-          <p className="text-gray-600 dark:text-gray-400">You need board, treasurer, or president access to view this page.</p>
-        </div>
-      </div>
-    );
+    return <NoAccess message="The admin guide is open to the board." />;
   }
 
   return (
     <div className="max-w-6xl mx-auto">
-      {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
-          Admin Guide
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400 mt-1">
-          Everything board members need to know about managing the Rotaract NYC portal.
-        </p>
-        <div className="mt-3 print:hidden">
-          {!showPDF ? (
-            <button
-              onClick={() => setShowPDF(true)}
-              className="btn-sm btn-secondary flex items-center gap-2"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              Download PDF
-            </button>
-          ) : (
-            <PDFDownloader guide="admin" />
-          )}
-        </div>
-      </div>
+      <PageHeader
+        className="mb-10"
+        title="Admin guide"
+        subtitle="How to run the club from the portal, one task at a time."
+        actions={
+          <div className="print:hidden">
+            {showPDF ? (
+              <PDFDownloader guide="admin" />
+            ) : (
+              <button onClick={() => setShowPDF(true)} className="btn-sm btn-secondary">
+                Download as PDF
+              </button>
+            )}
+          </div>
+        }
+      />
+
 
       <div className="flex flex-col lg:flex-row gap-8">
         {/* Sidebar — Table of Contents */}
@@ -422,8 +410,8 @@ export default function AdminGuidePage() {
                 }}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
                   activeSection === s.id
-                    ? 'bg-cranberry-50 text-cranberry-700 dark:bg-cranberry-900/30 dark:text-cranberry-300 font-medium'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                    ? 'bg-white text-gray-900 dark:bg-gray-900 dark:text-white font-semibold'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                 }`}
               >
                 {s.title}
@@ -439,7 +427,7 @@ export default function AdminGuidePage() {
               <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 {s.title}
               </h2>
-              <div className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              <div className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
                 {s.content}
               </div>
             </section>
@@ -454,16 +442,16 @@ export default function AdminGuidePage() {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-xl p-4">
-      <h3 className="font-display font-bold text-gray-900 dark:text-white text-sm mb-2">{title}</h3>
-      <div className="text-sm text-gray-600 dark:text-gray-400">{children}</div>
+    <div className="bg-white dark:bg-gray-900 rounded-2xl p-6">
+      <h3 className="font-display font-bold text-gray-900 dark:text-white mb-2">{title}</h3>
+      <div className="text-gray-700 dark:text-gray-300">{children}</div>
     </div>
   );
 }
 
 function Tip({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex gap-2 bg-amber-50 dark:bg-amber-900/20 rounded-xl p-3 text-sm text-amber-800 dark:text-amber-300">
+    <div className="rounded-xl bg-white p-4 text-gray-900 dark:bg-gray-900 dark:text-white">
       <div>{children}</div>
     </div>
   );

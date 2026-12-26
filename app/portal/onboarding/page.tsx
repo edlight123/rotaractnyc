@@ -13,8 +13,7 @@ import PhoneInput from '@/components/ui/PhoneInput';
 import SelectWithOther from '@/components/ui/SelectWithOther';
 import { toSelectOptions, DEFAULT_OCCUPATIONS } from '@/lib/profileOptions';
 import { useRouter } from 'next/navigation';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { storage as getStorage } from '@/lib/firebase/client';
+import { uploadFile } from '@/lib/firebase/upload';
 
 const steps = [
   { id: 1, title: 'Profile' },
@@ -126,11 +125,7 @@ export default function OnboardingPage() {
     if (!photoFile || !user) return member?.photoURL || null;
     setUploadingPhoto(true);
     try {
-      const ext = photoFile.name.split('.').pop() || 'jpg';
-      const storageRef = ref(getStorage(), `avatars/${user.uid}.${ext}`);
-      await uploadBytes(storageRef, photoFile);
-      const url = await getDownloadURL(storageRef);
-      return url;
+      return (await uploadFile(photoFile, 'profile-photos', user.uid)).url;
     } catch (err) {
       console.error('Photo upload failed:', err);
       toast('Photo upload failed. You can update it later in your profile.', 'error');

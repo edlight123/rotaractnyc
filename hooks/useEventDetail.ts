@@ -153,7 +153,7 @@ export function useEventDetail() {
       try {
         await apiPost('/api/portal/events/rsvp', { eventId: id, status });
         setCurrentRSVP(status);
-        toast(status === 'going' ? "You're going!" : 'RSVP updated');
+        toast(status === 'going' ? "You're going. See you there." : status === 'maybe' ? "Saved as maybe. We'll send you a reminder." : "Saved. You're not on the list for this one.");
       } catch (err: any) {
         toast(err.message || 'RSVP failed', 'error');
       }

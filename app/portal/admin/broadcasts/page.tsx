@@ -1,5 +1,8 @@
 'use client';
 
+import PortalSection from '@/components/portal/PortalSection';
+import NoAccess from '@/components/portal/NoAccess';
+import PageHeader from '@/components/portal/PageHeader';
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/lib/firebase/auth';
 import { apiGet, apiPost } from '@/hooks/useFirestore';
@@ -217,7 +220,7 @@ export default function AdminBroadcastsPage() {
       );
 
       if (result.failedCount) {
-        toast(`Sent to ${result.recipientCount - result.failedCount} of ${result.recipientCount} recipients — ${result.failedCount} failed.`, 'error');
+        toast(`Sent to ${result.recipientCount - result.failedCount} of ${result.recipientCount} recipients. ${result.failedCount} failed.`, 'error');
       } else {
         toast(`Broadcast sent to ${result.recipientCount} recipient${result.recipientCount !== 1 ? 's' : ''}!`, 'success');
       }
@@ -258,19 +261,7 @@ export default function AdminBroadcastsPage() {
   // ── Access denied ──
 
   if (!hasAccess) {
-    return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <div className="text-center max-w-sm">
-          <div className="w-16 h-16 mx-auto mb-5 rounded-2xl bg-red-50 dark:bg-red-900/20 flex items-center justify-center">
-            <svg aria-hidden="true" className="w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
-            </svg>
-          </div>
-          <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">Access Denied</h2>
-          <p className="text-gray-600 dark:text-gray-400 text-sm">You need a board, president, or treasurer role to send broadcasts.</p>
-        </div>
-      </div>
-    );
+    return <NoAccess message="Broadcasts are open to the board." />;
   }
 
   // ── Segment label for confirm dialog ──
@@ -281,18 +272,15 @@ export default function AdminBroadcastsPage() {
       : SEGMENT_OPTIONS.find((o) => o.value === segment)?.label || segment;
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Email Broadcasts</h1>
-        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-          Send email announcements to members and newsletter subscribers. Members who have opted out of announcements are excluded, and every subscriber email carries an unsubscribe link.
-        </p>
-      </div>
+    <div className="max-w-5xl mx-auto space-y-6 page-enter">
+      <PageHeader
+        title="Broadcasts"
+        subtitle="Email members and newsletter subscribers. People who opted out are left out, and every subscriber email has an unsubscribe link."
+      />
 
       {/* ── Compose Section ── */}
-      <div className="rounded-2xl bg-white dark:bg-gray-900 p-6 space-y-5">
-        <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white">Compose Broadcast</h2>
+      <PortalSection title="New email">
+      <div className="space-y-6">
 
         {/* Subject */}
         <div>
@@ -336,30 +324,30 @@ export default function AdminBroadcastsPage() {
         {/* Body */}
         <div>
           <label htmlFor="broadcast-body" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Message Body
+            Message
           </label>
           <textarea
             id="broadcast-body"
             rows={8}
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            placeholder="Write your message here… Use **bold** for emphasis."
+            placeholder="Write your message"
             className="w-full rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 py-2.5 text-sm text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-cranberry-500 focus:border-transparent transition resize-y"
           />
-          <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">Supports **bold** text. Newlines are preserved.</p>
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">Put **two stars** around words to make them bold.</p>
         </div>
 
         {/* Segment selector */}
         <div>
-          <span className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Audience</span>
+          <span className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Send to</span>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {SEGMENT_OPTIONS.map((opt) => (
               <label
                 key={opt.value}
-                className={`relative flex flex-col items-center gap-1 rounded-xl border-2 p-3 cursor-pointer transition-all text-center ${
+                className={`flex cursor-pointer flex-col gap-0.5 rounded-xl p-4 transition-colors focus-within:ring-2 focus-within:ring-cranberry-500 focus-within:ring-offset-2 dark:focus-within:ring-offset-gray-900 ${
                   segment === opt.value
-                    ? 'border-cranberry bg-cranberry-50 dark:bg-cranberry-900/20'
-                    : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                    ? 'bg-cranberry text-white'
+                    : 'bg-gray-100 text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-white dark:hover:bg-gray-700'
                 }`}
               >
                 <input
@@ -370,8 +358,8 @@ export default function AdminBroadcastsPage() {
                   onChange={() => setSegment(opt.value)}
                   className="sr-only"
                 />
-                <span className="text-sm font-semibold text-gray-900 dark:text-white">{opt.label}</span>
-                <span className="text-xs text-gray-600 dark:text-gray-400">{opt.description}</span>
+                <span className="text-sm font-semibold">{opt.label}</span>
+                <span className={`text-xs ${segment === opt.value ? 'text-white/85' : 'text-gray-600 dark:text-gray-400'}`}>{opt.description}</span>
               </label>
             ))}
           </div>
@@ -381,7 +369,7 @@ export default function AdminBroadcastsPage() {
         {segment === 'committee' && (
           <div>
             <label htmlFor="committee-select" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-              Select Committee
+              Committee
             </label>
             {committeesLoading ? (
               <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
@@ -432,10 +420,11 @@ export default function AdminBroadcastsPage() {
             loading={sending}
             onClick={() => setShowConfirm(true)}
           >
-            Send Broadcast
+            Send
           </Button>
         </div>
       </div>
+      </PortalSection>
 
       {/* ── Preview Modal ── */}
       {showPreview && (
@@ -444,13 +433,13 @@ export default function AdminBroadcastsPage() {
             className="relative w-full max-w-2xl max-h-[80vh] overflow-y-auto rounded-2xl bg-white dark:bg-gray-900 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 flex items-center justify-between border-b border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 px-6 py-4 rounded-t-2xl">
-              <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white">Email Preview</h3>
+            <div className="sticky top-0 flex items-center justify-between bg-white dark:bg-gray-900 px-6 py-4 rounded-t-2xl">
+              <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white">Preview</h3>
               <button
                 onClick={() => setShowPreview(false)}
                 className="text-gray-600 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition"
               >
-                ✕
+                Close
               </button>
             </div>
             <div className="p-6 space-y-4">
@@ -482,7 +471,7 @@ export default function AdminBroadcastsPage() {
                     <div className="rounded-lg border border-gray-200 p-4">
                       <p className="font-bold text-[#9B1B30]">{selectedEvent.title}</p>
                       <p className="text-sm text-gray-700 mt-2">{formatEventDate(selectedEvent.date)}{selectedEvent.time ? ` at ${selectedEvent.time}` : ''}</p>
-                      <p className="text-sm text-gray-700">{selectedEvent.location || '—'}</p>
+                      <p className="text-sm text-gray-700">{selectedEvent.location || 'Location to be confirmed'}</p>
                     </div>
                     <div className="text-center mt-3">
                       <span className="inline-block rounded-lg bg-[#9B1B30] px-5 py-2 text-sm font-semibold text-white">View Event &amp; RSVP</span>
@@ -491,7 +480,7 @@ export default function AdminBroadcastsPage() {
                 )}
                 {/* Footer */}
                 <div className="border-t border-gray-200 bg-gray-50 px-6 py-4 text-center text-xs text-gray-600 dark:text-gray-400">
-                  Rotaract Club of New York at the United Nations ·{' '}
+                  Rotaract Club of New York at the United Nations.{' '}
                   <span className="text-brand underline">
                     {segment === 'subscribers' ? 'Unsubscribe' : 'Manage notification preferences'}
                   </span>
@@ -509,24 +498,18 @@ export default function AdminBroadcastsPage() {
             className="w-full max-w-md rounded-2xl bg-white dark:bg-gray-900 shadow-2xl p-6 space-y-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-12 h-12 mx-auto rounded-2xl bg-cranberry-50 dark:bg-cranberry-900/20 flex items-center justify-center">
-              <svg aria-hidden="true" className="w-6 h-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-            </div>
-            <div className="text-center">
-              <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white">Send Broadcast?</h3>
+            <div>
+              <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white">Send this email?</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
-                Are you sure you want to send <strong>&quot;{subject}&quot;</strong> to <Badge variant={SEGMENT_BADGE_VARIANT[segment]}>{segmentLabel}</Badge>?
-                This action cannot be undone.
+                <strong className="text-gray-900 dark:text-white">{subject}</strong> goes to {segmentLabel}. You can&apos;t take it back once it is sent.
               </p>
             </div>
-            <div className="flex items-center justify-center gap-3 pt-2">
+            <div className="flex items-center justify-end gap-3 pt-2">
               <Button variant="secondary" size="md" onClick={() => setShowConfirm(false)}>
                 Cancel
               </Button>
               <Button variant="primary" size="md" loading={sending} onClick={handleSend}>
-                Yes, Send Now
+                Send it
               </Button>
             </div>
           </div>
@@ -534,49 +517,48 @@ export default function AdminBroadcastsPage() {
       )}
 
       {/* ── Sent History Section ── */}
-      <div className="rounded-2xl bg-white dark:bg-gray-900 p-6 space-y-4">
-        <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white">Sent History</h2>
+      <PortalSection title="Sent">
 
         {historyLoading ? (
           <TableSkeleton />
         ) : broadcasts.length === 0 ? (
-          <p className="text-sm text-gray-600 dark:text-gray-400 py-6 text-center">
-            No broadcasts sent yet. Compose your first one above!
+          <p className="text-sm text-gray-600 dark:text-gray-400 ">
+            Nothing sent yet.
           </p>
         ) : (
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-200 dark:border-gray-800 text-left">
-                  <th className="pb-3 pr-4 font-medium text-gray-600 dark:text-gray-400">Subject</th>
-                  <th className="pb-3 pr-4 font-medium text-gray-600 dark:text-gray-400">Segment</th>
-                  <th className="pb-3 pr-4 font-medium text-gray-600 dark:text-gray-400 text-right">Recipients</th>
-                  <th className="pb-3 pr-4 font-medium text-gray-600 dark:text-gray-400">Sent By</th>
-                  <th className="pb-3 font-medium text-gray-600 dark:text-gray-400">Date</th>
+                <tr className="bg-gray-50 text-left dark:bg-gray-800/60">
+                  <th className="py-3 first:pl-4 pr-4 font-medium text-gray-600 dark:text-gray-400">Subject</th>
+                  <th className="py-3 first:pl-4 pr-4 font-medium text-gray-600 dark:text-gray-400">Sent to</th>
+                  <th className="py-3 first:pl-4 pr-4 font-medium text-gray-600 dark:text-gray-400 text-right">Recipients</th>
+                  <th className="py-3 first:pl-4 pr-4 font-medium text-gray-600 dark:text-gray-400">Sent by</th>
+                  <th className="py-3 first:pl-4 font-medium text-gray-600 dark:text-gray-400">Date</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+              <tbody>
                 {broadcasts.map((b) => (
                   <tr key={b.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition">
-                    <td className="py-3 pr-4 font-medium text-gray-900 dark:text-white max-w-xs truncate">
+                    <td className="py-3 first:pl-4 pr-4 font-medium text-gray-900 dark:text-white max-w-xs truncate">
                       {b.subject}
                       {b.eventTitle && (
                         <span className="block text-xs font-normal text-gray-600 dark:text-gray-400 truncate">{b.eventTitle}</span>
                       )}
                     </td>
-                    <td className="py-3 pr-4">
+                    <td className="py-3 first:pl-4 pr-4">
                       <Badge variant={SEGMENT_BADGE_VARIANT[b.segment] || 'gray'}>
                         {b.segment === 'committee' ? 'Committee' : SEGMENT_OPTIONS.find((o) => o.value === b.segment)?.label || b.segment}
                       </Badge>
                     </td>
-                    <td className="py-3 pr-4 text-right text-gray-700 dark:text-gray-300 tabular-nums">
+                    <td className="py-3 first:pl-4 pr-4 text-right text-gray-700 dark:text-gray-300 tabular-nums">
                       {b.recipientCount}
                     </td>
-                    <td className="py-3 pr-4 text-gray-700 dark:text-gray-300">
+                    <td className="py-3 first:pl-4 pr-4 text-gray-700 dark:text-gray-300">
                       {b.sentByName}
                     </td>
-                    <td className="py-3 text-gray-600 dark:text-gray-400 whitespace-nowrap">
-                      {b.sentAt ? formatDate(b.sentAt) : '—'}
+                    <td className="py-3 first:pl-4 text-gray-600 dark:text-gray-400 whitespace-nowrap">
+                      {b.sentAt ? formatDate(b.sentAt) : 'No date'}
                     </td>
                   </tr>
                 ))}
@@ -584,7 +566,7 @@ export default function AdminBroadcastsPage() {
             </table>
           </div>
         )}
-      </div>
+      </PortalSection>
     </div>
   );
 }

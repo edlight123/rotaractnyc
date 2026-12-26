@@ -12,6 +12,8 @@
  * "Director of Membership" / "Membership Chair" (see lib/permissions.ts).
  */
 
+import StatCard from '@/components/ui/StatCard';
+import PageHeader, { SectionHeader } from '@/components/portal/PageHeader';
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/firebase/auth';
@@ -23,7 +25,6 @@ import Badge from '@/components/ui/Badge';
 import { apiPatch } from '@/hooks/useFirestore';
 import { canManageMembership } from '@/lib/permissions';
 import { formatDate } from '@/lib/utils/format';
-import { SectionHeader } from '@/components/portal/PageHeader';
 import IncompleteProfilesPanel from '@/components/portal/IncompleteProfilesPanel';
 
 interface MemberRow {
@@ -299,43 +300,27 @@ export default function MembershipAdminPage() {
   if (!allowed) return null;
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 pb-16">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Membership</h1>
-        <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-          Applications, onboarding progress, and membership health, the Membership Chair&apos;s workspace.
-        </p>
-      </div>
-
-      <section>
-        <SectionHeader title="Profiles to chase" />
-        <IncompleteProfilesPanel />
-      </section>
+    <div className="max-w-5xl mx-auto page-enter space-y-8 pb-16">
+      <PageHeader title="Membership" subtitle="Who is applying, who just joined, and whose profile still needs work." />
 
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
           { label: 'Active members', value: active.length },
-          { label: 'Pending approval', value: pending.length, highlight: pending.length > 0 },
+          { label: 'Waiting for approval', value: pending.length },
           { label: 'New this month', value: newThisMonth },
           { label: 'Incomplete profiles', value: incompleteProfiles },
         ].map((s) => (
-          <div key={s.label} className="p-card p-4">
-            <p className={`text-2xl font-display font-bold ${s.highlight ? 'text-brand' : 'text-gray-900 dark:text-white'}`}>{s.value}</p>
-            <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">{s.label}</p>
-          </div>
+          <StatCard key={s.label} label={s.label} value={s.value} />
         ))}
       </div>
 
       {/* Pending approvals */}
       <section>
-        <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white mb-3">
-          Pending Applications {pending.length > 0 && <Badge variant="red" className="ml-1">{pending.length}</Badge>}
-        </h2>
+        <SectionHeader title="Applications" count={pending.length || undefined} />
         {pending.length === 0 ? (
-          <div className="text-center py-8 bg-white dark:bg-gray-900 rounded-xl border border-dashed border-gray-200 dark:border-gray-800">
-            <p className="text-sm text-gray-600 dark:text-gray-400">No pending applications. You&apos;re all caught up.</p>
+          <div className="p-card px-6 py-8">
+            <p className="text-sm text-gray-600 dark:text-gray-400">No one is waiting.</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -360,12 +345,9 @@ export default function MembershipAdminPage() {
 
       {/* Onboarding pipeline */}
       <section>
-        <h2 className="text-lg font-display font-bold text-gray-900 dark:text-white mb-1">Onboarding Pipeline</h2>
-        <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
-          Members who joined in the last 60 days and how complete their profile is.
-        </p>
+        <SectionHeader title="Joined in the last 60 days" />
         {recentJoiners.length === 0 ? (
-          <div className="text-center py-8 bg-white dark:bg-gray-900 rounded-xl border border-dashed border-gray-200 dark:border-gray-800">
+          <div className="p-card px-6 py-8">
             <p className="text-sm text-gray-600 dark:text-gray-400">No new members in the last 60 days.</p>
           </div>
         ) : (
@@ -378,7 +360,7 @@ export default function MembershipAdminPage() {
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{nameOf(m)}</p>
                     <p className="text-xs text-gray-600 dark:text-gray-400">
-                      Joined {m.joinedAt || m.createdAt ? formatDate(m.joinedAt || m.createdAt!, { month: 'short' }) : '—'}
+                      {m.joinedAt || m.createdAt ? `Joined ${formatDate(m.joinedAt || m.createdAt!, { month: 'short' })}` : 'No join date'}
                     </p>
                   </div>
                   <div className="flex items-center gap-3 shrink-0">
@@ -386,11 +368,11 @@ export default function MembershipAdminPage() {
                     <div className="w-24">
                       <div className="flex justify-between text-xs text-gray-600 dark:text-gray-400 mb-0.5">
                         <span>Profile</span>
-                        <span className={pct === 100 ? 'text-emerald-500 font-semibold' : ''}>{pct}%</span>
+                        <span className={pct === 100 ? 'text-gray-900 dark:text-white font-semibold' : ''}>{pct}%</span>
                       </div>
                       <div className="h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                         <div
-                          className={`h-full rounded-full ${pct === 100 ? 'bg-emerald-500' : 'bg-cranberry'}`}
+                          className={`h-full rounded-full ${'bg-cranberry'}`}
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -403,10 +385,15 @@ export default function MembershipAdminPage() {
         )}
       </section>
 
+      <section>
+        <SectionHeader title="Unfinished profiles" />
+        <IncompleteProfilesPanel />
+      </section>
+
       {/* Org email accounts */}
       <section>
         <SectionHeader
-          title="Org email accounts"
+          title="Club email accounts"
           count={needsOrgEmail.length}
           action={
             needsOrgEmail.length > 0 ? (
@@ -418,23 +405,22 @@ export default function MembershipAdminPage() {
                 disabled={provisioningId !== null}
               >
                 {provisionAllRunning && provisionAllProgress
-                  ? `Provisioning ${provisionAllProgress.done}/${provisionAllProgress.total}…`
-                  : `Provision all (${needsOrgEmail.length})`}
+                  ? `Creating ${provisionAllProgress.done}/${provisionAllProgress.total}…`
+                  : `Create all ${needsOrgEmail.length}`}
               </Button>
             ) : undefined
           }
         />
         <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
-          Active members without an @rotaractnyc.org address. Emails are paused, so the temporary
-          password shown here is the primary way to hand off credentials.
+          Active members without an @rotaractnyc.org address. When you create one, a temporary password appears here for you to pass on.
         </p>
 
         {needsOrgEmail.length === 0 && Object.keys(provisionResults).length === 0 ? (
-          <div className="text-center py-8 bg-white dark:bg-gray-900 rounded-xl border border-dashed border-gray-200 dark:border-gray-800">
-            <p className="text-sm text-gray-600 dark:text-gray-400">Every active member has an org email</p>
+          <div className="p-card px-6 py-8">
+            <p className="text-sm text-gray-600 dark:text-gray-400">Every active member has one.</p>
           </div>
         ) : (
-          <div className="p-card divide-y divide-gray-100 dark:divide-gray-800">
+          <div className="p-card">
             {/* Members still needing an org email */}
             {needsOrgEmail.map((m) => (
               <div key={m.id} className="flex items-center gap-3 px-4 py-3">
@@ -446,11 +432,12 @@ export default function MembershipAdminPage() {
                 <div className="shrink-0">
                   <Button
                     size="sm"
+                    variant="secondary"
                     onClick={() => provision(m)}
                     loading={provisioningId === m.id}
                     disabled={provisionAllRunning || (provisioningId !== null && provisioningId !== m.id)}
                   >
-                    Provision
+                    Create email
                   </Button>
                 </div>
               </div>
@@ -475,8 +462,8 @@ export default function MembershipAdminPage() {
                               paused — check `emailed` first. */}
                           {r.emailed
                             ? r.reset
-                              ? '✓ New password emailed to their personal address'
-                              : '✓ Login details emailed to their personal address'
+                              ? 'New password emailed to their personal address'
+                              : 'Login details emailed to their personal address'
                             : 'Couldn’t auto-email. Copy & share the details below'}
                         </p>
                       </div>
@@ -515,11 +502,11 @@ export default function MembershipAdminPage() {
         {/* Provisioned accounts — active members who already have an org email */}
         {hasOrgEmail.length > 0 && (
           <div className="mt-6">
-            <SectionHeader title="Provisioned accounts" count={hasOrgEmail.length} />
+            <SectionHeader title="Members with a club email" count={hasOrgEmail.length} />
             <p className="text-xs text-gray-600 dark:text-gray-400 mb-3">
               Active members with an @rotaractnyc.org address. Suspending is reversible in Google Admin.
             </p>
-            <div className="p-card divide-y divide-gray-100 dark:divide-gray-800">
+            <div className="p-card">
               {hasOrgEmail.map((m) => (
                 <div key={m.id} className="flex items-center gap-3 px-4 py-3">
                   <Avatar src={m.photoURL} alt={nameOf(m)} size="sm" />

@@ -1,5 +1,7 @@
 export function formatDate(dateString: string, options?: Intl.DateTimeFormatOptions): string {
-  const date = new Date(dateString);
+  // A plain date has no time zone. Read as UTC midnight it lands on the day
+  // before in New York, so read it as local noon instead.
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(dateString) ? `${dateString}T12:00:00` : dateString);
   return date.toLocaleDateString('en-US', {
     month: 'long',
     day: 'numeric',
@@ -36,7 +38,9 @@ export function formatCurrency(cents: number): string {
   return new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
-    minimumFractionDigits: 0,
+    // Whole dollars stay short ($90); anything with cents shows both digits ($90.50).
+    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
   }).format(cents / 100);
 }
 

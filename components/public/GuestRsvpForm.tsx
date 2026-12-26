@@ -39,7 +39,7 @@ function WaitlistForm({ eventId, eventSlug }: { eventId: string; eventSlug: stri
 
   if (wlStatus === 'done') {
     return (
-      <div className="rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 p-4 text-center">
+      <div className="rounded-xl bg-green-50 dark:bg-green-900/20 p-4 text-center">
         <p className="text-sm font-medium text-green-700 dark:text-green-300 mb-3">✓ {wlMsg}</p>
         <Link href={`/events/${eventSlug}`} className="text-xs text-green-600 dark:text-green-400 underline hover:no-underline">
           View event details
@@ -49,7 +49,7 @@ function WaitlistForm({ eventId, eventSlug }: { eventId: string; eventSlug: stri
   }
 
   return (
-    <div className="rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 p-4">
+    <div className="rounded-xl bg-red-50 dark:bg-red-950/30 p-4">
       <p className="text-sm font-semibold text-red-700 dark:text-red-400 mb-1">🎟️ Sold Out</p>
       <p className="text-xs text-red-600 dark:text-red-400 mb-3">All ticket tiers have been claimed. Join the waitlist and we&apos;ll notify you if a spot opens up.</p>
       <form onSubmit={handleWaitlist} className="flex gap-2">
@@ -237,7 +237,7 @@ export default function GuestRsvpForm({
   // ── Success state ──────────────────────────────────────────────
   if (success) {
     return (
-      <div className="mt-10 p-6 bg-cranberry-50 dark:bg-cranberry-900/10 rounded-2xl border border-cranberry-100 dark:border-cranberry-900/30 text-center">
+      <div className="mt-10 p-6 bg-cranberry-50 dark:bg-cranberry-900/10 rounded-2xl text-center">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
           <svg className="h-7 w-7 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -280,7 +280,7 @@ export default function GuestRsvpForm({
 
   // ── Form state ─────────────────────────────────────────────────
   return (
-    <div className="mt-10 p-6 bg-cranberry-50 dark:bg-cranberry-900/10 rounded-2xl border border-cranberry-100 dark:border-cranberry-900/30">
+    <div className="mt-10 p-6 bg-cranberry-50 dark:bg-cranberry-900/10 rounded-2xl">
       <h3 className="font-display font-bold text-gray-900 dark:text-white mb-1">Want to attend?</h3>
 
       {hasTierPricing ? (
@@ -339,7 +339,7 @@ export default function GuestRsvpForm({
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               disabled={quantity <= 1}
-              className="w-9 h-9 rounded-lg border border-gray-300 dark:border-gray-600 flex items-center justify-center text-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition"
+              className="w-9 h-9 rounded-lg flex items-center justify-center text-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition"
             >
               −
             </button>
@@ -348,7 +348,7 @@ export default function GuestRsvpForm({
               type="button"
               onClick={() => setQuantity((q) => Math.min(10, q + 1))}
               disabled={quantity >= 10}
-              className="w-9 h-9 rounded-lg border border-gray-300 dark:border-gray-600 flex items-center justify-center text-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition"
+              className="w-9 h-9 rounded-lg flex items-center justify-center text-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition"
             >
               +
             </button>
@@ -453,7 +453,7 @@ export default function GuestRsvpForm({
         size="md"
       >
         <div className="space-y-4">
-          <div className="rounded-xl bg-cranberry-50 dark:bg-cranberry-900/10 border border-cranberry-100 dark:border-cranberry-900/30 px-4 py-3 text-center">
+          <div className="rounded-xl bg-cranberry-50 dark:bg-cranberry-900/10 px-4 py-3 text-center">
             <p className="text-xs text-gray-500 uppercase tracking-wide mb-0.5">{eventTitle}</p>
             {totalPrice != null && (
               <>

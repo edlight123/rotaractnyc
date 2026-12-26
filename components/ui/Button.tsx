@@ -11,7 +11,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants = {
   primary: 'bg-cranberry text-white hover:bg-cranberry-800 focus-visible:ring-cranberry-500',
-  secondary: 'bg-gray-100 text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700',
+  secondary: 'bg-gray-200/70 text-gray-900 hover:bg-gray-300/70 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700',
   gold: 'bg-gold text-gray-900 hover:bg-gold-500 focus-visible:ring-gold-500',
   azure: 'bg-azure text-white hover:bg-azure-800 focus-visible:ring-azure-500',
   outline: 'bg-gray-200/70 text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700',

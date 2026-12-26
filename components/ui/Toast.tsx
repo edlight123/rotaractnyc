@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
+import { CircleCheck, CircleAlert, Info, TriangleAlert, X } from 'lucide-react';
 
 // ─── Types ───
 export type ToastVariant = 'success' | 'error' | 'info' | 'warning';
@@ -40,23 +41,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ toasts, toast, dismiss }}>
       {children}
-      {/* Toast container */}
-      <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 max-w-sm">
+      {/* Clears the mobile tab bar; centred on larger screens so it never covers Ask Sandra. */}
+      <div className={NOTICE_POSITION}>
         {toasts.map((t) => (
-          <div
-            key={t.id}
-            className={`flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg text-sm font-medium animate-slide-up ${variantStyles[t.variant]}`}
-            role="alert"
-          >
-            <span className="text-base">{variantIcons[t.variant]}</span>
-            <span className="flex-1">{t.message}</span>
-            <button
-              onClick={() => dismiss(t.id)}
-              className="opacity-60 hover:opacity-100 transition-opacity ml-2"
-            >
-              ✕
-            </button>
-          </div>
+          <Notice key={t.id} variant={t.variant} onDismiss={() => dismiss(t.id)}>
+            {t.message}
+          </Notice>
         ))}
       </div>
     </ToastContext.Provider>
@@ -68,17 +58,45 @@ export function useToast() {
   return useContext(ToastContext);
 }
 
-// ─── Styles ───
-const variantStyles: Record<ToastVariant, string> = {
-  success: 'bg-emerald-600 text-white',
-  error: 'bg-red-600 text-white',
-  info: 'bg-azure-600 text-white',
-  warning: 'bg-gold-600 text-gray-900',
+// ─── Notice ───
+export const NOTICE_POSITION =
+  'pointer-events-none fixed inset-x-4 bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] z-[10001] mx-auto flex max-w-md flex-col gap-2 lg:bottom-6';
+
+const ICONS = { success: CircleCheck, error: CircleAlert, info: Info, warning: TriangleAlert };
+
+const ICON_COLORS: Record<ToastVariant, string> = {
+  success: 'text-emerald-400 dark:text-emerald-700',
+  error: 'text-red-400 dark:text-red-700',
+  info: 'text-azure-300 dark:text-azure-700',
+  warning: 'text-gold-400 dark:text-gold-800',
 };
 
-const variantIcons: Record<ToastVariant, string> = {
-  success: '✓',
-  error: '✕',
-  info: 'ℹ',
-  warning: '⚠',
-};
+/** One quiet surface for every message. Only the icon carries the tone. */
+export function Notice({
+  variant,
+  onDismiss,
+  children,
+}: {
+  variant: ToastVariant;
+  onDismiss: () => void;
+  children: ReactNode;
+}) {
+  const Icon = ICONS[variant];
+  return (
+    <div
+      role={variant === 'error' ? 'alert' : 'status'}
+      className="pointer-events-auto flex items-start gap-3 rounded-2xl bg-gray-900 py-2 pl-4 pr-2 text-sm font-medium text-white shadow-xl animate-slide-up dark:bg-gray-100 dark:text-gray-900"
+    >
+      <Icon aria-hidden="true" className={`mt-2 h-5 w-5 shrink-0 ${ICON_COLORS[variant]}`} />
+      <span className="min-w-0 flex-1 py-2">{children}</span>
+      <button
+        type="button"
+        onClick={onDismiss}
+        aria-label="Dismiss"
+        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-gray-300 transition-colors hover:bg-white/10 hover:text-white dark:text-gray-600 dark:hover:bg-gray-200 dark:hover:text-gray-900"
+      >
+        <X aria-hidden="true" className="h-4 w-4" />
+      </button>
+    </div>
+  );
+}

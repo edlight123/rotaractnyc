@@ -14,18 +14,9 @@ import { useState } from 'react';
 import { useAuth } from '@/lib/firebase/auth';
 import PageHeader from '@/components/portal/PageHeader';
 import {
-  BookOpen,
-  GraduationCap,
-  Palette,
-  ClipboardList,
-  Scale,
-  DollarSign,
-  Gift,
-  Megaphone,
   ExternalLink,
   ChevronDown,
   ChevronRight,
-  type LucideIcon,
 } from 'lucide-react';
 
 type Access = 'all' | 'board' | 'treasurer';
@@ -34,8 +25,6 @@ type DriveFolder = {
   name: string;
   description: string;
   folderId: string;
-  Icon: LucideIcon;
-  accent: 'cranberry' | 'gold' | 'azure';
   access: Access;
 };
 
@@ -45,57 +34,51 @@ const FOLDERS: DriveFolder[] = [
     name: 'Start Here',
     description: 'Club handbook, annual calendar, onboarding, and key links.',
     folderId: '15m8gxL5AoSNK93MPNBeYiZiP6ZEZPYSA',
-    Icon: BookOpen, accent: 'cranberry', access: 'all',
+    access: 'all',
   },
   {
     name: 'Member Resources',
     description: 'Committee guides and resources for active members.',
     folderId: '1rsVEs_SW6h95hgS7_sDESrdJqp0qDuTv',
-    Icon: GraduationCap, accent: 'azure', access: 'all',
+    access: 'all',
   },
   {
     name: 'Committee Leadership',
     description: 'Playbooks, charters, and chair resources.',
     folderId: '1YPBzgysC2YnCJkQ6PSpshH4y3fcHYWFr',
-    Icon: ClipboardList, accent: 'azure', access: 'all',
+    access: 'all',
   },
   {
     name: 'Brand Assets',
     description: 'Logos, letterheads, and branded templates.',
     folderId: '1TVAplu88cSKTFlQZHipvQ043RwnRRhHh',
-    Icon: Palette, accent: 'gold', access: 'all',
+    access: 'all',
   },
   {
     name: 'Governance & Admin',
     description: 'Bylaws, board minutes, policies, and legal records.',
     folderId: '1X91MqPQxr-L8A0Qxa_mthvc2cdoaZ0qL',
-    Icon: Scale, accent: 'cranberry', access: 'board',
+    access: 'board',
   },
   {
     name: 'Finance',
     description: 'Budgets, treasurer reports, and payment records.',
     folderId: '1C1qlZB-SpoOLzp8sPxRVqiF1zzMNWP44',
-    Icon: DollarSign, accent: 'gold', access: 'treasurer',
+    access: 'treasurer',
   },
   {
     name: 'Fundraising & Sponsorships',
     description: 'Grants, partnership proposals, and donor records.',
     folderId: '1wE1Rzoy-rCNEsUHzJJkkZTeU51AlxjgI',
-    Icon: Gift, accent: 'cranberry', access: 'board',
+    access: 'board',
   },
   {
     name: 'Marketing & Communications',
     description: 'Social media, newsletters, press, and photos.',
     folderId: '1m_U34c_TiO7WVw44T1znsOo4kj6hDLN0',
-    Icon: Megaphone, accent: 'azure', access: 'board',
+    access: 'board',
   },
 ];
-
-const accentClasses: Record<DriveFolder['accent'], { bg: string; text: string }> = {
-  cranberry: { bg: 'bg-cranberry-50 dark:bg-cranberry-900/20', text: 'text-cranberry dark:text-cranberry-400' },
-  gold: { bg: 'bg-gold-100 dark:bg-gold-900/20', text: 'text-gold-700 dark:text-gold-300' },
-  azure: { bg: 'bg-azure-50 dark:bg-azure-900/20', text: 'text-azure dark:text-azure-400' },
-};
 
 const folderUrl = (id: string) => `https://drive.google.com/drive/folders/${id}`;
 const embedUrl = (id: string) => `https://drive.google.com/embeddedfolderview?id=${id}#grid`;
@@ -115,15 +98,15 @@ export default function DocumentsPage() {
       <PageHeader
         eyebrow="Resources"
         title="Documents"
-        subtitle="Everything lives in the club's shared Google Drive, the single source of truth. Open a folder to browse or preview it here."
+        subtitle="The club keeps its files in one shared Google Drive. Open a folder, or look inside it here."
         actions={
           <a
             href={folderUrl('0ADWZPQOHjpGhUk9PVA')}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-sm btn-outline"
+            className="btn-sm btn-secondary"
           >
-            Open the shared Drive
+            Open the whole Drive
             <ExternalLink className="w-4 h-4" />
           </a>
         }
@@ -131,16 +114,12 @@ export default function DocumentsPage() {
 
       <div className="grid sm:grid-cols-2 gap-4">
         {visible.map((f) => {
-          const c = accentClasses[f.accent];
           const open = preview === f.folderId;
           return (
-            <div key={f.folderId} className="p-card p-5">
-              <div className="flex items-start gap-4">
-                <div className={`w-11 h-11 rounded-tile flex items-center justify-center shrink-0 ${c.bg}`}>
-                  <f.Icon className={`w-5 h-5 ${c.text}`} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-display text-lg font-semibold text-gray-900 dark:text-white leading-tight">{f.name}</h3>
+            <div key={f.folderId} className="p-card p-6">
+              <div>
+                <div>
+                  <h2 className="font-display text-lg font-bold text-gray-900 dark:text-white leading-tight">{f.name}</h2>
                   <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 leading-relaxed">{f.description}</p>
                   <div className="flex items-center gap-4 mt-3">
                     <a
@@ -157,14 +136,14 @@ export default function DocumentsPage() {
                       aria-expanded={open}
                     >
                       {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                      Preview
+                      {open ? 'Hide' : 'Look inside'}
                     </button>
                   </div>
                 </div>
               </div>
 
               {open && (
-                <div className="mt-4 rounded-tile overflow-hidden border border-black/[0.06] dark:border-white/[0.07]">
+                <div className="mt-4 rounded-tile overflow-hidden">
                   <iframe
                     src={embedUrl(f.folderId)}
                     className="w-full h-[320px] bg-white"
@@ -178,10 +157,11 @@ export default function DocumentsPage() {
         })}
       </div>
 
-      <p className="text-xs text-gray-600 dark:text-gray-400 text-center leading-relaxed pt-2">
-        Documents are managed in Google Drive so the club keeps one source of truth.
-        {isBoard && ' To add or reorganize files, use Drive directly. Changes appear here automatically.'}
-      </p>
+      {isBoard && (
+        <p className="text-sm text-gray-600 dark:text-gray-400">
+          To add or move files, use Google Drive. Changes show up here on their own.
+        </p>
+      )}
     </div>
   );
 }

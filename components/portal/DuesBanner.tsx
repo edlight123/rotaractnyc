@@ -1,8 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import Badge from '@/components/ui/Badge';
-import Button from '@/components/ui/Button';
 import { SITE } from '@/lib/constants';
 import { formatCurrency } from '@/lib/utils/format';
 import type { DuesPaymentStatus } from '@/types';
@@ -21,23 +19,24 @@ export default function DuesBanner({ status, cycleName = '2025-2026', memberType
   const amount = resolvedType === 'student' ? SITE.dues.student : SITE.dues.professional;
 
   return (
-    <div className={`bg-gold-50 dark:bg-gold-900/20 border border-gold-200 dark:border-gold-800 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 ${className || ''}`}>
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-full bg-gold-100 dark:bg-gold-800/30 flex items-center justify-center shrink-0">
-          <svg aria-hidden="true" className="w-5 h-5 text-gold-600 dark:text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
-        </div>
-        <div>
-          <p className="text-sm font-semibold text-gray-900 dark:text-white">
-            Dues unpaid: {cycleName}
-          </p>
-          <p className="text-xs text-gray-600 dark:text-gray-400">
-            Please pay your annual dues ({formatCurrency(amount)}, {resolvedType}) to maintain active status.
-          </p>
-        </div>
+    <section
+      aria-label="Dues reminder"
+      className={`flex flex-col items-start justify-between gap-4 rounded-2xl bg-white p-5 dark:bg-gray-900 sm:flex-row sm:items-center ${className || ''}`}
+    >
+      <div>
+        <p className="font-display font-bold leading-snug text-gray-900 dark:text-white">
+          Your {cycleName} dues are open
+        </p>
+        <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">
+          Pay {formatCurrency(amount)} ({resolvedType} rate) to keep your membership active.
+        </p>
       </div>
-      <Link href="/portal/dues" className="w-full sm:w-auto shrink-0">
-        <Button size="sm" variant="gold" className="w-full sm:w-auto">Pay Now</Button>
+      <Link
+        href="/portal/dues"
+        className="inline-flex w-full shrink-0 items-center justify-center rounded-xl bg-cranberry px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cranberry-800 sm:w-auto"
+      >
+        Pay dues
       </Link>
-    </div>
+    </section>
   );
 }

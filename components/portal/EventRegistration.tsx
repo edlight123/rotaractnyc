@@ -3,9 +3,11 @@
 import { useState } from 'react';
 import Button from '@/components/ui/Button';
 import Badge from '@/components/ui/Badge';
+import RsvpControl from '@/components/portal/RsvpControl';
 import Card from '@/components/ui/Card';
 import { formatCurrency, formatDate } from '@/lib/utils/format';
 import { hasTiers, getAvailableTiers, getAllTiers, isTierAvailable, tierSpotsLeft } from '@/lib/utils/pricing';
+import { eventHasEnded } from '@/lib/utils/eventTime';
 import { SITE } from '@/lib/constants';
 import TicketScarcity from '@/components/public/TicketScarcity';
 import type { RotaractEvent } from '@/types';
@@ -34,7 +36,7 @@ export default function EventRegistration({
 }: EventRegistrationProps) {
   const [loading, setLoading] = useState(false);
   const [selectedTierId, setSelectedTierId] = useState<string | null>(null);
-  const isPast = new Date(event.date) < new Date();
+  const isPast = eventHasEnded(event);
   const now = new Date();
   const isPaid = (event.type === 'paid' || event.type === 'hybrid') && event.pricing;
   const spotsLeft = event.capacity ? Math.max(0, event.capacity - attendeeCount) : null;
@@ -211,14 +213,11 @@ export default function EventRegistration({
                     never shown for past events ── */}
               {!isPast && <TicketScarcity event={event} capacity={event.capacity} ticketsSold={attendeeCount} />}
 
-              {/* ── Current RSVP status ── */}
-              {currentRSVP && (
-                <div className="flex items-center gap-2 bg-gray-50 dark:bg-gray-800 rounded-lg px-3 py-2">
-                  <span className="text-sm text-gray-600 dark:text-gray-400">Your status:</span>
-                  <Badge variant={currentRSVP === 'going' ? 'green' : currentRSVP === 'maybe' ? 'gold' : 'gray'}>
-                    {currentRSVP === 'going' ? '✓ Going' : currentRSVP === 'maybe' ? 'Maybe' : 'Not going'}
-                  </Badge>
-                </div>
+              {/* A ticket is the answer on paid events; free ones show it in the control below. */}
+              {isPaid && currentRSVP && currentRSVP !== 'not_going' && (
+                <p className={`text-sm font-semibold ${alreadyGoing ? 'text-emerald-700 dark:text-emerald-400' : 'text-gray-900 dark:text-white'}`}>
+                  {alreadyGoing ? 'You have a ticket' : 'You said maybe'}
+                </p>
               )}
 
               {/* ── Actions ── */}
@@ -243,9 +242,9 @@ export default function EventRegistration({
                     {spotsLeft === 0
                       ? 'Sold Out'
                       : !selectedTierId
-                      ? (alreadyGoing ? '↑ Select a tier to buy more' : '↑ Select a tier above')
+                      ? (alreadyGoing ? 'Select a tier to buy more' : 'Select a tier above')
                       : alreadyGoing
-                      ? `+ Buy Another ${allTiers.find((t) => t.id === selectedTierId)?.label} Ticket`
+                      ? `Buy another ${allTiers.find((t) => t.id === selectedTierId)?.label} Ticket`
                       : `Buy ${allTiers.find((t) => t.id === selectedTierId)?.label} Ticket`}
                   </Button>
                   {!alreadyGoing && (
@@ -269,7 +268,7 @@ export default function EventRegistration({
                     {spotsLeft === 0
                       ? 'Sold Out'
                       : alreadyGoing
-                      ? '+ Buy Another Member Ticket'
+                      ? 'Buy another member ticket'
                       : 'Buy Member Ticket'}
                   </Button>
                   <div className="flex gap-2">
@@ -281,7 +280,7 @@ export default function EventRegistration({
                       disabled={spotsLeft === 0}
                       onClick={() => handleAction(() => onPurchaseTicket?.('guest') || Promise.resolve())}
                     >
-                      {alreadyGoing ? '+ Buy Guest Ticket' : 'Buy Guest Ticket'}
+                      {alreadyGoing ? 'Buy guest ticket' : 'Buy Guest Ticket'}
                     </Button>
                     {!alreadyGoing && (
                       <Button variant="ghost" size="sm" onClick={() => handleAction(() => onRSVP('maybe'))}>
@@ -303,7 +302,7 @@ export default function EventRegistration({
                       handleAction(() => onPurchaseTicket?.('member') || Promise.resolve());
                     }}
                   >
-                    {alreadyGoing ? '✓ Registered' : 'Get Free Ticket'}
+                    {alreadyGoing ? 'Registered' : 'Get Free Ticket'}
                   </Button>
                   {!alreadyGoing && (
                     <Button variant="ghost" onClick={() => handleAction(() => onRSVP('maybe'))}>
@@ -312,19 +311,14 @@ export default function EventRegistration({
                   )}
                 </div>
               ) : (
-                <div className="flex gap-2">
-                  <Button
-                    className="flex-1"
-                    variant={currentRSVP === 'going' ? 'secondary' : 'primary'}
-                    size="lg"
+                <div className="space-y-2">
+                  <p className="text-sm font-semibold text-gray-900 dark:text-white">Will you be there?</p>
+                  <RsvpControl
+                    value={currentRSVP}
+                    onChange={(status) => handleAction(() => onRSVP(status))}
+                    full={spotsLeft === 0}
                     loading={loading}
-                    onClick={() => handleAction(() => onRSVP(currentRSVP === 'going' ? 'not_going' : 'going'))}
-                  >
-                    {currentRSVP === 'going' ? '✓ Going' : "I'm Going"}
-                  </Button>
-                  <Button variant="ghost" onClick={() => handleAction(() => onRSVP('maybe'))}>
-                    Maybe
-                  </Button>
+                  />
                 </div>
               )}
 
@@ -381,7 +375,7 @@ export default function EventRegistration({
             <TicketScarcity event={event} capacity={event.capacity} ticketsSold={attendeeCount} variant="inline" urgentOnly className="mb-2" />
             {tierPricing && alreadyGoing ? (
               <Button className="w-full" variant="secondary" size="lg" disabled>
-                ✓ Ticket Purchased
+                You have a ticket
               </Button>
             ) : tierPricing && selectedTierId ? (
               <Button
@@ -400,7 +394,7 @@ export default function EventRegistration({
             ) : isPaid && event.pricing && event.pricing.memberPrice > 0 ? (
               alreadyGoing ? (
                 <Button className="w-full" variant="secondary" size="lg" disabled>
-                  ✓ Ticket Purchased
+                  You have a ticket
                 </Button>
               ) : (
                 <div className="flex gap-3">
@@ -429,23 +423,15 @@ export default function EventRegistration({
                   handleAction(() => onPurchaseTicket?.('member') || Promise.resolve());
                 }}
               >
-                {alreadyGoing ? '✓ Registered' : 'Get Free Ticket'}
+                {alreadyGoing ? 'Registered' : 'Get Free Ticket'}
               </Button>
             ) : (
-              <div className="flex gap-3">
-                <Button
-                  className="flex-1"
-                  variant={currentRSVP === 'going' ? 'secondary' : 'primary'}
-                  size="lg"
-                  loading={loading}
-                  onClick={() => handleAction(() => onRSVP(currentRSVP === 'going' ? 'not_going' : 'going'))}
-                >
-                  {currentRSVP === 'going' ? '✓ Going' : "I'm Going"}
-                </Button>
-                {currentRSVP !== 'going' && (
-                  <Button variant="ghost" size="lg" onClick={() => handleAction(() => onRSVP('maybe'))}>Maybe</Button>
-                )}
-              </div>
+              <RsvpControl
+                value={currentRSVP}
+                onChange={(status) => handleAction(() => onRSVP(status))}
+                full={spotsLeft === 0}
+                loading={loading}
+              />
             )}
           </div>
         </div>

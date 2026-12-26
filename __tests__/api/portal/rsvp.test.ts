@@ -22,10 +22,24 @@ const mockEventGet = jest.fn().mockResolvedValue({
 });
 const mockDoc = jest.fn().mockReturnValue({ set: mockSet, get: mockGet, id: 'test-rsvp-id' });
 const mockEventDoc = jest.fn().mockReturnValue({ get: mockEventGet });
+/** Who is already going, by collection, for the capacity count. */
+let mockGoing: Record<string, { quantity?: number }[]> = {};
+const mockUpdate = jest.fn();
 const mockCollection = jest.fn().mockImplementation((name: string) => {
   if (name === 'events') return { doc: mockEventDoc };
-  return { doc: mockDoc };
+  const query = {
+    where: () => query,
+    get: async () => ({ docs: (mockGoing[name] || []).map((d) => ({ data: () => d })) }),
+  };
+  return { doc: mockDoc, where: () => query };
 });
+const mockRunTransaction = jest.fn((fn: (txn: any) => unknown) =>
+  fn({
+    get: (ref: any) => ref.get(),
+    set: (_ref: any, ...args: any[]) => mockSet(...args),
+    update: (_ref: any, data: any) => mockUpdate(data),
+  }),
+);
 const mockVerify = jest.fn();
 const mockGetUser = jest.fn();
 const mockSendEmail = jest.fn().mockResolvedValue(undefined);
@@ -35,7 +49,10 @@ jest.mock('@/lib/firebase/admin', () => ({
     verifySessionCookie: (...args: any[]) => mockVerify(...args),
     getUser: (...args: any[]) => mockGetUser(...args),
   },
-  adminDb: { collection: (...args: any[]) => mockCollection(...args) },
+  adminDb: {
+    collection: (...args: any[]) => mockCollection(...args),
+    runTransaction: (fn: any) => mockRunTransaction(fn),
+  },
 }));
 
 jest.mock('@/lib/email/send', () => ({
@@ -55,7 +72,7 @@ jest.mock('next/headers', () => ({
 }));
 
 jest.mock('firebase-admin/firestore', () => ({
-  FieldValue: { serverTimestamp: () => 'SERVER_TIMESTAMP' },
+  FieldValue: { serverTimestamp: () => 'SERVER_TIMESTAMP', increment: (n: number) => ({ increment: n }) },
 }));
 
 import { POST } from '@/app/api/portal/events/rsvp/route';
@@ -76,6 +93,7 @@ function makeRequest(body: Record<string, any>) {
 describe('POST /api/portal/events/rsvp', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    mockGoing = {};
     mockVerify.mockResolvedValue({ uid: 'user-123' });
     mockGetUser.mockResolvedValue({ uid: 'user-123', email: 'member@example.com', displayName: 'Test Member' });
     mockCookies.mockResolvedValue({
@@ -195,6 +213,57 @@ describe('POST /api/portal/events/rsvp', () => {
 
     await new Promise(r => setImmediate(r));
     expect(mockSendEmail).not.toHaveBeenCalled();
+  });
+
+  describe('when the event has a limit', () => {
+    // attendeeCount is deliberately wrong: free guest sign-ups never update it.
+    const limited = { exists: true, data: () => ({ date: futureDate(), capacity: 4, attendeeCount: 1 }) };
+    const normal = mockEventGet.getMockImplementation();
+    beforeEach(() => { mockEventGet.mockResolvedValue(limited); });
+    afterEach(() => { mockEventGet.mockImplementation(normal!); });
+
+    it('refuses a new "going" once members and guests fill it', async () => {
+      mockGoing = { rsvps: [{}], guest_rsvps: [{ quantity: 2 }, {}] };
+      const res = await POST(makeRequest({ eventId: 'evt-1', status: 'going' }) as any);
+      expect(res.status).toBe(409);
+      expect(mockSet).not.toHaveBeenCalled();
+      expect(mockUpdate).not.toHaveBeenCalled();
+    });
+
+    it('accepts the last spot and counts it', async () => {
+      mockGoing = { rsvps: [{}], guest_rsvps: [{ quantity: 2 }] };
+      const res = await POST(makeRequest({ eventId: 'evt-1', status: 'going' }) as any);
+      expect(res.status).toBe(200);
+      expect(mockUpdate).toHaveBeenCalledWith({ attendeeCount: { increment: 1 } });
+    });
+
+    it('counts every ticket someone holds when they come back', async () => {
+      mockGoing = { rsvps: [{}, {}] };
+      mockGet.mockResolvedValueOnce({ exists: true, data: () => ({ status: 'maybe', quantity: 3 }) });
+      const res = await POST(makeRequest({ eventId: 'evt-1', status: 'going' }) as any);
+      expect(res.status).toBe(409);
+    });
+
+    it('frees every ticket someone holds when they drop out', async () => {
+      mockGet.mockResolvedValueOnce({ exists: true, data: () => ({ status: 'going', quantity: 3 }) });
+      const res = await POST(makeRequest({ eventId: 'evt-1', status: 'not_going' }) as any);
+      expect(res.status).toBe(200);
+      expect(mockUpdate).toHaveBeenCalledWith({ attendeeCount: { increment: -3 } });
+    });
+
+    it('counts a nonsense ticket number as one place', async () => {
+      mockGoing = { rsvps: [{ quantity: -50 }, {}, {}, {}] };
+      const res = await POST(makeRequest({ eventId: 'evt-1', status: 'going' }) as any);
+      expect(res.status).toBe(409);
+    });
+
+    it('lets someone already going keep their place', async () => {
+      mockGoing = { rsvps: [{}, {}, {}, {}] };
+      mockGet.mockResolvedValueOnce({ exists: true, data: () => ({ status: 'going' }) });
+      const res = await POST(makeRequest({ eventId: 'evt-1', status: 'going' }) as any);
+      expect(res.status).toBe(200);
+      expect(mockUpdate).not.toHaveBeenCalled();
+    });
   });
 
   it('still returns 200 even if email send throws', async () => {

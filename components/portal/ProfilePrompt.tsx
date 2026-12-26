@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { UserPen } from 'lucide-react';
 import { useAuth } from '@/lib/firebase/auth';
 import {
   missingProfileFields,
@@ -35,11 +34,8 @@ export default function ProfilePrompt() {
 
   return (
     <div className="mt-6 rounded-2xl bg-white p-5 dark:bg-gray-900">
-      <div className="flex items-start gap-3.5">
-        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold-200 text-gold-900 dark:bg-gold-900/40 dark:text-gold-200">
-          <UserPen className="h-4.5 w-4.5" aria-hidden="true" />
-        </span>
-        <div className="min-w-0">
+      <div>
+        <div>
           <h3 className="font-display font-bold text-gray-900 dark:text-white">
             Your profile is missing a few things
           </h3>

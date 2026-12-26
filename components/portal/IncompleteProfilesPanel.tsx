@@ -49,9 +49,9 @@ export default function IncompleteProfilesPanel() {
         their profile. Newest first, so the people closest to induction are at the top.
       </p>
 
-      <ul className="divide-y divide-gray-100 dark:divide-gray-800 rounded-2xl border border-gray-200 dark:border-gray-800">
+      <ul className="p-card py-2">
         {chaseable.map(({ member, missing }) => (
-          <li key={member.id} className="flex items-start gap-3 p-3.5">
+          <li key={member.id} className="flex items-start gap-3 px-5 py-3">
             <Avatar src={member.photoURL} alt={member.displayName} size="sm" />
             <div className="min-w-0 flex-1">
               <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-gray-900 dark:text-white">

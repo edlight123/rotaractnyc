@@ -1,11 +1,14 @@
 'use client';
 
+import PortalSection from '@/components/portal/PortalSection';
+import StatCard from '@/components/ui/StatCard';
+import NoAccess from '@/components/portal/NoAccess';
+import PageHeader from '@/components/portal/PageHeader';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/lib/firebase/auth';
 import { apiGet } from '@/hooks/useFirestore';
 import { useToast } from '@/components/ui/Toast';
 import Spinner from '@/components/ui/Spinner';
-import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import MiniLineChart from '@/components/portal/analytics/MiniLineChart';
 import MiniBarChart from '@/components/portal/analytics/MiniBarChart';
@@ -56,53 +59,8 @@ const ADMIN_ROLES = ['board', 'president', 'treasurer'];
 
 // ─── Icons (Heroicons outline) ─────────────────────────────────────────────
 
-function UsersIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-6 w-6">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
-    </svg>
-  );
-}
-
-function CurrencyIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-6 w-6">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-    </svg>
-  );
-}
-
-function CalendarIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-6 w-6">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 9v9.75" />
-    </svg>
-  );
-}
-
-function ClockIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-6 w-6">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-    </svg>
-  );
-}
-
-function RefreshIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="h-4 w-4">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182M2.985 14.652" />
-    </svg>
-  );
-}
-
 // ─── Helpers ───────────────────────────────────────────────────────────────
 
-function collectionRateColor(rate: number): 'green' | 'gold' | 'red' {
-  if (rate >= 80) return 'green';
-  if (rate >= 50) return 'gold';
-  return 'red';
-}
 
 // ─── Skeleton Components ──────────────────────────────────────────────────
 
@@ -219,19 +177,12 @@ export default function AnalyticsDashboard() {
   }
 
   if (!ADMIN_ROLES.includes(member.role)) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] gap-4">
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Access Restricted</h2>
-        <p className="text-gray-600 dark:text-gray-400">
-          Only board members, the president, and the treasurer can view analytics.
-        </p>
-      </div>
-    );
+    return <NoAccess message="Analytics are open to the board." />;
   }
 
   if (!data) {
     return (
-      <div className="space-y-6 p-4 md:p-6">
+      <div className="max-w-5xl mx-auto space-y-6">
         <KpiSkeleton />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <ChartSkeleton />
@@ -245,113 +196,75 @@ export default function AnalyticsDashboard() {
 
   const { overview, dues, events, serviceHours, engagement, membershipTrend, duesOverTime } = data;
 
-  const growthIsPositive = overview.memberGrowthPercent >= 0;
   const topContributors = serviceHours.topContributors.slice(0, 5);
   const maxContributorHours = topContributors.length > 0 ? Math.max(...topContributors.map((c) => c.hours)) : 1;
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white font-display">
-            Analytics Dashboard
-          </h1>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-            Club performance at a glance
-          </p>
-        </div>
-        <Button variant="secondary" size="sm" onClick={handleRefresh} loading={refreshing}>
-          <RefreshIcon />
-          Refresh
-        </Button>
-      </div>
+    <div className="max-w-5xl mx-auto space-y-6 page-enter">
+      <PageHeader
+        title="Analytics"
+        subtitle="How the club is doing this year."
+        actions={
+          <Button variant="secondary" onClick={handleRefresh} loading={refreshing}>Refresh</Button>
+        }
+      />
+
 
       {/* Section 1: KPI Cards */}
       <section aria-label="Key performance indicators">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Total Members */}
-          <KpiCard
-            icon={<UsersIcon />}
-            label="Total Members"
+          <StatCard
+            label="Members"
             value={overview.totalMembers}
-            footer={
-              <span className="flex items-center gap-1.5 text-xs">
-                <Badge variant={growthIsPositive ? 'green' : 'red'}>
-                  {growthIsPositive ? '↑' : '↓'} {Math.abs(overview.memberGrowthPercent).toFixed(1)}%
-                </Badge>
-                <span className="text-gray-600 dark:text-gray-400">vs last month</span>
-              </span>
-            }
+            trend={{ value: Number(overview.memberGrowthPercent.toFixed(1)), label: 'since last month' }}
           />
-
-          {/* Dues Collection Rate */}
-          <KpiCard
-            icon={<CurrencyIcon />}
-            label="Dues Collection"
+          <StatCard
+            label="Dues collected"
             value={`${dues.collectionRate.toFixed(0)}%`}
-            footer={
-              <Badge variant={collectionRateColor(dues.collectionRate)}>
-                {dues.totalPaid} paid / {dues.totalPaid + dues.totalUnpaid} total
-              </Badge>
-            }
+            note={`${dues.totalPaid} of ${dues.totalPaid + dues.totalUnpaid} members`}
           />
-
-          {/* Avg Event Attendance */}
-          <KpiCard
-            icon={<CalendarIcon />}
-            label="Avg Event Attendance"
+          <StatCard
+            label="Average attendance"
             value={events.avgAttendance}
-            footer={
-              <span className="text-xs text-gray-600 dark:text-gray-400">
-                {events.totalEventsThisYear} events this year
-              </span>
-            }
+            note={`${events.totalEventsThisYear} events this year`}
           />
-
-          {/* Service Hours */}
-          <KpiCard
-            icon={<ClockIcon />}
-            label="Service Hours"
+          <StatCard
+            label="Service hours"
             value={serviceHours.totalApprovedHours.toLocaleString()}
-            footer={
-              <span className="text-xs text-gray-600 dark:text-gray-400">
-                {serviceHours.avgHoursPerMember.toFixed(1)} avg per member
-              </span>
-            }
+            note={`${serviceHours.avgHoursPerMember.toFixed(1)} per member on average`}
           />
         </div>
       </section>
 
       {/* Section 2: Membership Growth */}
       <section aria-label="Membership growth chart">
-        <SectionCard title="Membership Growth" subtitle="Last 12 months">
+        <PortalSection title="Membership" description="Last 12 months">
           <MiniLineChart
             data={membershipTrend.map((d) => ({ label: d.month, value: d.count }))}
             color="#9B1B30"
             height={240}
           />
-        </SectionCard>
+        </PortalSection>
       </section>
 
       {/* Section 3: Dues Overview */}
       <section aria-label="Dues overview chart">
-        <SectionCard title="Dues Overview" subtitle="Paid vs total by cycle">
+        <PortalSection title="Dues" description="Members who paid, by Rotary year">
           <MiniBarChart
             data={duesOverTime.map((d) => ({
               label: d.cycle,
               value: d.paid,
               max: d.total,
-              color: '#10b981',
+              color: '#9B1B30',
             }))}
           />
-        </SectionCard>
+        </PortalSection>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Section 4: Top Service Contributors */}
         <section aria-label="Top service contributors">
-          <SectionCard title="Top Service Contributors" subtitle="Hours logged (top 5)">
+          <PortalSection title="Most service hours" description="The five members with the most hours">
             {topContributors.length === 0 ? (
               <p className="text-sm text-gray-600 dark:text-gray-400 py-4">No contributors yet</p>
             ) : (
@@ -381,77 +294,32 @@ export default function AnalyticsDashboard() {
                 ))}
               </div>
             )}
-          </SectionCard>
+          </PortalSection>
         </section>
 
         {/* Section 5: Engagement Metrics */}
         <section aria-label="Engagement metrics">
-          <SectionCard title="Engagement Metrics" subtitle="Completion & check-in rates">
+          <PortalSection title="Engagement" description="Share of members, and of people checked in at events">
             <div className="grid grid-cols-3 gap-4 py-4">
               <ProgressRing
                 value={engagement.profileCompletionRate}
-                label="Profile Completion"
+                label="Profile finished"
                 color="#9B1B30"
               />
               <ProgressRing
                 value={engagement.onboardingCompletionRate}
-                label="Onboarding Completion"
-                color="#EBC85B"
+                label="Tour finished"
+                color="#9B1B30"
               />
               <ProgressRing
                 value={events.checkInRate}
-                label="Event Check-In"
-                color="#005dAA"
+                label="Checked in"
+                color="#9B1B30"
               />
             </div>
-          </SectionCard>
+          </PortalSection>
         </section>
       </div>
-    </div>
-  );
-}
-
-// ─── Sub-components ───────────────────────────────────────────────────────
-
-function KpiCard({
-  icon,
-  label,
-  value,
-  footer,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string | number;
-  footer?: React.ReactNode;
-}) {
-  return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl p-5 flex flex-col gap-2">
-      <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-        {icon}
-        <span className="text-xs font-medium ">{label}</span>
-      </div>
-      <p className="text-3xl font-bold text-gray-900 dark:text-white font-display">{value}</p>
-      {footer && <div>{footer}</div>}
-    </div>
-  );
-}
-
-function SectionCard({
-  title,
-  subtitle,
-  children,
-}: {
-  title: string;
-  subtitle?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl p-6 ">
-      <div className="mb-4">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-white">{title}</h2>
-        {subtitle && <p className="text-sm text-gray-600 dark:text-gray-400">{subtitle}</p>}
-      </div>
-      {children}
     </div>
   );
 }

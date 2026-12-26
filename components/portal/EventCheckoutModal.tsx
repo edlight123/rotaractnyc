@@ -200,7 +200,7 @@ export default function EventCheckoutModal({
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 disabled={quantity <= 1}
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg border border-gray-300 dark:border-gray-600 flex items-center justify-center text-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center text-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition"
               >
                 −
               </button>
@@ -209,7 +209,7 @@ export default function EventCheckoutModal({
                 type="button"
                 onClick={() => setQuantity((q) => Math.min(10, q + 1))}
                 disabled={quantity >= 10}
-                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg border border-gray-300 dark:border-gray-600 flex items-center justify-center text-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition"
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-lg flex items-center justify-center text-lg text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-40 transition"
               >
                 +
               </button>
@@ -264,7 +264,7 @@ export default function EventCheckoutModal({
 
         {/* Offline payment instructions */}
         {selectedMethod && selectedMethod !== 'stripe' && !showingPaymentForm && (
-          <Card padding="md" className="bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-800">
+          <Card padding="md" className="bg-amber-50 dark:bg-amber-900/20">
             {selectedMethod === 'zelle' && (
               <div className="space-y-2 text-sm">
                 <div className="font-semibold text-gray-900 dark:text-white">Zelle Transfer</div>

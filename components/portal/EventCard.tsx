@@ -8,15 +8,13 @@ import {
   Users,
   Repeat,
   Check,
-  HelpCircle,
-  X,
-  ArrowRight,
-  User,
-  UserPlus,
+  Ticket,
 } from 'lucide-react';
 import { coverImage } from '@/lib/media/covers';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
+import RsvpControl from '@/components/portal/RsvpControl';
+import { cn } from '@/lib/utils/cn';
 import { formatCurrency, toPlainText } from '@/lib/utils/format';
 import type { RotaractEvent, RSVPStatus, EventType } from '@/types';
 
@@ -28,32 +26,11 @@ const typeBadge: Record<EventType, 'green' | 'gold' | 'azure' | 'cranberry'> = {
   hybrid: 'cranberry',
 };
 
-/* RSVP status pill — lucide icon + label + colour. */
-const rsvpDisplay: Record<
-  RSVPStatus,
-  { label: string; color: string; Icon: typeof Check }
-> = {
-  going: {
-    label: 'Going',
-    color: 'text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-900/30',
-    Icon: Check,
-  },
-  maybe: {
-    label: 'Maybe',
-    color: 'text-amber-600 bg-amber-50 dark:text-amber-400 dark:bg-amber-900/30',
-    Icon: HelpCircle,
-  },
-  not_going: {
-    label: 'Not going',
-    color: 'text-gray-600 bg-gray-100 dark:text-gray-400 dark:bg-gray-800',
-    Icon: X,
-  },
-};
-
+/** Date-only values are calendar days, not midnight UTC (which is the evening before in New York). */
 function formatEventDay(d: string) {
-  const date = new Date(d);
+  const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d}T12:00:00` : d);
   return {
-    month: date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
+    month: date.toLocaleDateString('en-US', { month: 'short' }),
     day: date.getDate(),
     weekday: date.toLocaleDateString('en-US', { weekday: 'short' }),
   };
@@ -80,8 +57,6 @@ export interface EventCardProps {
   variant?: 'grid' | 'list';
   /** The current viewer's RSVP status for this event, if any. */
   myRsvp?: RSVPStatus;
-  /** True when the viewer holds a confirmed/paid ticket that can't be self-cancelled. */
-  ticketLocked?: boolean;
   /** This event's RSVP/purchase action is in flight. */
   loading?: boolean;
   /** Any RSVP action across the list is in flight (disables secondary buttons). */
@@ -105,7 +80,6 @@ export default function EventCard({
   event,
   variant = 'list',
   myRsvp,
-  ticketLocked = false,
   loading = false,
   anyLoading = false,
   isPast = false,
@@ -164,185 +138,99 @@ export default function EventCard({
     </div>
   );
 
-  /* ── Pricing summary ─────────────────────────────────────────────────── */
-  const pricingBlock =
-    paid && event.pricing ? (
-      event.pricing.tiers?.length ? (
-        <div className="flex flex-wrap items-center gap-2">
-          {[...event.pricing.tiers]
-            .sort((a, b) => a.sortOrder - b.sortOrder)
-            .map((tier) => {
-              const expired = tier.deadline && new Date(tier.deadline) < now;
-              const soldOut = tier.capacity != null && (tier.soldCount ?? 0) >= tier.capacity;
-              return (
-                <span
-                  key={tier.id}
-                  className={`inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-lg text-sm font-semibold ${
-                    expired || soldOut
-                      ? 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 line-through'
-                      : 'bg-cranberry-50 dark:bg-cranberry-900/30 text-cranberry-700 dark:text-cranberry-300'
-                  }`}
-                >
-                  {tier.memberPrice === 0 ? 'Free' : formatCurrency(tier.memberPrice)}
-                  <span className="text-xs font-semibold opacity-70">{tier.label}</span>
-                </span>
-              );
-            })}
-        </div>
-      ) : (
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 bg-cranberry-50 dark:bg-cranberry-900/30 text-cranberry-700 dark:text-cranberry-300 pl-1.5 pr-2.5 py-1 rounded-lg">
-            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-cranberry-100 dark:bg-cranberry-800/50">
-              <User className="w-3 h-3 text-cranberry-600 dark:text-cranberry-300" />
-            </span>
-            <span className="text-sm font-bold">
-              {event.pricing.memberPrice === 0 ? 'Free' : formatCurrency(event.pricing.memberPrice)}
-            </span>
-            <span className="text-xs font-semibold text-cranberry-500 dark:text-cranberry-400">
-              Member
-            </span>
-          </div>
-          <div className="inline-flex items-center gap-1.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 pl-1.5 pr-2.5 py-1 rounded-lg">
-            <span className="flex items-center justify-center w-5 h-5 rounded-full bg-gray-200 dark:bg-gray-700">
-              <UserPlus className="w-3 h-3 text-gray-600 dark:text-gray-400" />
-            </span>
-            <span className="text-sm font-bold">{formatCurrency(event.pricing.guestPrice)}</span>
-            <span className="text-xs font-semibold">Guest</span>
-          </div>
-          {hasEarlyBird && event.pricing.earlyBirdPrice != null && (
-            <span className="inline-flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded-lg">
-              Early bird {formatCurrency(event.pricing.earlyBirdPrice)}
-            </span>
-          )}
-        </div>
-      )
-    ) : (
-      <span className="inline-flex items-center gap-1.5 text-sm text-emerald-700 dark:text-emerald-400 font-semibold">
-        <Check className="w-4 h-4" />
-        Free event
-      </span>
-    );
+  /* ── Price, in words ─────────────────────────────────────────────────── */
+  const pricing = paid ? event.pricing : null;
+  const price = (cents: number) => (cents === 0 ? 'Free' : formatCurrency(cents));
+  const tiers = pricing?.tiers ?? [];
+  const lowestTier = tiers.length ? Math.min(...tiers.map((t) => t.memberPrice)) : 0;
+  const priceLabel = !pricing
+    ? 'Free'
+    : tiers.length
+      ? `From ${price(lowestTier)}`
+      : `${price(hasEarlyBird ? pricing.earlyBirdPrice! : pricing.memberPrice)} for members, ${price(pricing.guestPrice)} for guests`;
 
-  /* ── Action buttons (z-20, above the stretched link) ─────────────────── */
-  let actions: React.ReactNode;
+  /* ── Answer row (z-20, above the stretched link) ─────────────────────── */
+  const going = myRsvp === 'going';
+  const full = spots === 0;
+  const cancelled = event.status === 'cancelled';
+  const statusText = pricing
+    ? going
+      ? 'You have a ticket'
+      : full
+        ? 'Sold out'
+        : myRsvp === 'maybe'
+          ? 'You said maybe'
+          : 'You need a ticket for this one'
+    : going
+      ? "You're going"
+      : myRsvp === 'maybe'
+        ? 'You said maybe'
+        : myRsvp === 'not_going'
+          ? "You can't make it"
+          : full
+            ? 'This event is full'
+            : 'Will you be there?';
+
+  let answer: React.ReactNode = null;
   if (isPast) {
-    actions = (
-      <span className="inline-flex items-center gap-1 text-sm font-medium text-cranberry dark:text-cranberry-400">
-        View recap
-        <ArrowRight className="w-4 h-4" />
-      </span>
+    answer = (
+      <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand">View recap</span>
     );
-  } else if (paid && event.pricing && event.pricing.memberPrice > 0) {
-    actions = (
-      <div className="relative z-20 flex gap-2 w-full sm:w-auto">
-        <Button
-          size="sm"
-          variant={myRsvp === 'going' ? 'secondary' : 'gold'}
-          loading={loading}
-          onClick={() => {
-            if (myRsvp === 'going') {
-              if (ticketLocked) {
-                onPurchase?.('member');
-                return;
-              }
-              onRSVP?.('not_going');
-            } else {
-              onPurchase?.('member');
-            }
-          }}
-          className="flex-1 sm:flex-initial"
-        >
-          {myRsvp === 'going' ? (
-            ticketLocked ? (
-              'Buy another ticket'
-            ) : (
-              <>
-                <Check className="w-4 h-4 mr-1.5 inline" />
-                Ticket purchased
-              </>
-            )
-          ) : (
-            `Buy ticket, ${formatCurrency(event.pricing.memberPrice)}`
+  } else if (!cancelled) {
+    answer = (
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p
+          className={cn(
+            'inline-flex items-center gap-1.5 text-sm font-semibold',
+            going ? 'text-emerald-700 dark:text-emerald-400' : 'text-gray-900 dark:text-white',
           )}
-        </Button>
-        {myRsvp !== 'going' && (
-          <Button
-            size="sm"
-            variant={myRsvp === 'maybe' ? 'secondary' : 'ghost'}
+        >
+          {going && <Check aria-hidden="true" className="h-4 w-4" />}
+          {statusText}
+        </p>
+        {!pricing ? (
+          <RsvpControl
+            value={myRsvp}
+            onChange={(status) => onRSVP?.(status)}
+            full={full}
+            loading={loading}
             disabled={anyLoading}
-            onClick={() => onRSVP?.(myRsvp === 'maybe' ? 'not_going' : 'maybe')}
-          >
-            Maybe
-          </Button>
+            className="relative z-20 w-full sm:w-auto"
+          />
+        ) : (
+          <div className="relative z-20 flex w-full gap-2 sm:w-auto">
+            {!going && !full && (
+              <Button
+                size="sm"
+                variant="ghost"
+                aria-pressed={myRsvp === 'maybe'}
+                disabled={anyLoading}
+                onClick={() => onRSVP?.(myRsvp === 'maybe' ? 'not_going' : 'maybe')}
+              >
+                {myRsvp === 'maybe' ? 'Clear maybe' : 'Maybe'}
+              </Button>
+            )}
+            {tiers.length > 0 ? (
+              <Link
+                href={href}
+                className="inline-flex min-h-[40px] flex-1 items-center justify-center rounded-xl bg-cranberry px-4 text-sm font-semibold text-white transition-colors hover:bg-cranberry-800 sm:flex-initial"
+              >
+                {going || full ? 'View event' : 'Choose a ticket'}
+              </Link>
+            ) : going && pricing.memberPrice === 0 ? null : (
+              <Button
+                size="sm"
+                variant={going ? 'secondary' : 'primary'}
+                loading={loading}
+                disabled={anyLoading || full}
+                onClick={() => onPurchase?.('member')}
+                className="flex-1 sm:flex-initial"
+              >
+                {going ? 'Buy another ticket' : pricing.memberPrice === 0 ? 'Get free ticket' : 'Buy ticket'}
+              </Button>
+            )}
+          </div>
         )}
-      </div>
-    );
-  } else if (paid && event.pricing && event.pricing.memberPrice === 0) {
-    actions = (
-      <div className="relative z-20 flex gap-2 w-full sm:w-auto">
-        <Button
-          size="sm"
-          variant={myRsvp === 'going' ? 'secondary' : 'primary'}
-          loading={loading}
-          disabled={myRsvp === 'going' && ticketLocked}
-          onClick={() => {
-            if (myRsvp === 'going') {
-              if (ticketLocked) return;
-              onRSVP?.('not_going');
-            } else {
-              onPurchase?.('member');
-            }
-          }}
-          className="flex-1 sm:flex-initial"
-        >
-          {myRsvp === 'going' ? (
-            <>
-              <Check className="w-4 h-4 mr-1.5 inline" />
-              Registered
-            </>
-          ) : (
-            'Get free ticket'
-          )}
-        </Button>
-        {myRsvp !== 'going' && (
-          <Button
-            size="sm"
-            variant={myRsvp === 'maybe' ? 'secondary' : 'ghost'}
-            disabled={anyLoading}
-            onClick={() => onRSVP?.(myRsvp === 'maybe' ? 'not_going' : 'maybe')}
-          >
-            Maybe
-          </Button>
-        )}
-      </div>
-    );
-  } else {
-    actions = (
-      <div className="relative z-20 flex gap-2 w-full sm:w-auto">
-        <Button
-          size="sm"
-          variant={myRsvp === 'going' ? 'secondary' : 'primary'}
-          loading={loading}
-          onClick={() => onRSVP?.(myRsvp === 'going' ? 'not_going' : 'going')}
-          className="flex-1 sm:flex-initial"
-        >
-          {myRsvp === 'going' ? (
-            <>
-              <Check className="w-4 h-4 mr-1.5 inline" />
-              Going
-            </>
-          ) : (
-            "I'm going"
-          )}
-        </Button>
-        <Button
-          size="sm"
-          variant={myRsvp === 'maybe' ? 'secondary' : 'ghost'}
-          disabled={anyLoading}
-          onClick={() => onRSVP?.(myRsvp === 'maybe' ? 'not_going' : 'maybe')}
-        >
-          Maybe
-        </Button>
       </div>
     );
   }
@@ -356,32 +244,11 @@ export default function EventCard({
           <h3 className="text-xl font-display font-bold text-gray-900 dark:text-white group-hover:text-cranberry dark:group-hover:text-cranberry-400 transition-colors">
             {event.title}
           </h3>
-          <Badge variant={typeBadge[event.type]} className="capitalize">{event.type}</Badge>
-          {event.isRecurring && !event.recurrenceParentId && (
-            <Badge variant="azure">
-              <Repeat className="w-3 h-3 mr-1 inline" />
-              Recurring
-            </Badge>
-          )}
-          {event.recurrenceParentId && (
-            <Badge variant="azure">
-              <Repeat className="w-3 h-3 mr-1 inline" />
-              Series #{(event.occurrenceIndex ?? 0) + 1}
-            </Badge>
+          {(event.type === 'service' || event.type === 'hybrid') && (
+            <Badge variant={typeBadge[event.type]} className="capitalize">{event.type}</Badge>
           )}
           {event.status === 'draft' && <Badge variant="gray">Draft</Badge>}
           {event.status === 'cancelled' && <Badge variant="red">Cancelled</Badge>}
-          {myRsvp && rsvpDisplay[myRsvp] && (
-            <span
-              className={`inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300`}
-            >
-              {(() => {
-                const Icon = rsvpDisplay[myRsvp].Icon;
-                return <Icon className="w-3 h-3" />;
-              })()}
-              {rsvpDisplay[myRsvp].label}
-            </span>
-          )}
         </div>
 
         {/* Description */}
@@ -393,7 +260,7 @@ export default function EventCard({
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1 mt-3 text-sm text-gray-600 dark:text-gray-400">
           <span className="inline-flex items-center gap-1.5">
             <Clock className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-            {event.time}
+            {d.weekday}, {d.month} {d.day}, {event.time}
             {event.endTime ? ` – ${event.endTime}` : ''}
           </span>
           {event.location && (
@@ -409,9 +276,13 @@ export default function EventCard({
               }`}
             >
               <Users className="w-4 h-4" />
-              {spots === 0 ? 'Sold out' : `${spots} spot${spots !== 1 ? 's' : ''} left`}
+              {spots === 0 ? (pricing ? 'Sold out' : 'Full') : `${spots} spot${spots !== 1 ? 's' : ''} left`}
             </span>
           )}
+          <span className="inline-flex items-center gap-1.5">
+            <Ticket aria-hidden="true" className="w-4 h-4" />
+            {priceLabel}
+          </span>
           {recurLabel && (
             <span className="inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-400">
               <Repeat className="w-4 h-4" />
@@ -421,11 +292,7 @@ export default function EventCard({
         </div>
       </div>
 
-      {/* Pricing + actions */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-1">
-        {pricingBlock}
-        {actions}
-      </div>
+      {answer}
     </div>
   );
 

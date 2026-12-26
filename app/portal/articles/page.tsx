@@ -1,5 +1,7 @@
 'use client';
 
+import Tabs from '@/components/ui/Tabs';
+import PageHeader from '@/components/portal/PageHeader';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/firebase/auth';
@@ -69,47 +71,35 @@ export default function PortalArticlesPage() {
   return (
     <>
     <div className="max-w-5xl mx-auto space-y-8 page-enter">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Articles</h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">Read stories and updates from our community.</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <SearchInput value={search} onChange={setSearch} placeholder="Search articles..." className="sm:max-w-xs" />
-          {canCreate && (
-            <Button size="sm" onClick={() => router.push('/portal/articles/new')}>
-              <svg aria-hidden="true" className="w-4 h-4 -ml-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-              </svg>
-              New Article
-            </Button>
-          )}
-        </div>
+      <PageHeader
+        title="Articles"
+        subtitle="Stories and updates from the club."
+        actions={
+          canCreate ? <Button onClick={() => router.push('/portal/articles/new')}>Write an article</Button> : undefined
+        }
+      />
+
+
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        {canManage ? (
+          <Tabs
+            tabs={[
+              { id: 'all', label: 'All' },
+              { id: 'published', label: 'Published' },
+              { id: 'drafts', label: 'Drafts' },
+            ]}
+            activeTab={filter}
+            onChange={(id) => setFilter(id as typeof filter)}
+          />
+        ) : (
+          <span />
+        )}
+        <SearchInput value={search} onChange={setSearch} placeholder="Search articles" className="w-full sm:w-72" />
       </div>
 
-      {/* Filters (board only) */}
-      {canManage && (
-        <div className="flex gap-2">
-          {(['all', 'published', 'drafts'] as const).map((f) => (
-            <button
-              key={f}
-              onClick={() => setFilter(f)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium capitalize transition-colors ${
-                filter === f
-                  ? 'bg-cranberry text-white'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
-              }`}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
-      )}
 
       {articles.length === 0 ? (
         <EmptyState
-          icon={<svg aria-hidden="true" className="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" /></svg>}
           title="No articles yet"
           description={canManage ? 'Create your first article to share with the community.' : 'Articles and stories will appear here once published.'}
         />

@@ -259,7 +259,7 @@ export default function DonateForm({
   if (verified === true) {
     return (
       <Wrapper compact={compact || bare}>
-        <div className="rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/60 dark:bg-emerald-950/30 p-10 text-center">
+        <div className="rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/30 p-10 text-center">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
             <CheckCircleIcon className="h-7 w-7" />
           </div>
@@ -277,7 +277,7 @@ export default function DonateForm({
   if (verified === false) {
     return (
       <Wrapper compact={compact || bare}>
-        <div className="rounded-2xl border border-red-200 dark:border-red-900/60 bg-red-50/70 dark:bg-red-950/30 p-8 text-center">
+        <div className="rounded-2xl bg-red-50/70 dark:bg-red-950/30 p-8 text-center">
           <AlertCircleIcon className="mx-auto h-6 w-6 text-red-600 dark:text-red-300" />
           <p className="mt-3 text-sm text-red-800 dark:text-red-200">
             We could not verify your donation. Please contact us if you believe this is an error.
@@ -325,7 +325,7 @@ export default function DonateForm({
   return (
     <Wrapper compact={compact || bare}>
       {cancelled && (
-        <div className="mb-6 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 flex items-start gap-2">
+        <div className="mb-6 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 flex items-start gap-2">
           <AlertCircleIcon className="h-4 w-4 mt-0.5 flex-none" />
           <span>Your last checkout was cancelled. No payment was taken. You can try again.</span>
         </div>

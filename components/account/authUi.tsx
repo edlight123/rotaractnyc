@@ -66,10 +66,10 @@ export function Alert({
 }) {
   const styles =
     kind === 'error'
-      ? 'bg-red-50 dark:bg-red-900/10 border-red-200 dark:border-red-800 text-red-700 dark:text-red-400'
-      : 'bg-green-50 dark:bg-green-900/10 border-green-200 dark:border-green-800 text-green-700 dark:text-green-400';
+      ? 'bg-red-50 dark:bg-red-900/10 text-red-700 dark:text-red-400'
+      : 'bg-green-50 dark:bg-green-900/10 text-green-700 dark:text-green-400';
   return (
-    <div className={`mb-4 p-3 rounded-xl border text-sm ${styles}`} role="alert">
+    <div className={`mb-4 p-3 rounded-xl text-sm ${styles}`} role="alert">
       {children}
     </div>
   );

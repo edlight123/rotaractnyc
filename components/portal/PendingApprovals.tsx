@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { UserRoundCheck, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import Avatar from '@/components/ui/Avatar';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
@@ -53,10 +53,7 @@ export default function PendingApprovals({
       aria-label="Pending member approvals"
       className="rounded-2xl bg-white dark:bg-gray-900 overflow-hidden"
     >
-      <div className="flex items-center gap-3 px-5 py-4 border-b border-gold-200/70 dark:border-gold-900/30">
-        <div className="shrink-0 w-9 h-9 rounded-xl bg-white/70 dark:bg-gray-900/40 flex items-center justify-center text-gold-700 dark:text-gold-400">
-          <UserRoundCheck className="w-5 h-5" />
-        </div>
+      <div className="flex items-center gap-3 px-5 py-4 pb-2">
         <div className="min-w-0">
           <h2 className="font-display font-bold text-gray-900 dark:text-white leading-tight">
             Pending Approvals
@@ -70,7 +67,7 @@ export default function PendingApprovals({
         </div>
       </div>
 
-      <ul className="divide-y divide-gold-200/50 dark:divide-gold-900/20">
+      <ul>
         {shown.map((m) => {
           const isDup = duplicateEmails?.has((m.email || '').toLowerCase());
           const name =
@@ -119,7 +116,7 @@ export default function PendingApprovals({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="w-full flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-gold-800 dark:text-gold-300 hover:bg-gold-100/60 dark:hover:bg-gold-900/20 transition-colors border-t border-gold-200/50 dark:border-gold-900/20"
+          className="w-full flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
         >
           {expanded ? 'Show fewer' : `Show all ${members.length}`}
           <ChevronDown className={cn('w-4 h-4 transition-transform', expanded && 'rotate-180')} />

@@ -1,13 +1,16 @@
 'use client';
 
+import Button from '@/components/ui/Button';
+import StatCard from '@/components/ui/StatCard';
+import NoAccess from '@/components/portal/NoAccess';
+import PageHeader from '@/components/portal/PageHeader';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useAuth } from '@/lib/firebase/auth';
 import { apiGet } from '@/hooks/useFirestore';
 import { useToast } from '@/components/ui/Toast';
 import Spinner from '@/components/ui/Spinner';
 import EmptyState from '@/components/ui/EmptyState';
-import { formatCurrency } from '@/lib/utils/format';
+import { formatCurrency, formatDate } from '@/lib/utils/format';
 
 /**
  * Donors CRM — board, president, treasurer.
@@ -36,11 +39,9 @@ interface DonorsSummary {
 
 const ALLOWED_ROLES = ['board', 'president', 'treasurer'];
 
-function formatDate(iso: string): string {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return '—';
-  return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+function giftDate(iso: string): string {
+  if (!iso || isNaN(new Date(iso).getTime())) return 'No date';
+  return formatDate(iso, { month: 'short' });
 }
 
 function exportCsv(rows: DonorRow[]) {
@@ -104,17 +105,7 @@ export default function DonorsPage() {
   }
 
   if (forbidden) {
-    return (
-      <div className="max-w-lg mx-auto py-20 text-center">
-        <div className="w-16 h-16 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
-          <svg aria-hidden="true" className="w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-        <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2">Access Restricted</h2>
-        <p className="text-gray-600 dark:text-gray-400">Donor records are visible to board members, the president, and the treasurer only.</p>
-      </div>
-    );
+    return <NoAccess message="Donor records are open to the board." />;
   }
 
   const q = search.trim().toLowerCase();
@@ -124,47 +115,23 @@ export default function DonorsPage() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 page-enter">
-      {/* Header */}
-      <div className="flex items-start justify-between gap-4 flex-wrap">
-        <div>
-          <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400 mb-1">
-            <Link href="/portal/finance" className="hover:text-cranberry">Finance</Link>
-            <span>/</span>
-            <span>Donors</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Donors</h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1 text-sm">
-            Everyone who has donated to Rotaract NYC, aggregated by email.
-          </p>
-        </div>
-        {donors.length > 0 && (
-          <button
-            onClick={() => exportCsv(filtered)}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-cranberry/80 border border-cranberry/30 rounded-xl px-3 py-2"
-          >
-            <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M4 6h16M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            Export CSV
-          </button>
-        )}
-      </div>
+      <PageHeader
+        title="Donors"
+        subtitle="Everyone who has given to the club, grouped by email."
+        actions={
+          donors.length > 0 ? (
+            <Button variant="secondary" onClick={() => exportCsv(filtered)}>Export CSV</Button>
+          ) : undefined
+        }
+      />
+
 
       {/* Summary cards */}
       {summary && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="p-card p-5">
-            <p className="text-xs text-gray-600 dark:text-gray-400 font-medium ">Total Raised</p>
-            <p className="mt-1 text-2xl font-display font-bold text-brand">{formatCurrency(summary.totalRaisedCents)}</p>
-          </div>
-          <div className="p-card p-5">
-            <p className="text-xs text-gray-600 dark:text-gray-400 font-medium ">Donors</p>
-            <p className="mt-1 text-2xl font-display font-bold text-gray-900 dark:text-white">{summary.donorCount}</p>
-          </div>
-          <div className="p-card p-5">
-            <p className="text-xs text-gray-600 dark:text-gray-400 font-medium ">Donations</p>
-            <p className="mt-1 text-2xl font-display font-bold text-gray-900 dark:text-white">{summary.totalDonationCount}</p>
-          </div>
+          <StatCard label="Raised" value={formatCurrency(summary.totalRaisedCents)} />
+          <StatCard label="Donors" value={summary.donorCount} />
+          <StatCard label="Gifts" value={summary.totalDonationCount} />
         </div>
       )}
 
@@ -173,10 +140,11 @@ export default function DonorsPage() {
         <div>
           <input
             type="search"
-            placeholder="Search by name or email…"
+            aria-label="Search donors"
+            placeholder="Search by name or email"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full sm:max-w-sm text-sm px-4 py-2 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-cranberry/40"
+            className="w-full sm:max-w-sm text-sm px-4 py-2 rounded-xl bg-white dark:bg-gray-900 text-gray-900 dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-cranberry/40"
           />
         </div>
       )}
@@ -185,21 +153,21 @@ export default function DonorsPage() {
       {donors.length === 0 ? (
         <EmptyState
           title="No donors yet"
-          description="Donations made through the website will appear here once received."
+          description="Gifts made on the website appear here."
         />
       ) : (
         <div className="p-card overflow-hidden">
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Table, scrolls sideways">
             <table className="w-full text-sm">
-              <thead className="bg-gray-50 dark:bg-gray-800/60 text-left">
+              <thead className="bg-gray-50 text-left dark:bg-gray-800/60">
                 <tr>
-                  <th className="px-4 py-3 font-semibold text-gray-600 dark:text-gray-400 text-xs ">Donor</th>
+                  <th className="px-4 py-3 font-semibold text-gray-600 dark:text-gray-400 text-sm">Donor</th>
                   <th className="px-4 py-3 font-semibold text-gray-600 dark:text-gray-400 text-xs text-right">Total</th>
                   <th className="px-4 py-3 font-semibold text-gray-600 dark:text-gray-400 text-xs text-right hidden sm:table-cell">Gifts</th>
-                  <th className="px-4 py-3 font-semibold text-gray-600 dark:text-gray-400 text-xs hidden md:table-cell">Last Donation</th>
+                  <th className="px-4 py-3 font-semibold text-gray-600 dark:text-gray-400 text-xs hidden md:table-cell">Last gift</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
+              <tbody>
                 {filtered.map((d) => (
                   <tr key={d.id} className="hover:bg-gray-50/60 dark:hover:bg-gray-800/40">
                     <td className="px-4 py-3">
@@ -213,7 +181,7 @@ export default function DonorsPage() {
                       {d.totalDonationCount}
                     </td>
                     <td className="px-4 py-3 text-gray-600 dark:text-gray-400 hidden md:table-cell">
-                      <span>{formatDate(d.lastDonationDate)}</span>
+                      <span>{giftDate(d.lastDonationDate)}</span>
                       <span className="text-xs text-gray-600 dark:text-gray-400 ml-2">{formatCurrency(d.lastDonationAmountCents)}</span>
                     </td>
                   </tr>

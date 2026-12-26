@@ -94,7 +94,9 @@ function Toggle({
   checked,
   onChange,
   disabled,
+  label,
 }: {
+  label: string;
   checked: boolean;
   onChange: (val: boolean) => void;
   disabled?: boolean;
@@ -103,16 +105,17 @@ function Toggle({
     <button
       type="button"
       role="switch"
-      aria-checked={checked}
+      aria-checked={!!checked}
+      aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={`
         relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full
         border-2 border-transparent transition-colors duration-200 ease-in-out
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500 focus-visible:ring-offset-2
         dark:focus-visible:ring-offset-gray-900
         ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
-        ${checked ? 'bg-blue-600' : 'bg-gray-200 dark:bg-gray-700'}
+        ${checked ? 'bg-cranberry' : 'bg-gray-200 dark:bg-gray-700'}
       `}
     >
       <span
@@ -294,7 +297,7 @@ export default function NotificationPreferences() {
 
   if (loading) {
     return (
-      <div className="divide-y divide-gray-100 dark:divide-gray-800">
+      <div >
         {Array.from({ length: 5 }).map((_, i) => (
           <SkeletonRow key={i} />
         ))}
@@ -305,7 +308,7 @@ export default function NotificationPreferences() {
   if (!preferences) {
     return (
       <p className="text-sm text-gray-600 dark:text-gray-400 py-4">
-        Unable to load notification preferences. Please try again later.
+        Your notification settings didn&apos;t load. Refresh the page to try again.
       </p>
     );
   }
@@ -314,14 +317,14 @@ export default function NotificationPreferences() {
     <div className="space-y-8">
       {/* ── Email channel ── */}
       <section>
-        <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-3">
-          Email Notifications
+        <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-4">
+          Email
         </h3>
-        <div className="divide-y divide-gray-100 dark:divide-gray-800">
+        <div >
           {PREFERENCE_ITEMS.map((item) => (
             <div
               key={item.key}
-              className="flex items-center justify-between py-4 first:pt-0 last:pb-0"
+              className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
             >
               <div className="pr-4">
                 <p className="text-sm font-medium text-gray-900 dark:text-white">
@@ -332,6 +335,7 @@ export default function NotificationPreferences() {
                 </p>
               </div>
               <Toggle
+                label={item.label}
                 checked={preferences[item.key]}
                 onChange={(val) => handleToggle(item.key, val)}
                 disabled={saving}
@@ -345,16 +349,15 @@ export default function NotificationPreferences() {
       <section>
         <div className="flex items-start justify-between mb-3">
           <div>
-            <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400">
-              Push Notifications
+            <h3 className="text-base font-semibold text-gray-900 dark:text-white">
+              Phone and desktop
             </h3>
             <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 max-w-md">
-              Get real-time alerts on your phone or desktop. Requires installing
-              the Rotaract NYC app from your browser&apos;s install prompt.
+              Alerts on this device. You need to install the club app from your browser first.
             </p>
           </div>
           {!pushSupported ? (
-            <span className="text-xs text-gray-600 dark:text-gray-400 italic shrink-0">Not supported</span>
+            <span className="text-xs text-gray-600 dark:text-gray-400 shrink-0">Not supported</span>
           ) : pushPermission === 'denied' ? (
             <span className="text-xs text-red-500 shrink-0">Blocked in browser</span>
           ) : preferences.pushEnabled && pushPermission === 'granted' ? (
@@ -362,9 +365,9 @@ export default function NotificationPreferences() {
               type="button"
               onClick={handleDisablePush}
               disabled={pushBusy}
-              className="text-xs font-semibold text-gray-600 dark:text-gray-300 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-50"
+              className="text-xs font-semibold text-gray-600 dark:text-gray-300 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 disabled:opacity-50"
             >
-              {pushBusy ? 'Working…' : 'Disable'}
+              {pushBusy ? 'Working…' : 'Turn off'}
             </button>
           ) : (
             <button
@@ -373,16 +376,16 @@ export default function NotificationPreferences() {
               disabled={pushBusy}
               className="text-xs font-semibold text-white bg-cranberry hover:bg-cranberry-700 px-3 py-1.5 rounded-lg disabled:opacity-50"
             >
-              {pushBusy ? 'Enabling…' : 'Enable Push'}
+              {pushBusy ? 'Turning on…' : 'Turn on'}
             </button>
           )}
         </div>
 
-        <div className="divide-y divide-gray-100 dark:divide-gray-800">
+        <div >
           {PUSH_PREFERENCE_ITEMS.map((item) => (
             <div
               key={item.key}
-              className="flex items-center justify-between py-4 first:pt-0 last:pb-0"
+              className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0"
             >
               <div className="pr-4">
                 <p className="text-sm font-medium text-gray-900 dark:text-white">
@@ -393,6 +396,7 @@ export default function NotificationPreferences() {
                 </p>
               </div>
               <Toggle
+                label={item.label}
                 checked={preferences[item.key]}
                 onChange={(val) => handleToggle(item.key, val)}
                 disabled={saving || !preferences.pushEnabled || pushPermission !== 'granted'}
