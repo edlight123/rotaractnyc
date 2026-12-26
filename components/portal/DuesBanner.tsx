@@ -21,13 +21,13 @@ export default function DuesBanner({ status, cycleName = '2025-2026', memberType
   return (
     <section
       aria-label="Dues reminder"
-      className={`flex flex-col items-start justify-between gap-4 rounded-2xl bg-white p-5 dark:bg-gray-900 sm:flex-row sm:items-center ${className || ''}`}
+      className={`flex flex-col items-start justify-between gap-3 rounded-2xl bg-white px-5 py-3.5 dark:bg-gray-900 sm:flex-row sm:items-center ${className || ''}`}
     >
       <div>
         <p className="font-display font-bold leading-snug text-gray-900 dark:text-white">
           Your {cycleName} dues are open
         </p>
-        <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">
+        <p className="text-sm text-gray-700 dark:text-gray-300">
           Pay {formatCurrency(amount)} ({resolvedType} rate) to keep your membership active.
         </p>
       </div>

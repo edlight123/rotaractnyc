@@ -192,7 +192,7 @@ export default function OnboardingPage() {
         <div className="w-12 h-12 mx-auto mb-4 rounded-xl bg-cranberry-50 dark:bg-cranberry-900/20 flex items-center justify-center">
           <svg aria-hidden="true" className="w-6 h-6 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Welcome to Rotaract NYC</h1>
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Welcome to Rotaract NYC</h1>
         <p className="text-gray-600 dark:text-gray-400 mt-1.5">Let&apos;s get your profile set up in just a few steps.</p>
       </div>
 

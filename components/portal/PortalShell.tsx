@@ -536,7 +536,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
         </button>
 
         {/* Page content */}
-        <main id="main-content" tabIndex={-1} {...pullBind()} className="p-4 lg:pt-8 lg:p-8 pb-bottom-nav overflow-x-clip">
+        <main id="main-content" tabIndex={-1} {...pullBind()} className="p-4 lg:px-8 lg:py-6 pb-bottom-nav overflow-x-clip">
           {/* Pull-to-refresh indicator */}
           <div style={indicatorStyle} className="lg:hidden">
             {(pullDistance > 0 || isPullRefreshing) && (
@@ -548,9 +548,9 @@ export default function PortalShell({ children }: { children: React.ReactNode })
               use, so they line up with the page content instead of spanning
               the full main area and looking mismatched. */}
           <div className="max-w-5xl mx-auto">
-            {/* Only nag about dues when an active cycle actually exists — otherwise payment is impossible. */}
-            {duesStatus === 'UNPAID' && duesCycleOpen && <div className="mb-6"><DuesBanner status={duesStatus} cycleName={duesCycleName} memberType={member?.memberType} /></div>}
-            <AnnouncementBanner />
+            {/* On the dashboard only, so it doesn't push every other page down. Needs an open cycle: otherwise payment is impossible. */}
+            {pathname === '/portal' && duesStatus === 'UNPAID' && duesCycleOpen && <div className="mb-5"><DuesBanner status={duesStatus} cycleName={duesCycleName} memberType={member?.memberType} /></div>}
+            {pathname === '/portal' && <AnnouncementBanner />}
             {children}
           </div>
         </main>

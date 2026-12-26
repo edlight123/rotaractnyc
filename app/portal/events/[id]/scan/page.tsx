@@ -519,7 +519,7 @@ export default function ScanPage() {
       {/* Header */}
       <div>
         <p className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Event Check-in</p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">QR Scanner</h1>
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">QR Scanner</h1>
         <p className="text-sm text-gray-600 dark:text-gray-400 mt-0.5 truncate">
           {eventName ?? 'Loading event\u2026'}
         </p>

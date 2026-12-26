@@ -155,7 +155,7 @@ export default function NewArticlePage() {
         <div className="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 flex items-center justify-center mx-auto mb-4">
           <svg aria-hidden="true" className="w-8 h-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white mb-2">Access Restricted</h1>
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white mb-2">Access Restricted</h1>
         <p className="text-gray-600 dark:text-gray-400">Only board members can create articles.</p>
         <Button variant="ghost" className="mt-6" onClick={() => router.push('/portal/articles')}>
           ← Back to Articles
@@ -165,7 +165,7 @@ export default function NewArticlePage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <div className="max-w-4xl mx-auto space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -175,7 +175,7 @@ export default function NewArticlePage() {
           >
             ← Back to Articles
           </button>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">New Article</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">New Article</h1>
         </div>
 
         <div className="flex items-center gap-3">

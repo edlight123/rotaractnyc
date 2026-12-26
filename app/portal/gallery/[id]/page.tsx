@@ -104,7 +104,7 @@ export default function PortalAlbumPage() {
   return (
     <div className="container-page py-8">
       {/* Header */}
-      <div className="mb-8">
+      <div className="mb-5">
         <button
           onClick={() => router.push('/portal/gallery')}
           className="group text-sm text-gray-600 dark:text-gray-400 hover:text-cranberry mb-4 flex items-center gap-1.5 transition-colors"
@@ -121,7 +121,7 @@ export default function PortalAlbumPage() {
           </svg>
           Back to Gallery
         </button>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
           {album.title}
         </h1>
         <p className="text-gray-600 dark:text-gray-400 mt-1 text-sm">

@@ -126,7 +126,7 @@ export default function SiteSettingsPage() {
 
   return (
     <div className="max-w-5xl mx-auto page-enter">
-    <div className="max-w-3xl space-y-8">
+    <div className="max-w-3xl space-y-5">
       <PageHeader title="Site settings" subtitle="Things on the public website you can change here." />
 
       <CommunityLinkSetting />

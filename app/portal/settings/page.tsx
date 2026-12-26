@@ -1,5 +1,6 @@
 'use client';
 
+import PageContainer from '@/components/portal/PageContainer';
 import PageHeader from '@/components/portal/PageHeader';
 import PortalSection from '@/components/portal/PortalSection';
 import { useState } from 'react';
@@ -38,10 +39,11 @@ export default function SettingsPage() {
   ];
 
   return (
-    <div className="max-w-5xl mx-auto page-enter">
-    <div className="max-w-3xl space-y-8">
+    <PageContainer>
       <PageHeader title="Settings" subtitle="Your account, notifications and sign-in." />
 
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <div className="space-y-4">
       <PortalSection
         title="Account"
         action={
@@ -63,7 +65,7 @@ export default function SettingsPage() {
             <p className="text-sm text-gray-600 dark:text-gray-400 truncate">{member?.email || user?.email}</p>
           </div>
         </div>
-        <dl className="mt-6 flex flex-wrap gap-x-12 gap-y-4">
+        <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-3">
           {facts.map((f) => (
             <div key={f.label}>
               <dt className="text-sm text-gray-600 dark:text-gray-400">{f.label}</dt>
@@ -72,33 +74,6 @@ export default function SettingsPage() {
           ))}
         </dl>
       </PortalSection>
-
-      <PortalSection title="Notifications" description="Choose what the club sends you.">
-        <NotificationPreferences />
-      </PortalSection>
-
-      {isBoard && member && (
-        <PortalSection
-          id="zoom-background"
-          title="Zoom background"
-          description="Your name and board title, for club calls. In Zoom, open Settings, then Backgrounds & Effects, and add this image. It updates by itself if your title changes."
-          action={
-            <a href="/api/portal/zoom-background?download=1" className="btn-sm btn-secondary">
-              Download
-            </a>
-          }
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/api/portal/zoom-background"
-            alt={`Zoom background for ${member.displayName}`}
-            width={1920}
-            height={1080}
-            loading="lazy"
-            className="h-auto w-full rounded-xl bg-cranberry-900"
-          />
-        </PortalSection>
-      )}
 
       <PortalSection title="Portal tour" description="A short walk through what you can do here.">
         <div className="flex flex-wrap gap-3">
@@ -122,7 +97,37 @@ export default function SettingsPage() {
           </Button>
         }
       />
-    </div>
-    </div>
+        </div>
+        <div className="space-y-4">
+      <PortalSection title="Notifications" description="Choose what the club sends you.">
+        <NotificationPreferences />
+      </PortalSection>
+
+      {isBoard && member && (
+        <PortalSection
+          id="zoom-background"
+          title="Zoom background"
+          description="Your name and board title, for club calls. In Zoom, open Settings, then Backgrounds & Effects, and add this image. It updates by itself if your title changes."
+          action={
+            <a href="/api/portal/zoom-background?download=1" className="btn-sm btn-secondary">
+              Download
+            </a>
+          }
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/api/portal/zoom-background"
+            alt={`Zoom background for ${member.displayName}`}
+            width={1920}
+            height={1080}
+            loading="lazy"
+            className="h-auto w-full max-w-xs rounded-xl bg-cranberry-900"
+          />
+        </PortalSection>
+      )}
+
+        </div>
+      </div>
+    </PageContainer>
   );
 }

@@ -314,7 +314,7 @@ export default function NotificationPreferences() {
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       {/* ── Email channel ── */}
       <section>
         <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-4">
@@ -374,7 +374,7 @@ export default function NotificationPreferences() {
               type="button"
               onClick={handleEnablePush}
               disabled={pushBusy}
-              className="text-xs font-semibold text-white bg-cranberry hover:bg-cranberry-700 px-3 py-1.5 rounded-lg disabled:opacity-50"
+              className="text-xs font-semibold text-white bg-cranberry hover:bg-cranberry-700 shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg disabled:opacity-50"
             >
               {pushBusy ? 'Turning on…' : 'Turn on'}
             </button>

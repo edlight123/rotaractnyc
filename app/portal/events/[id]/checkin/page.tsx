@@ -229,7 +229,7 @@ export default function EventCheckinPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
               You&apos;re checked in!
             </h1>
             {result.ticketNumber && (
@@ -271,7 +271,7 @@ export default function EventCheckinPage() {
                 />
               </svg>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
               {result.ticketNumber
                 ? `Ticket #${result.ticketNumber} was already scanned`
                 : 'You\'ve already checked in'}
@@ -310,7 +310,7 @@ export default function EventCheckinPage() {
                 />
               </svg>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
               This check-in link has expired
             </h1>
             <p className="text-gray-600 dark:text-gray-400">
@@ -342,7 +342,7 @@ export default function EventCheckinPage() {
                 />
               </svg>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white">
               Check-in failed
             </h1>
             <p className="text-red-600 dark:text-red-400">{errorMsg}</p>

@@ -130,10 +130,10 @@ export default function MessagesPage() {
   }, [activeTab, toast]);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 page-enter">
+    <div className="max-w-5xl mx-auto space-y-6 page-enter">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Messages</h1>
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">Messages</h1>
           <p className="text-gray-600 dark:text-gray-400 mt-1">Send and receive messages from fellow members.</p>
         </div>
         <Button onClick={() => setShowCompose(!showCompose)}>

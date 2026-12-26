@@ -300,7 +300,7 @@ export default function MembershipAdminPage() {
   if (!allowed) return null;
 
   return (
-    <div className="max-w-5xl mx-auto page-enter space-y-8 pb-16">
+    <div className="max-w-5xl mx-auto page-enter space-y-6 pb-8">
       <PageHeader title="Membership" subtitle="Who is applying, who just joined, and whose profile still needs work." />
 
       {/* Stats */}
@@ -319,13 +319,13 @@ export default function MembershipAdminPage() {
       <section>
         <SectionHeader title="Applications" count={pending.length || undefined} />
         {pending.length === 0 ? (
-          <div className="p-card px-6 py-8">
+          <div className="p-card px-5 py-4">
             <p className="text-sm text-gray-600 dark:text-gray-400">No one is waiting.</p>
           </div>
         ) : (
           <div className="space-y-2">
             {pending.map((m) => (
-              <div key={m.id} className="flex items-center gap-3 p-card px-4 py-3">
+              <div key={m.id} className="flex items-center gap-3 p-card px-4 py-2">
                 <Avatar src={m.photoURL} alt={nameOf(m)} size="sm" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{nameOf(m)}</p>
@@ -347,11 +347,11 @@ export default function MembershipAdminPage() {
       <section>
         <SectionHeader title="Joined in the last 60 days" />
         {recentJoiners.length === 0 ? (
-          <div className="p-card px-6 py-8">
+          <div className="p-card px-5 py-4">
             <p className="text-sm text-gray-600 dark:text-gray-400">No new members in the last 60 days.</p>
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="grid gap-2 lg:grid-cols-2">
             {recentJoiners.map((m) => {
               const pct = profileCompletion(m);
               return (
@@ -416,14 +416,14 @@ export default function MembershipAdminPage() {
         </p>
 
         {needsOrgEmail.length === 0 && Object.keys(provisionResults).length === 0 ? (
-          <div className="p-card px-6 py-8">
+          <div className="p-card px-5 py-4">
             <p className="text-sm text-gray-600 dark:text-gray-400">Every active member has one.</p>
           </div>
         ) : (
-          <div className="p-card">
+          <div className="p-card max-h-96 overflow-y-auto" tabIndex={0} role="region" aria-label="Club email accounts">
             {/* Members still needing an org email */}
             {needsOrgEmail.map((m) => (
-              <div key={m.id} className="flex items-center gap-3 px-4 py-3">
+              <div key={m.id} className="flex items-center gap-3 px-4 py-2">
                 <Avatar src={m.photoURL} alt={nameOf(m)} size="sm" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{nameOf(m)}</p>

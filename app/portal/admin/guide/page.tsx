@@ -377,7 +377,7 @@ export default function AdminGuidePage() {
   return (
     <div className="max-w-6xl mx-auto">
       <PageHeader
-        className="mb-10"
+        className="mb-6"
         title="Admin guide"
         subtitle="How to run the club from the portal, one task at a time."
         actions={
@@ -394,21 +394,17 @@ export default function AdminGuidePage() {
       />
 
 
-      <div className="flex flex-col lg:flex-row gap-8">
+      <div className="flex flex-col lg:flex-row gap-6">
         {/* Sidebar — Table of Contents */}
-        <nav className="lg:w-64 shrink-0 print:hidden">
-          <div className="lg:sticky lg:top-24 space-y-1">
-            <p className="text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2">
-              Sections
-            </p>
-            {sections.map((s) => (
+        <nav aria-label="Guide topics" className="lg:w-64 shrink-0 print:hidden">
+          <div className="flex gap-1 overflow-x-auto lg:sticky lg:top-24 lg:block lg:space-y-0.5">
+                        {sections.map((s) => (
               <button
                 key={s.id}
-                onClick={() => {
-                  setActiveSection(s.id);
-                  document.getElementById(`section-${s.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-                className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
+                type="button"
+                aria-current={activeSection === s.id ? 'true' : undefined}
+                onClick={() => setActiveSection(s.id)}
+                className={`shrink-0 whitespace-nowrap lg:w-full lg:whitespace-normal text-left px-3 py-2 rounded-lg text-sm transition-colors ${
                   activeSection === s.id
                     ? 'bg-white text-gray-900 dark:bg-gray-900 dark:text-white font-semibold'
                     : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
@@ -421,9 +417,9 @@ export default function AdminGuidePage() {
         </nav>
 
         {/* Main Content */}
-        <div className="flex-1 min-w-0 space-y-10">
+        <div className="flex-1 min-w-0">
           {sections.map((s) => (
-            <section key={s.id} id={`section-${s.id}`} className="scroll-mt-24">
+            <section key={s.id} id={`section-${s.id}`} className={activeSection === s.id ? 'print:mb-10' : 'hidden print:mb-10 print:block'}>
               <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 {s.title}
               </h2>
@@ -442,7 +438,7 @@ export default function AdminGuidePage() {
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-2xl p-6">
+    <div className="bg-white dark:bg-gray-900 rounded-2xl p-5">
       <h3 className="font-display font-bold text-gray-900 dark:text-white mb-2">{title}</h3>
       <div className="text-gray-700 dark:text-gray-300">{children}</div>
     </div>

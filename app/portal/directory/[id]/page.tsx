@@ -508,7 +508,7 @@ export default function PortalMemberDetailPage() {
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
               {member.displayName || `${member.firstName || ''} ${member.lastName || ''}`.trim() || 'Member'}
             </h1>
             <div className="flex flex-wrap items-center gap-2 mt-2">

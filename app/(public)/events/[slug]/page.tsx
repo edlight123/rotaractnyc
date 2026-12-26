@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import { ArrowLeft } from 'lucide-react';
 import { getEventBySlug } from '@/lib/firebase/queries';
 import { formatDate, formatCurrency, toPlainText } from '@/lib/utils/format';
+import { coverImage } from '@/lib/media/covers';
 import { ogImage } from '@/lib/utils/ogImage';
 import { hasMemberDiscount } from '@/lib/utils/pricing';
 import { externalRegistrationUrl, resolveHost } from '@/lib/utils/eventAudience';
 import { SITE } from '@/lib/constants';
-import Badge from '@/components/ui/Badge';
 import GuestRsvpForm from '@/components/public/GuestRsvpForm';
 import { eventHasEnded, eventDonationsClosed } from '@/lib/utils/eventTime';
 import PublicEventActions from '@/components/public/PublicEventActions';
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url: `${SITE.url}/events/${slug}`,
       type: 'website',
       siteName: SITE.name,
-      images: ogImage(event.imageURL, { alt: event.title }),
+      images: ogImage(coverImage(event.imageURL), { alt: event.title }),
     },
     alternates: { canonical: `${SITE.url}/events/${slug}` },
   };
@@ -48,12 +49,13 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
 
   if (!event) notFound();
 
-  const heroImage =
+  const heroImage = coverImage(
     event.imageURL ||
     (event as any).imageUrl ||
     (event as any).image ||
     (event as any).coverImage ||
-    null;
+    undefined,
+  );
 
   // Free and service events have no pricing, so "sign in for member pricing"
   // on a volunteer signup is both confusing and untrue — those get a plain
@@ -69,6 +71,16 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
   const externalUrl = externalRegistrationUrl(event);
   const external = externalUrl !== null;
   const hostLabel = event.hostName || 'the host';
+
+  // Never say "Free" for an event the host runs: we don't know their pricing.
+  const guestPrice = event.pricing?.guestPrice ?? 0;
+  const priceLine = external
+    ? `Hosted by ${hostLabel}`
+    : guestPrice > 0
+      ? `${formatCurrency(guestPrice)} per person`
+      : event.type === 'service'
+        ? 'Volunteering, free to join'
+        : 'Free to attend';
 
   // Tickets sold for the scarcity nudge: prefer the event-level counter but
   // fall back to summing tier soldCounts if it's higher (the event counter can
@@ -117,54 +129,27 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
           __html: JSON.stringify(eventJsonLd).replace(/</g, '\\u003c'),
         }}
       />
-      {/* Hero */}
+      {/* Hero. Same column as the details below, so everything shares one left edge. */}
       <section
-        className={`relative text-white flex items-end ${
-          heroImage
-            ? 'min-h-[300px] sm:min-h-[420px]'
-            : 'py-28 sm:py-36 bg-gradient-to-br from-cranberry-900 via-cranberry to-cranberry-800'
+        className={`relative flex items-end text-white ${
+          heroImage ? 'min-h-[420px] bg-gray-950 sm:min-h-[500px]' : 'bg-cranberry'
         }`}
       >
-        {heroImage ? (
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            {/* Full-bleed cover — the photo fills the entire hero (edges of
-                unusual aspect ratios are cropped rather than letterboxed). */}
-            <Image
-              src={heroImage}
-              alt={event.title}
-              fill
-              sizes="100vw"
-              className="object-cover"
-              priority
-            />
-            {/* Gradient: dark at the bottom so text stays legible, lighter at top */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+        {heroImage && (
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <Image src={heroImage} alt="" fill sizes="100vw" className="object-cover" style={{ objectPosition: '50% 35%' }} priority />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black/90" />
           </div>
-        ) : null}
+        )}
 
-        <div className="container-page relative z-10 py-10 sm:py-14">
-          <div className="max-w-3xl mx-auto">
-            <Link href="/events" className="inline-flex items-center gap-1 text-white/70 hover:text-white text-sm mb-6 transition-colors">
-              <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+        <div className="container-page relative z-10 w-full pb-10 pt-32 sm:pb-12 sm:pt-36">
+          <div className="mx-auto max-w-3xl">
+            <Link href="/events" className="inline-flex items-center gap-1.5 text-sm font-medium text-white/90 transition-colors hover:text-white">
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
               Back to Events
             </Link>
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <Badge variant={event.type === 'service' ? 'azure' : event.type === 'paid' ? 'gold' : event.type === 'hybrid' ? 'cranberry' : 'green'}>
-                {event.type === 'service' ? '🤝 Service' : event.type === 'paid' ? '🎟️ Ticketed' : event.type === 'hybrid' ? '⭐ Hybrid' : '✓ Free'}
-              </Badge>
-              {/* Never assert "Free" for an event the host runs — we don't
-                  know their pricing, and claiming free on a ticketed event
-                  (e.g. The Hunger Project's Fall Event) is simply wrong. */}
-              {!external && event.type !== 'free' && (!event.pricing || event.pricing.guestPrice === 0) && (
-                <Badge variant="green">✓ Free</Badge>
-              )}
-              {event.pricing && event.pricing.guestPrice > 0 && event.type !== 'paid' && (
-                <Badge variant="gold">🎟️ {formatCurrency(event.pricing.guestPrice)}</Badge>
-              )}
-            </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold break-words">{event.title}</h1>
-
-            {/* Action buttons: Calendar, Share, Directions */}
+            <h1 className="mt-4 break-words font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl">{event.title}</h1>
+            {priceLine && <p className="mt-3 text-base font-medium text-white/90">{priceLine}</p>}
             <div className="mt-6">
               <PublicEventActions event={event} />
             </div>

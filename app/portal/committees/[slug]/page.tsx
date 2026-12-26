@@ -873,7 +873,7 @@ export default function CommitteeWorkspacePage({
               <Users className="w-6 h-6 text-cranberry dark:text-cranberry-400" />
             </div>
             <div>
-              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
                 {committee.name}
               </h1>
               <div className="flex items-center gap-2 mt-0.5 flex-wrap">

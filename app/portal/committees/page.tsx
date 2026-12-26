@@ -1,7 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import PageHeader, { SectionHeader } from '@/components/portal/PageHeader';
+import PageContainer from '@/components/portal/PageContainer';
 import { useAuth } from '@/lib/firebase/auth';
 import { useCommittees } from '@/hooks/useFirestore';
 import { useToast } from '@/components/ui/Toast';
@@ -11,7 +14,7 @@ import Modal from '@/components/ui/Modal';
 import Input from '@/components/ui/Input';
 import { cn } from '@/lib/utils/cn';
 import type { Committee } from '@/types';
-import { Users, Plus, Lock, Clock, ChevronRight, Pencil, EyeOff, Mail } from 'lucide-react';
+import { Plus, Pencil, Mail } from 'lucide-react';
 import CommitteeGroupEmailsModal from '@/components/portal/CommitteeGroupEmailsModal';
 
 // ─── Create Committee Modal ───────────────────────────────────────────────────
@@ -100,9 +103,9 @@ function CreateCommitteeModal({
   );
 }
 
-// ─── Committee Card ───────────────────────────────────────────────────────────
+// ─── Committee Row ────────────────────────────────────────────────────────────
 
-function CommitteeCard({
+function CommitteeRow({
   committee,
   currentMemberId,
   isBoard,
@@ -119,178 +122,81 @@ function CommitteeCard({
   onLeave: (id: string) => Promise<void>;
   loadingId: string | null;
 }) {
-  const router = useRouter();
   const { memberIds = [], waitlistIds = [], pendingMemberIds = [], capacity = 5 } = committee;
   const isInactive = committee.status === 'inactive';
-
   const isMember = memberIds.includes(currentMemberId);
   const onWaitlist = waitlistIds.includes(currentMemberId);
   const isPending = pendingMemberIds.includes(currentMemberId);
-  const wouldNeedApproval = !isMember && !onWaitlist && !isPending && myCommitteeCount >= 2;
-  const atCapacity = capacity > 0 && memberIds.length >= capacity;
+  const isFull = capacity > 0 && memberIds.length >= capacity;
   const isLoading = loadingId === committee.id;
+  const involved = isMember || onWaitlist || isPending;
 
-  const fillPct =
-    capacity > 0 ? Math.min((memberIds.length / capacity) * 100, 100) : 0;
+  const status = isMember
+    ? "You're on this committee"
+    : onWaitlist
+      ? "You're on the waitlist"
+      : isPending
+        ? 'Waiting for board approval'
+        : isInactive
+          ? 'Inactive, not taking members'
+          : '';
 
-  const barColor =
-    fillPct >= 100
-      ? 'bg-cranberry'
-      : fillPct >= 80
-      ? 'bg-amber-400'
-      : 'bg-emerald-600';
+  const count = memberIds.length;
+  const facts = [
+    committee.chairName && `Chaired by ${committee.chairName}`,
+    count === 0 ? 'No members yet' : `${count} ${count === 1 ? 'member' : 'members'}`,
+    isFull && 'full',
+    waitlistIds.length > 0 && `${waitlistIds.length} on the waitlist`,
+  ].filter(Boolean);
+
+  const action = involved
+    ? { label: isMember ? 'Leave' : onWaitlist ? 'Leave waitlist' : 'Withdraw', run: onLeave }
+    : { label: myCommitteeCount >= 2 ? 'Apply' : isFull ? 'Join waitlist' : 'Join', run: onJoin };
 
   return (
-    <div
-      className={cn(
-        'relative group flex flex-col p-card overflow-hidden',
-        isInactive && !isMember && 'opacity-60',
-      )}
-    >
-      {/* Inactive badge */}
-      {isInactive && (
-        <div className="absolute top-5 right-5 flex items-center gap-1 text-xs font-bold text-gray-600 dark:text-gray-400">
-          <EyeOff className="w-2.5 h-2.5" /> Inactive
-        </div>
-      )}
-      {/* Your committee badge */}
-      {!isInactive && isMember && (
-        <div className="absolute top-5 right-5 text-xs font-bold text-brand">
-          Your committee
-        </div>
-      )}
-      {onWaitlist && (
-        <div className="absolute top-5 right-5 flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-400">
-          <Clock className="w-2.5 h-2.5" />
-          Waitlisted
-        </div>
-      )}
-      {isPending && !isMember && !onWaitlist && (
-        <div className="absolute top-5 right-5 flex items-center gap-1 text-xs font-bold text-purple-700 dark:text-purple-400">
-          <Clock className="w-2.5 h-2.5" />
-          Pending Approval
-        </div>
-      )}
-
-      {/* Card body */}
-      <div className="p-5 flex-1">
-        <div className="flex items-start gap-3 mb-3">
-          <div className="min-w-0">
-            <h3 className="font-semibold text-gray-900 dark:text-white text-lg font-display leading-tight pr-28">
-              {committee.name}
-            </h3>
-            {committee.chairName && (
-              <p className="text-[12px] text-gray-600 dark:text-gray-400 mt-0.5">
-                Chair: {committee.chairName}
-              </p>
-            )}
-          </div>
-        </div>
-
+    <li className={cn('p-card flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:gap-8', isInactive && !isMember && 'opacity-70')}>
+      <div className="min-w-0 flex-1">
+        <h3 className="font-display text-lg font-bold leading-snug">
+          <Link
+            href={`/portal/committees/${committee.slug}`}
+            className="rounded text-gray-900 transition-colors hover:text-cranberry focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cranberry-500 dark:text-white dark:hover:text-cranberry-300"
+          >
+            {committee.name}
+          </Link>
+        </h3>
         {committee.description && (
-          <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 mb-4">
-            {committee.description}
-          </p>
+          <p className="mt-0.5 max-w-2xl text-sm leading-relaxed text-gray-600 dark:text-gray-400">{committee.description}</p>
         )}
-
-        {/* Capacity bar */}
-        <div className="mt-auto">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-xs text-gray-600 dark:text-gray-400">
-              {capacity === 0 ? (
-                <>{memberIds.length} members, no limit</>
-              ) : (
-                <>{memberIds.length} / {capacity} members</>
-              )}
-            </span>
-            {atCapacity && capacity > 0 && (
-              <span className="flex items-center gap-1 text-xs font-semibold text-brand">
-                <Lock className="w-2.5 h-2.5" /> Full
-              </span>
-            )}
-            {waitlistIds.length > 0 && (
-              <span className="text-xs text-amber-800 dark:text-amber-400">
-                {waitlistIds.length} on waitlist
-              </span>
-            )}
-          </div>
-          {capacity > 0 && (
-            <div className="h-1.5 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
-              <div
-                className={cn('h-full rounded-full transition-all', barColor)}
-                style={{ width: `${fillPct}%` }}
-              />
-            </div>
-          )}
-        </div>
+        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
+          {status && <span className="font-semibold text-gray-900 dark:text-white">{status}. </span>}
+          {facts.join(', ')}
+        </p>
       </div>
 
-      {/* Card footer actions */}
-      <div className="px-5 pb-5 pt-0 flex items-center gap-2">
-        <button
-          onClick={() => router.push(`/portal/committees/${committee.slug}`)}
-          className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-        >
-          View <ChevronRight className="w-3.5 h-3.5" />
-        </button>
-
-        {isMember ? (
-          <button
-            onClick={() => onLeave(committee.id)}
-            disabled={isLoading || isInactive}
-            className="flex-1 flex items-center justify-center px-3 py-2 rounded-xl text-sm font-medium text-brand hover:bg-cranberry-50 dark:hover:bg-cranberry-900/20 transition-colors disabled:opacity-50"
-          >
-            {isLoading ? <Spinner className="w-4 h-4" /> : 'Leave'}
-          </button>
-        ) : onWaitlist ? (
-          <button
-            onClick={() => onLeave(committee.id)}
-            disabled={isLoading}
-            className="flex-1 flex items-center justify-center px-3 py-2 rounded-xl text-sm font-medium text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/20 transition-colors disabled:opacity-50"
-          >
-            {isLoading ? <Spinner className="w-4 h-4" /> : 'Leave Waitlist'}
-          </button>
-        ) : isPending ? (
-          <button
-            onClick={() => onLeave(committee.id)}
-            disabled={isLoading}
-            className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition-colors disabled:opacity-50"
-          >
-            {isLoading ? <Spinner className="w-4 h-4" /> : 'Withdraw'}
-          </button>
-        ) : isInactive ? (
-          <span className="flex-1 flex items-center justify-center px-3 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 cursor-not-allowed">
-            Not accepting members
-          </span>
-        ) : (
-          <button
-            onClick={() => onJoin(committee.id)}
-            disabled={isLoading}
-            className="flex-1 flex items-center justify-center px-3 py-2 rounded-xl text-sm font-medium text-white bg-cranberry hover:bg-cranberry-600 transition-colors disabled:opacity-50"
-          >
-            {isLoading ? (
-              <Spinner className="w-4 h-4 text-white" />
-            ) : wouldNeedApproval ? (
-              'Apply'
-            ) : atCapacity && capacity > 0 ? (
-              'Join Waitlist'
-            ) : (
-              'Join'
-            )}
-          </button>
-        )}
-
+      <div className="flex shrink-0 items-center gap-1">
         {isBoard && (
-          <button
-            onClick={() => router.push(`/portal/committees/${committee.slug}?tab=overview&edit=1`)}
-            className="p-2 rounded-xl text-gray-600 dark:text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
-            title="Edit committee"
+          <Link
+            href={`/portal/committees/${committee.slug}?tab=overview&edit=1`}
+            aria-label={`Edit ${committee.name}`}
+            className="order-last grid h-11 w-11 place-items-center rounded-xl text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-white sm:order-first"
           >
-            <Pencil className="w-4 h-4" />
-          </button>
+            <Pencil aria-hidden="true" className="h-4 w-4" />
+          </Link>
+        )}
+        {(involved || !isInactive) && (
+          <Button
+            variant={involved ? 'ghost' : 'secondary'}
+            className="flex-1 sm:min-w-28 sm:flex-none"
+            loading={isLoading}
+            disabled={isMember && isInactive}
+            aria-label={`${action.label}: ${committee.name}`}
+            onClick={() => action.run(committee.id)}
+          >
+            {action.label}
+          </Button>
         )}
       </div>
-    </div>
+    </li>
   );
 }
 
@@ -354,9 +260,8 @@ export default function CommitteesPage() {
     ? showInactive ? allCommittees : allCommittees.filter((c) => c.status !== 'inactive')
     : allCommittees.filter((c) => c.status !== 'inactive');
 
-  const myCommittees = allCommittees.filter(
-    (c) => c.memberIds?.includes(member.id) || c.waitlistIds?.includes(member.id),
-  );
+  const isMine = (c: Committee) =>
+    [c.memberIds, c.waitlistIds, c.pendingMemberIds].some((ids) => ids?.includes(member.id));
   const myCommitteeCount = allCommittees.filter(
     (c) => c.memberIds?.includes(member.id) && c.status !== 'inactive',
   ).length;
@@ -364,92 +269,69 @@ export default function CommitteesPage() {
   const inactiveCount = allCommittees.filter((c) => c.status === 'inactive').length;
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
-            Committees
-          </h1>
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-            {myCommittees.length === 0
-              ? 'Join a committee to get involved and help lead the club.'
-              : myCommittees.length === 1
-              ? `You're on the ${myCommittees[0].name} committee.`
-              : `You're on ${myCommittees.length} committees.`}
-            {myCommitteeCount >= 2 && (
-              <span className="ml-1.5 inline-flex items-center gap-1 text-amber-800 dark:text-amber-400">
-                A 3rd committee requires board approval.
-              </span>
-            )}
-          </p>
-        </div>
-        {isBoard && (
-          <div className="flex items-center gap-2">
-            {inactiveCount > 0 && (
-              <button
-                onClick={() => setShowInactive((v) => !v)}
-                className={cn(
-                  'flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium transition-colors',
-                  showInactive
-                    ? 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800',
-                )}
-              >
-                <EyeOff className="w-3.5 h-3.5" />
-                {showInactive ? 'Hide inactive' : `Show inactive (${inactiveCount})`}
-              </button>
-            )}
-            <Button
-              variant="secondary"
-              onClick={() => setShowGroupEmails(true)}
-            >
-              <Mail className="w-4 h-4" /> Group emails
-            </Button>
-            <Button
-              variant="primary"
-              onClick={() => setShowCreate(true)}
-            >
-              <Plus className="w-4 h-4" /> New Committee
-            </Button>
-          </div>
-        )}
-      </div>
+    <PageContainer>
+      <PageHeader
+        title="Committees"
+        subtitle={
+          myCommitteeCount >= 2
+            ? 'You can be on two committees. A third needs board approval.'
+            : 'Small teams that run the club. Join one or two that interest you.'
+        }
+        actions={
+          isBoard && (
+            <>
+              <Button variant="secondary" onClick={() => setShowGroupEmails(true)}>
+                <Mail aria-hidden="true" className="h-4 w-4" /> Group emails
+              </Button>
+              <Button onClick={() => setShowCreate(true)}>
+                <Plus aria-hidden="true" className="h-4 w-4" /> New committee
+              </Button>
+            </>
+          )
+        }
+      />
 
-      {/* Committees grid */}
       {loading ? (
         <div className="flex justify-center py-16">
-          <Spinner className="w-8 h-8 text-brand" />
+          <Spinner className="h-8 w-8 text-brand" />
         </div>
       ) : visibleCommittees.length === 0 ? (
-        <div className="text-center py-20">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-            <Users className="w-8 h-8 text-gray-600 dark:text-gray-400" />
-          </div>
-          <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-1">
-            No committees yet
-          </h3>
-          <p className="text-sm text-gray-600 dark:text-gray-400">
-            {isBoard
-              ? 'Create the first committee to get started.'
-              : "Committees will appear here once they\u2019re set up by the board."}
-          </p>
-        </div>
+        <p className="text-gray-600 dark:text-gray-400">
+          {isBoard ? 'No committees yet. Create the first one to get started.' : 'No committees yet. They will show here once the board sets them up.'}
+        </p>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {visibleCommittees.map((c) => (
-            <CommitteeCard
-              key={c.id}
-              committee={c}
-              currentMemberId={member.id}
-              isBoard={isBoard}
-              myCommitteeCount={myCommitteeCount}
-              onJoin={handleJoin}
-              onLeave={handleLeave}
-              loadingId={loadingId}
-            />
-          ))}
+        <div className="space-y-6">
+          {[
+            { title: 'Your committees', items: visibleCommittees.filter(isMine) },
+            { title: 'Open to join', items: visibleCommittees.filter((c) => !isMine(c)) },
+          ]
+            .filter((g) => g.items.length > 0)
+            .map((g, _i, groups) => (
+              <section key={g.title}>
+                {groups.length > 1 && <SectionHeader title={g.title} />}
+                <ul className="space-y-2">
+                  {g.items.map((c) => (
+                    <CommitteeRow
+                      key={c.id}
+                      committee={c}
+                      currentMemberId={member.id}
+                      isBoard={isBoard}
+                      myCommitteeCount={myCommitteeCount}
+                      onJoin={handleJoin}
+                      onLeave={handleLeave}
+                      loadingId={loadingId}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ))}
         </div>
+      )}
+
+      {isBoard && inactiveCount > 0 && (
+        <Button variant="ghost" onClick={() => setShowInactive((v) => !v)}>
+          {showInactive ? 'Hide inactive committees' : `Show inactive committees (${inactiveCount})`}
+        </Button>
       )}
 
       <CreateCommitteeModal
@@ -463,6 +345,6 @@ export default function CommitteesPage() {
         onClose={() => setShowGroupEmails(false)}
         onProvisioned={() => router.refresh()}
       />
-    </div>
+    </PageContainer>
   );
 }

@@ -786,7 +786,7 @@ export default function MediaManagerPage() {
   if (!member || !hasAccess) return null;
 
   return (
-    <div className="max-w-5xl mx-auto space-y-10 pb-16">
+    <div className="max-w-5xl mx-auto space-y-6 pb-16">
       <PageHeader
         title="Media"
         subtitle="The photos people see on the public website."

@@ -70,17 +70,17 @@ export default function PublicEventActions({ event }: PublicEventActionsProps) {
   };
 
   const btnClass =
-    'inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium ' +
-    'bg-white/10 backdrop-blur-sm border border-white/20 text-white ' +
-    'hover:bg-white/20 transition-all duration-200';
+    'inline-flex min-h-11 items-center gap-2 rounded-xl px-3.5 text-sm font-medium sm:px-4 ' +
+    'bg-black/35 text-white backdrop-blur-md transition-colors hover:bg-black/55 ' +
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white';
 
   return (
     <div className="flex flex-wrap items-center gap-2">
       {/* Add to Calendar */}
       <div className="relative">
-        <button onClick={() => setCalOpen((v) => !v)} className={btnClass}>
-          <Calendar className="w-4 h-4" />
-          Add to Calendar
+        <button type="button" aria-expanded={calOpen} aria-label="Add to calendar" onClick={() => setCalOpen((v) => !v)} className={btnClass}>
+          <Calendar aria-hidden="true" className="h-4 w-4" />
+          <span><span className="hidden sm:inline">Add to </span><span className="capitalize">calendar</span></span>
         </button>
 
         {calOpen && (
@@ -110,12 +110,12 @@ export default function PublicEventActions({ event }: PublicEventActionsProps) {
       <button onClick={handleShare} className={btnClass}>
         {copied ? (
           <>
-            <Check className="w-4 h-4" />
+            <Check aria-hidden="true" className="h-4 w-4" />
             Copied!
           </>
         ) : (
           <>
-            <Share2 className="w-4 h-4" />
+            <Share2 aria-hidden="true" className="h-4 w-4" />
             Share
           </>
         )}
@@ -124,7 +124,7 @@ export default function PublicEventActions({ event }: PublicEventActionsProps) {
       {/* Directions */}
       {mapsUrl && (
         <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={btnClass}>
-          <MapPin className="w-4 h-4" />
+          <MapPin aria-hidden="true" className="h-4 w-4" />
           Directions
         </a>
       )}
