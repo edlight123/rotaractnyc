@@ -2,8 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
-import { storage as getStorage } from '@/lib/firebase/client';
+import { uploadFile } from '@/lib/firebase/upload';
 import { useAuth } from '@/lib/firebase/auth';
 import { apiPatch } from '@/hooks/useFirestore';
 import { useToast } from '@/components/ui/Toast';
@@ -75,10 +74,7 @@ export default function CompleteProfilePage() {
 
   const uploadPhoto = async (): Promise<string | null> => {
     if (!photoFile || !user) return member.photoURL || null;
-    const ext = photoFile.name.split('.').pop() || 'jpg';
-    const storageRef = ref(getStorage(), `avatars/${user.uid}.${ext}`);
-    await uploadBytes(storageRef, photoFile);
-    return getDownloadURL(storageRef);
+    return (await uploadFile(photoFile, 'profile-photos', user.uid)).url;
   };
 
   const handleSave = async () => {
