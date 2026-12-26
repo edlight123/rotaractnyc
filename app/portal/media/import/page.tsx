@@ -159,7 +159,7 @@ export default function ImportAlbumPage() {
     <div className="max-w-3xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
           Import Google Photos Album
         </h1>
         <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">

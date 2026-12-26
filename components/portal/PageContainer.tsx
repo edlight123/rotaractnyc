@@ -24,7 +24,7 @@ const widths = {
 /**
  * PageContainer — standard portal page wrapper.
  *
- * Centralizes max-width, vertical rhythm (`space-y-8`) and the page-enter
+ * Centralizes max-width, vertical rhythm (`space-y-6`) and the page-enter
  * transition so pages stop drifting in width and spacing.
  */
 export default function PageContainer({
@@ -34,7 +34,7 @@ export default function PageContainer({
   className,
 }: PageContainerProps) {
   return (
-    <div className={cn(widths[width], 'mx-auto space-y-8', animate && 'page-enter', className)}>
+    <div className={cn(widths[width], 'mx-auto space-y-6', animate && 'page-enter', className)}>
       {children}
     </div>
   );

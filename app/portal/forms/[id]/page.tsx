@@ -570,7 +570,7 @@ export default function FormBuilderPage() {
   if (!form) {
     return (
       <div className="max-w-2xl mx-auto py-12 text-center">
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white mb-2">Form Not Found</h1>
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white mb-2">Form Not Found</h1>
         <Button variant="ghost" onClick={() => router.push('/portal/forms')}>
           ← Back to Forms
         </Button>

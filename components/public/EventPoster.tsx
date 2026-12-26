@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import SafeImage from '@/components/ui/SafeImage';
-import { coverImage } from '@/lib/media/covers';
+import { coverImage, coverPosition } from '@/lib/media/covers';
 import { cn } from '@/lib/utils/cn';
 import { toPlainText } from '@/lib/utils/format';
 import { resolveHost } from '@/lib/utils/eventAudience';
@@ -54,6 +54,7 @@ export default function EventPoster({
         {event.imageURL ? (
           <SafeImage
             src={coverImage(event.imageURL)}
+            style={{ objectPosition: coverPosition(event.imageURL) }}
             alt=""
             fill
             sizes={featured ? '(max-width: 768px) 100vw, 60vw' : '(max-width: 768px) 50vw, 25vw'}

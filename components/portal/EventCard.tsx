@@ -10,7 +10,7 @@ import {
   Check,
   Ticket,
 } from 'lucide-react';
-import { coverImage } from '@/lib/media/covers';
+import { coverImage, coverPosition } from '@/lib/media/covers';
 import Badge from '@/components/ui/Badge';
 import Button from '@/components/ui/Button';
 import RsvpControl from '@/components/portal/RsvpControl';
@@ -113,6 +113,7 @@ export default function EventCard({
         <div className={isGrid ? 'relative h-44 w-full' : 'relative h-40 md:h-full w-full'}>
           <Image
             src={coverImage(event.imageURL)}
+            style={{ objectPosition: coverPosition(event.imageURL) }}
             alt={event.title}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-500"

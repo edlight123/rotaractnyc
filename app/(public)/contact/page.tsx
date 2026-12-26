@@ -46,8 +46,8 @@ export default async function ContactPage() {
       <HeroSection
         title="Say hello"
         subtitle="Ask us about an event, joining the club or working together."
-        image="/media/gallery/whatsapp/community-service/00000219-PHOTO-2024-12-16-13-59-05.jpg"
-        imagePosition="50% 45%"
+        image="/media/heroes/contact.jpg"
+        imagePosition="50% 62%"
       />
 
       <section className="section-padding bg-white dark:bg-gray-950">

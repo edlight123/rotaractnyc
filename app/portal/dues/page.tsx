@@ -1,7 +1,6 @@
 'use client';
 
 import StatCard from '@/components/ui/StatCard';
-import PortalSection from '@/components/portal/PortalSection';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/lib/firebase/auth';
 import { apiPost, apiGet, apiPatch } from '@/hooks/useFirestore';
@@ -261,6 +260,20 @@ export default function DuesPage() {
 
   if (loading) return <div className="flex justify-center py-16"><Spinner /></div>;
 
+  const canPay = duesStatus === 'UNPAID' && hasActiveCycle;
+  const [duesHeadline, duesNote] = canPay
+    ? [formatCurrency(amount), '']
+    : duesStatus === 'WAIVED'
+      ? ['Waived', 'There is nothing to pay this year.']
+      : duesStatus === 'UNPAID'
+        ? ['Not open yet', `You'll be able to pay here once the treasurer opens the ${cycleName} year.`]
+        : ['Paid', 'Thank you. There is nothing else to do this year.'];
+  const otherWays = [
+    { name: 'Zelle', on: paymentSettings.zelleEnabled, to: paymentSettings.zelleIdentifier, prefix: '' },
+    { name: 'Venmo', on: paymentSettings.venmoEnabled, to: paymentSettings.venmoUsername, prefix: '@' },
+    { name: 'Cash App', on: paymentSettings.cashappEnabled, to: paymentSettings.cashappUsername, prefix: '$' },
+  ].filter((w) => w.on && w.to);
+
   // Filter combined dues list
   const allMembers = [
     ...allDues.map((d) => ({ ...d, hasDuesRecord: true })),
@@ -289,7 +302,7 @@ export default function DuesPage() {
 
   return (
     <>
-    <div className="max-w-5xl mx-auto space-y-8 page-enter">
+    <div className="max-w-5xl mx-auto space-y-6 page-enter">
       <PageHeader
         eyebrow="Membership"
         title="Dues"
@@ -303,86 +316,53 @@ export default function DuesPage() {
 
       {/* ───── MY DUES TAB ───── */}
       {activeTab === 'my-dues' && (
-        <div className="max-w-3xl space-y-6">
-          <section className="p-card p-6 sm:p-8">
-            <p className="text-sm text-gray-600 dark:text-gray-400">Rotary year {cycleName}</p>
-
-            {(duesStatus === 'PAID' || duesStatus === 'PAID_OFFLINE') && (
-              <>
-                <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-                  Your dues are paid
-                </h2>
-                <p className="mt-2 text-gray-600 dark:text-gray-400">Thank you. There is nothing else to do this year.</p>
-              </>
-            )}
-
-            {duesStatus === 'WAIVED' && (
-              <>
-                <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-                  Your dues are waived
-                </h2>
-                <p className="mt-2 text-gray-600 dark:text-gray-400">There is nothing to pay this year.</p>
-              </>
-            )}
-
-            {duesStatus === 'UNPAID' && !hasActiveCycle && (
-              <>
-                <h2 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-                  Dues aren&apos;t open yet
-                </h2>
-                <p className="mt-2 max-w-xl text-gray-600 dark:text-gray-400">
-                  You&apos;ll be able to pay here once the treasurer opens the {cycleName} year.
-                </p>
-              </>
-            )}
-
-            {duesStatus === 'UNPAID' && hasActiveCycle && (
-              <>
-                <h2 className="mt-1 font-display text-4xl font-extrabold tracking-tight tabular-nums text-gray-900 dark:text-white">
-                  {formatCurrency(amount)}
-                </h2>
-                <p className="mt-2 text-gray-600 dark:text-gray-400">
-                  {selectedType === 'student' ? 'Student rate, with a valid student ID.' : 'Professional rate.'}
-                </p>
-                <Button size="lg" className="mt-6 w-full sm:w-auto" loading={paying} onClick={handlePay}>
-                  Pay {formatCurrency(amount)} by card
-                </Button>
-                <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">Card payments go through Stripe.</p>
-
-                {((paymentSettings.zelleEnabled && paymentSettings.zelleIdentifier) || (paymentSettings.venmoEnabled && paymentSettings.venmoUsername) || (paymentSettings.cashappEnabled && paymentSettings.cashappUsername)) && (
-                  <div className="mt-8 rounded-xl bg-gray-50 p-5 dark:bg-gray-800/60">
-                    <h3 className="font-semibold text-gray-900 dark:text-white">Other ways to pay</h3>
-                    <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
-                      {[
-                        { name: 'Zelle', on: paymentSettings.zelleEnabled, to: paymentSettings.zelleIdentifier, prefix: '' },
-                        { name: 'Venmo', on: paymentSettings.venmoEnabled, to: paymentSettings.venmoUsername, prefix: '@' },
-                        { name: 'Cash App', on: paymentSettings.cashappEnabled, to: paymentSettings.cashappUsername, prefix: '$' },
-                      ]
-                        .filter((w) => w.on && w.to)
-                        .map((w) => (
-                          <div key={w.name} className="contents">
-                            <dt className="text-gray-600 dark:text-gray-400">{w.name}</dt>
-                            <dd className="break-all font-medium text-gray-900 dark:text-white">{w.prefix}{w.to}</dd>
-                          </div>
-                        ))}
-                    </dl>
-                    <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
-                      The treasurer checks these by hand and marks you as paid within 48 hours.
-                    </p>
-                  </div>
+        <div className="space-y-8">
+          <section className="p-card flex flex-col gap-4 p-5 sm:flex-row sm:px-6 sm:items-center sm:justify-between sm:gap-8">
+            <div>
+              <h2 className="text-sm font-medium text-gray-600 dark:text-gray-400">{cycleName} dues</h2>
+              <p className="mt-1 flex flex-wrap items-baseline gap-x-3 font-display text-3xl font-extrabold tracking-tight tabular-nums text-gray-900 dark:text-white">
+                {duesHeadline}
+                {canPay && (
+                  <span className="font-sans text-sm font-normal tracking-normal text-gray-600 dark:text-gray-400">
+                    {selectedType === 'student' ? 'Student rate, with a valid student ID' : 'Professional rate'}
+                  </span>
                 )}
-              </>
+              </p>
+              {!canPay && <p className="mt-1.5 text-sm text-gray-600 dark:text-gray-400">{duesNote}</p>}
+            </div>
+            {canPay && (
+              <Button className="w-full shrink-0 sm:w-auto" loading={paying} onClick={handlePay}>
+                Pay by card
+              </Button>
             )}
           </section>
 
-          <PortalSection title="About dues">
-            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-600 marker:text-gray-400 dark:text-gray-400">
-              <li>The Rotary year runs from July 1 to June 30.</li>
-              <li>Dues include your registration with Rotary International.</li>
-              <li>There is a 30-day grace period after the year ends.</li>
-              <li>If paying is a problem, talk to the treasurer.</li>
-            </ul>
-          </PortalSection>
+          <div className="grid gap-10 px-1 sm:grid-cols-2 sm:gap-12">
+            {canPay && otherWays.length > 0 && (
+              <section>
+                <h2 className="font-display text-lg font-bold text-gray-900 dark:text-white">Other ways to pay</h2>
+                <dl className="mt-4 space-y-3 text-sm">
+                  {otherWays.map((w) => (
+                    <div key={w.name}>
+                      <dt className="text-gray-600 dark:text-gray-400">{w.name}</dt>
+                      <dd className="break-all text-base font-medium text-gray-900 dark:text-white">{w.prefix}{w.to}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-4 max-w-sm text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                  The treasurer checks these by hand and marks you as paid within 48 hours.
+                </p>
+              </section>
+            )}
+            <section>
+              <h2 className="font-display text-lg font-bold text-gray-900 dark:text-white">Good to know</h2>
+              <ul className="mt-4 max-w-sm space-y-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                <li>The Rotary year runs from July 1 to June 30, with a 30-day grace period after it ends.</li>
+                <li>Dues include your registration with Rotary International.</li>
+                <li>If paying is a problem, talk to the treasurer.</li>
+              </ul>
+            </section>
+          </div>
         </div>
       )}
 

@@ -351,7 +351,7 @@ export default function EventAttendeesPage() {
             <p className="text-xs font-bold text-brand mb-1.5">
               Attendee Roster
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white leading-tight">
               {event.title}
             </h1>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1.5">

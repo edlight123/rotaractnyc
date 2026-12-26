@@ -180,7 +180,7 @@ export default function AdminRemindersPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 page-enter">
+    <div className="max-w-5xl mx-auto space-y-6 page-enter">
       <PageHeader title="Reminders" subtitle="Emails the portal sends on its own. You can also send any of them now." />
 
       {/* Reminder cards */}

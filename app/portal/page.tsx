@@ -132,7 +132,7 @@ export default function PortalDashboard() {
 
   return (
     <>
-    <div className="space-y-8 page-enter">
+    <div className="space-y-6 page-enter">
 
       {/* ═══════ MOBILE VIEW TABS (sm:hidden) ═══════ */}
       <div className="sm:hidden">

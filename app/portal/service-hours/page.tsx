@@ -93,7 +93,7 @@ export default function ServiceHoursPage() {
   ];
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 page-enter">
+    <div className="max-w-5xl mx-auto space-y-6 page-enter">
       <PageHeader
         eyebrow="Membership"
         title="Service Hours"

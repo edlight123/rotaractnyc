@@ -41,7 +41,7 @@ export default function PageHeader({
   const showBack = Boolean(backHref || onBack);
 
   return (
-    <header className={cn('space-y-3', className)}>
+    <header className={cn('space-y-2', className)}>
       {showBack &&
         (backHref ? (
           <Link
@@ -70,11 +70,11 @@ export default function PageHeader({
             </div>
           )}
           <div className="min-w-0">
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
               {title}
             </h1>
             {subtitle && (
-              <p className="mt-2 text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
+              <p className="mt-1 text-sm text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
                 {subtitle}
               </p>
             )}

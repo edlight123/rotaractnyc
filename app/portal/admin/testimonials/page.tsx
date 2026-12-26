@@ -155,7 +155,7 @@ export default function TestimonialsAdminPage() {
   // ─── Render ───
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 page-enter">
+    <div className="max-w-5xl mx-auto space-y-6 page-enter">
       <PageHeader
         title="Testimonials"
         subtitle="What members say about the club, shown on the homepage."

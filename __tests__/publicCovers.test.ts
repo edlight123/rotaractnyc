@@ -4,10 +4,10 @@ import { boardPortrait } from '@/lib/media/boardPortraits';
 const PREP = 'gallery/whatsapp/food-pantry/00000121-PHOTO-2024-11-17-06-37-23.jpg';
 
 describe('coverImage', () => {
-  it('swaps the food-prep photo, from Storage or from the site', () => {
+  it('crops the cooking photo, from Storage or from the site', () => {
     const storage = `https://firebasestorage.googleapis.com/v0/b/x/o/${encodeURIComponent(PREP)}?alt=media`;
-    expect(coverImage(storage)).toMatch(/rotary-day-of-service/);
-    expect(coverImage(`/media/${PREP}`)).toMatch(/rotary-day-of-service/);
+    expect(coverImage(storage)).toMatch(/neighborhood-supper\/cooking/);
+    expect(coverImage(`/media/${PREP}`)).toMatch(/neighborhood-supper\/cooking/);
   });
 
   it('leaves every other picture alone', () => {

@@ -30,7 +30,7 @@ export default function OnboardingSuccessPage() {
       <div className="w-20 h-20 rounded-full bg-cranberry-50 dark:bg-cranberry-900/20 flex items-center justify-center mx-auto">
         <svg aria-hidden="true" className="w-10 h-10 text-brand" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
       </div>
-      <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
+      <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
         You&apos;re All Set!
       </h1>
       <p className="text-gray-600 dark:text-gray-400 max-w-md mx-auto">

@@ -18,8 +18,8 @@ export default function DonatePage() {
       <HeroSection
         title="Help us show up"
         subtitle="Your gift supports the meals, care kits and service projects our members run in New York City and abroad."
-        image="/media/albums/rotary-day-of-service/photo_0002.jpg"
-        imagePosition="50% 55%"
+        image="/media/heroes/donate.jpg"
+        imagePosition="50% 20%"
       />
 
       <section className="section-padding bg-white dark:bg-gray-950">
