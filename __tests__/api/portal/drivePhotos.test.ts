@@ -93,6 +93,12 @@ describe('uploading', () => {
     expect((await sharp(saved).metadata()).exif).toBeUndefined();
     expect(mockCreate.mock.calls[0][0].requestBody.appProperties).toEqual({ folder: 'post-attachments', owner: 'u1' });
   });
+  it('refuses a small file that unpacks to an enormous image', async () => {
+    const bomb = await sharp({ create: { width: 7200, height: 7200, channels: 3, background: '#fff' } }).png().toBuffer();
+    expect(bomb.length).toBeLessThan(4 * 1024 * 1024);
+    expect((await upload('post-attachments', '', bomb)).status).toBe(400);
+    expect(mockCreate).not.toHaveBeenCalled();
+  }, 40000);
   it('needs a valid session', async () => {
     mockVerify.mockRejectedValue(new Error('expired'));
     expect((await upload('post-attachments')).status).toBe(401);

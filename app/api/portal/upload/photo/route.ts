@@ -69,6 +69,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'This photo could not be read. Try another one.' }, { status: 400 });
     }
 
+    if (clean.length > MAX_BYTES) {
+      return NextResponse.json({ error: 'This photo is too large. Save it as a JPEG and try again.' }, { status: 413 });
+    }
+
     const safe = (file.name || 'photo').replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80);
     const id = await saveDrivePhoto(`${folder}_${Date.now()}_${safe}`, type, clean, {
       folder,

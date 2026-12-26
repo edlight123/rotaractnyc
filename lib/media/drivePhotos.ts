@@ -67,8 +67,15 @@ function drive(): drive_v3.Drive {
  * GPS location phones add, and keeps the picture the right way up.
  */
 export async function cleanPhoto(bytes: Buffer, type: PhotoType): Promise<Buffer> {
-  if (type === 'image/gif') return sharp(bytes, { animated: true }).gif().toBuffer();
-  const image = sharp(bytes).rotate();
+  // A small file can unpack to an enormous image, so cap pixels (all frames together) and time.
+  const limits = { limitInputPixels: 50_000_000 };
+  if (type === 'image/gif') {
+    return sharp(bytes, { ...limits, animated: true }).timeout({ seconds: 15 }).gif().toBuffer();
+  }
+  const image = sharp(bytes, limits)
+    .timeout({ seconds: 15 })
+    .rotate()
+    .resize({ width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true });
   if (type === 'image/png') return image.png().toBuffer();
   if (type === 'image/webp') return image.webp({ quality: 88 }).toBuffer();
   return image.jpeg({ quality: 88 }).toBuffer();
