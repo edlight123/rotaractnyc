@@ -11,9 +11,10 @@ import sharp from 'sharp';
  *
  * The folder stays private. The website's own service account needs the
  * Contributor role on it. The ID below is not a secret: it opens nothing
- * without that access. Leave it empty to keep using Firebase Storage.
+ * without that access.
  */
-const DEFAULT_FOLDER_ID = '';
+// Marketing & Communications / Photos & Videos / Website Uploads
+const DEFAULT_FOLDER_ID = '11OI1xe-sLOKgDnt1VnKFVFwysWj_dHrV';
 
 export function drivePhotosFolderId(): string {
   return process.env.DRIVE_PHOTOS_FOLDER_ID?.trim() || DEFAULT_FOLDER_ID;
