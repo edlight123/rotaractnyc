@@ -65,6 +65,9 @@ export const SITE = {
   },
 } as const;
 
+/** How stories written on behalf of the whole club are signed. */
+export const CLUB_BYLINE = 'Rotaract Club at the United Nations';
+
 // Impact statistics — fallback defaults when Firestore has no custom values.
 // Admins can override these from Portal → Admin → Site Settings.
 export const IMPACT_STATS = [

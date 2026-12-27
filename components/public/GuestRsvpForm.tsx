@@ -261,6 +261,13 @@ export default function GuestRsvpForm({
         ) : (
           <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">Check your email for confirmation details.</p>
         )}
+        <p className="mb-6 text-sm text-gray-700 dark:text-gray-300">
+          See photos from our events on{' '}
+          <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand hover:underline">
+            Instagram
+          </a>
+          .
+        </p>
         <div className="p-4 bg-white/60 dark:bg-gray-900/40 rounded-xl">
           <p className="text-sm text-gray-700 dark:text-gray-300">
             💡{' '}
