@@ -24,7 +24,7 @@ const focusAreas = [
 ];
 
 const photos = [
-  { src: '/media/albums/rotary-day-of-service/photo_0002.jpg', alt: 'Gloved hands finishing rows of fresh salads for a community meal' },
+  { src: '/media/about/supper-kitchen.jpg', alt: 'A volunteer carving the main course in the kitchen before a neighborhood supper' },
   { src: '/media/albums/pickleball-2025/photo_0029.jpg', alt: 'Members and friends together at the 2025 pickleball social' },
   { src: '/media/albums/gala-2026/photo_0004.jpg', alt: 'Three guests at the 2026 gala' },
 ];
