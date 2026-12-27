@@ -88,3 +88,16 @@ test('merging an invite keeps only the invited privileges', async () => {
   expect(members[UID].boardTitle).toBeUndefined();
   expect(members[UID].orgEmail).toBeUndefined();
 });
+
+test('alumni records stay alumni after sign-in', async () => {
+  members[INVITE_ID] = { email: 'new@x.org', role: 'board', status: 'alumni', invitedAt: 'now' };
+  expect((await signIn()).accountType).toBe('supporter');
+  expect(members[UID].status).toBe('alumni');
+});
+
+test('an already active member is left alone', async () => {
+  members[INVITE_ID] = { email: 'new@x.org', role: 'member', status: 'pending', invitedAt: 'now' };
+  members[UID] = { email: 'new@x.org', role: 'president', status: 'active' };
+  await signIn();
+  expect(members[UID].role).toBe('president');
+});
