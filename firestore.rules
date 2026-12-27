@@ -93,7 +93,7 @@ service cloud.firestore {
                         .hasAny(['role', 'status', 'orgEmail', 'personalEmail', 'provisioning',
                                  'invitedAt', 'boardTitle', 'roleEmail', 'email',
                                  // These set how much a member owes in dues.
-                                 'joinedAt', 'approvedAt', 'createdAt']);
+                                 'joinedAt', 'approvedAt']);
 
       // Board+ can update any member (role changes, approval, etc.)
       allow update: if isBoard();

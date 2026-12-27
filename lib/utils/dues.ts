@@ -38,14 +38,15 @@ function joinDay(value: unknown): string | null {
 /**
  * What a member owes for a dues year. Anyone who joins on or after January 1
  * pays half for that first year; everyone else pays in full. A member with no
- * date on file pays in full.
+ * date on file pays in full. `createdAt` is never used: people create their own
+ * sign-up record, so it can't be trusted to set a price.
  *
  * Joining means being approved, so someone who signs up in December and is
  * approved in January pays half. A long-standing member whose account is only
  * activated in the spring still has an older `joinedAt`, and pays in full.
  */
 export function quoteDues(
-  member: { memberType?: string; joinedAt?: unknown; approvedAt?: unknown; createdAt?: unknown },
+  member: { memberType?: string; joinedAt?: unknown; approvedAt?: unknown },
   cycle?: CycleLike | null,
 ): DuesQuote {
   const fullAmount = member.memberType === 'student'
@@ -54,7 +55,7 @@ export function quoteDues(
   const startYear = startYearOf(cycle);
   const joinedAt = joinDay(member.joinedAt);
   const alreadyMember = !!joinedAt && joinedAt < `${startYear}-07-01`;
-  const joined = joinDay(member.approvedAt) ?? joinedAt ?? joinDay(member.createdAt);
+  const joined = joinDay(member.approvedAt) ?? joinedAt;
   const prorated = !alreadyMember && !!joined && joined >= `${startYear + 1}-01-01`;
   return { amount: prorated ? Math.round(fullAmount / 2) : fullAmount, fullAmount, prorated };
 }

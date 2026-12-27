@@ -14,7 +14,7 @@ describe('quoteDues', () => {
   });
 
   it('goes by approval, not sign-up', () => {
-    expect(pro({ createdAt: '2026-12-28T15:00:00Z', approvedAt: '2027-01-05T15:00:00Z' }).amount).toBe(4500);
+    expect(pro({ approvedAt: '2027-01-05T15:00:00Z' }).amount).toBe(4500);
     expect(pro({ joinedAt: '2026-12-28T15:00:00Z', approvedAt: '2027-01-05T15:00:00Z' }).amount).toBe(4500);
   });
 
@@ -34,6 +34,10 @@ describe('quoteDues', () => {
 
   it('charges in full when there is no date', () => {
     expect(pro({}).amount).toBe(9000);
+  });
+
+  it('ignores the sign-up date, which the person signing up controls', () => {
+    expect(pro({ createdAt: '2027-02-01T15:00:00Z' } as object).amount).toBe(9000);
   });
 });
 

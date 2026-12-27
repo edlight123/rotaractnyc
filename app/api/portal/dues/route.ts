@@ -78,7 +78,7 @@ export async function GET(request: NextRequest) {
         .collection('members')
         .where('status', 'in', ['active', 'pending'])
         .get();
-      const membersMap: Record<string, { displayName: string; memberType?: string; email: string; joinedAt?: any; approvedAt?: any; createdAt?: any }> = {};
+      const membersMap: Record<string, { displayName: string; memberType?: string; email: string; joinedAt?: any; approvedAt?: any }> = {};
       membersSnap.docs.forEach((d) => {
         const data = d.data();
         if (data.isRoleAccount) return; // org/role logins never owe dues
@@ -88,7 +88,6 @@ export async function GET(request: NextRequest) {
           email: data.email,
           joinedAt: data.joinedAt,
           approvedAt: data.approvedAt,
-          createdAt: data.createdAt,
         };
       });
 
