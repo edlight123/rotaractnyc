@@ -11,6 +11,7 @@ import NextEventNote from '@/components/public/NextEventNote';
 import StoryCard from '@/components/public/StoryCard';
 import HeroSlideshow from '@/components/public/HeroSlideshow';
 import TestimonialsCarousel from '@/components/public/TestimonialsCarousel';
+import InstagramRow from '@/components/public/InstagramRow';
 import MostLikedCarousel from '@/components/public/MostLikedCarousel';
 
 export const revalidate = 300; // ISR: regenerate every 5 minutes
@@ -248,8 +249,10 @@ export default async function HomePage() {
         </section>
       )}
 
+      <InstagramRow />
+
       {/* How to join. The footer carries the "Become a member" button right below. */}
-      <section aria-labelledby="join-heading" className="section-padding bg-gray-50 dark:bg-gray-900">
+      <section aria-labelledby="join-heading" className="section-padding bg-white dark:bg-gray-950">
         <div className="container-page grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div>
             <h2 id="join-heading" className="text-3xl font-display font-bold text-gray-900 dark:text-white sm:text-4xl">How to join</h2>

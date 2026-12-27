@@ -3,6 +3,7 @@ import { adminAuth, adminDb, serializeDoc } from '@/lib/firebase/admin';
 import { cookies } from 'next/headers';
 import { rateLimit, getRateLimitKey, rateLimitResponse } from '@/lib/rateLimit';
 import { notifyNewArticle } from '@/lib/notifications';
+import { CLUB_BYLINE } from '@/lib/constants';
 
 export const dynamic = 'force-dynamic';
 
@@ -235,6 +236,10 @@ export async function PUT(request: NextRequest) {
     if (coverImage !== undefined) updates.coverImage = coverImage;
     if (category !== undefined) updates.category = category;
     if (tags !== undefined) updates.tags = tags;
+    // Club stories are signed by the club. The writer's id stays on the record.
+    if (body.signAsClub === true && isPublisher) {
+      updates.author = { ...existing.author, name: CLUB_BYLINE, photoURL: null };
+    }
     if (isPublished !== undefined) {
       updates.isPublished = isPublished;
       if (isPublished && !wasPublished) {

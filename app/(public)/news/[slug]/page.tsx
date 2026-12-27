@@ -10,6 +10,7 @@ import HeroSection from '@/components/public/HeroSection';
 import StoryCard from '@/components/public/StoryCard';
 import { coverImage } from '@/lib/media/covers';
 import ArticleViewTracker from '@/components/public/ArticleViewTracker';
+import FollowLinks from '@/components/public/FollowLinks';
 import ArticleLikeButton from '@/components/public/ArticleLikeButton';
 
 export const revalidate = 300;
@@ -88,6 +89,11 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
             <div className="mt-10 flex items-center justify-between gap-6">
               <p className="text-sm text-gray-600 dark:text-gray-400">By {article.author.name}</p>
               <ArticleLikeButton slug={slug} initialLikeCount={article.likeCount ?? 0} />
+            </div>
+            <div className="mt-10 rounded-2xl bg-gray-50 p-6 dark:bg-gray-900 sm:p-8">
+              <h2 className="font-display text-xl font-bold text-gray-900 dark:text-white">Follow along between suppers</h2>
+              <p className="mt-2 text-gray-600 dark:text-gray-400">We post photos and upcoming events on Instagram and LinkedIn.</p>
+              <FollowLinks className="mt-5" />
             </div>
           </div>
           <ArticleViewTracker slug={slug} />
