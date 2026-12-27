@@ -136,7 +136,7 @@ export default function ProfileForm({ onSuccess, onToast }: ProfileFormProps) {
         <PhoneInput label="Phone" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} />
         <div className="lg:col-span-2">
           {!form.whatsAppSameAsPhone && (
-            <PhoneInput label="WhatsApp, seen by the board" value={form.whatsAppPhone} onChange={(v) => setForm({ ...form, whatsAppPhone: v })} />
+            <PhoneInput label="WhatsApp" value={form.whatsAppPhone} onChange={(v) => setForm({ ...form, whatsAppPhone: v })} />
           )}
           <label className={`flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-gray-700 dark:text-gray-300 ${form.whatsAppSameAsPhone ? 'sm:mt-6' : ''}`}>
             <input
