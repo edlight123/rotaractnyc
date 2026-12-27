@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { adminAuth, adminDb, serializeDoc } from '@/lib/firebase/admin';
 import { createTransaction } from '@/lib/services/finance';
+import { dedupeDues, isDuesSettled, pickDuesRecord, quoteDues } from '@/lib/utils/dues';
 import Stripe from 'stripe';
 import { rateLimit, getRateLimitKey, rateLimitResponse } from '@/lib/rateLimit';
 
@@ -70,23 +71,37 @@ export async function GET(request: NextRequest) {
         .collection('memberDues')
         .where('cycleId', '==', cycle.id)
         .get();
-      const allDues = allDuesSnap.docs.map((d) => serializeDoc({ id: d.id, ...d.data() }));
+      const allDues = dedupeDues<any>(allDuesSnap.docs.map((d) => serializeDoc({ id: d.id, ...d.data() })));
 
       // Get all active members for name lookup
       const membersSnap = await adminDb
         .collection('members')
         .where('status', 'in', ['active', 'pending'])
         .get();
-      const membersMap: Record<string, { displayName: string; memberType?: string; email: string }> = {};
+      const membersMap: Record<string, { displayName: string; memberType?: string; email: string; joinedAt?: any; approvedAt?: any; createdAt?: any }> = {};
       membersSnap.docs.forEach((d) => {
         const data = d.data();
         if (data.isRoleAccount) return; // org/role logins never owe dues
-        membersMap[d.id] = { displayName: data.displayName, memberType: data.memberType, email: data.email };
+        membersMap[d.id] = {
+          displayName: data.displayName,
+          memberType: data.memberType,
+          email: data.email,
+          joinedAt: data.joinedAt,
+          approvedAt: data.approvedAt,
+          createdAt: data.createdAt,
+        };
       });
 
       // Enrich dues records with member names
+      // Unpaid records show today's price, not the one stored when a reminder went out.
       const enrichedDues = allDues.map((d: any) => ({
         ...d,
+        ...(d.status === 'UNPAID' && membersMap[d.memberId]
+          ? {
+              memberType: membersMap[d.memberId].memberType || d.memberType || 'professional',
+              amount: quoteDues(membersMap[d.memberId], cycle).amount,
+            }
+          : {}),
         memberName: membersMap[d.memberId]?.displayName || 'Unknown',
         memberEmail: membersMap[d.memberId]?.email || '',
       }));
@@ -112,7 +127,7 @@ export async function GET(request: NextRequest) {
           memberEmail: m.email,
           memberType: m.memberType || 'professional',
           status: 'UNPAID' as const,
-          amount: 0,
+          amount: quoteDues(m, cycle).amount,
         }));
 
       return NextResponse.json({ cycle, allDues: enrichedDues, membersWithoutDues, stats });
@@ -123,12 +138,16 @@ export async function GET(request: NextRequest) {
       .collection('memberDues')
       .where('memberId', '==', uid)
       .where('cycleId', '==', cycle.id)
-      .limit(1)
       .get();
+    const dues = pickDuesRecord<any>(duesSnap.docs.map((d) => serializeDoc({ id: d.id, ...d.data() }))) ?? null;
 
-    const dues = duesSnap.empty ? null : serializeDoc({ id: duesSnap.docs[0].id, ...duesSnap.docs[0].data() });
+    const me = (await adminDb.collection('members').doc(uid).get()).data() ?? {};
+    const quote = {
+      professional: quoteDues({ ...me, memberType: 'professional' }, cycle),
+      student: quoteDues({ ...me, memberType: 'student' }, cycle),
+    };
 
-    return NextResponse.json({ cycle, dues });
+    return NextResponse.json({ cycle, dues, quote });
   } catch (error) {
     console.error('Error fetching dues:', error);
     return NextResponse.json({ error: 'Failed to fetch dues' }, { status: 500 });
@@ -174,9 +193,17 @@ export async function POST(request: NextRequest) {
 
     const cycleData = cycleSnap.docs[0].data();
     const cycle = { id: cycleSnap.docs[0].id, ...cycleData };
-    const amount = memberType === 'student'
-      ? (cycleData.amountStudent ?? 7000)
-      : (cycleData.amountProfessional ?? 9000);
+    const { amount, prorated } = quoteDues({ ...member, memberType }, cycleData);
+
+    const existingSnap = await adminDb
+      .collection('memberDues')
+      .where('memberId', '==', uid)
+      .where('cycleId', '==', cycle.id)
+      .get();
+    const existing = pickDuesRecord<any>(existingSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
+    if (existing && isDuesSettled(existing.status)) {
+      return NextResponse.json({ error: 'Your dues for this year are already settled.' }, { status: 409 });
+    }
 
     // Check if Stripe is configured
     if (!process.env.STRIPE_SECRET_KEY) {
@@ -198,15 +225,8 @@ export async function POST(request: NextRequest) {
 
     // Create or get existing memberDues record
     let duesDocId: string;
-    const existingSnap = await adminDb
-      .collection('memberDues')
-      .where('memberId', '==', uid)
-      .where('cycleId', '==', cycle.id)
-      .limit(1)
-      .get();
-
-    if (!existingSnap.empty) {
-      duesDocId = existingSnap.docs[0].id;
+    if (existing) {
+      duesDocId = existing.id;
     } else {
       const newDoc = await adminDb.collection('memberDues').add({
         memberId: uid,
@@ -230,7 +250,7 @@ export async function POST(request: NextRequest) {
             unit_amount: amount,
             product_data: {
               name: `Rotaract NYC Annual Dues – ${memberType === 'student' ? 'Student' : 'Professional'}`,
-              description: `${(cycle as any).name || 'Annual'} membership dues`,
+              description: `${(cycle as any).name || 'Annual'} membership dues${prorated ? ', half-year rate' : ''}`,
             },
           },
           quantity: 1,
@@ -288,12 +308,8 @@ export async function PATCH(request: NextRequest) {
           .collection('memberDues')
           .where('memberId', '==', memberId)
           .where('cycleId', '==', cycleId)
-          .limit(1)
           .get();
-
-        if (!existingSnap.empty) {
-          duesDocId = existingSnap.docs[0].id;
-        }
+        duesDocId = pickDuesRecord<any>(existingSnap.docs.map((d) => ({ id: d.id, ...d.data() })))?.id;
       }
 
       const resolvedAmount = amount || 0;
@@ -303,6 +319,8 @@ export async function PATCH(request: NextRequest) {
         // Update existing record
         await adminDb.collection('memberDues').doc(duesDocId).update({
           status: 'PAID_OFFLINE',
+          ...(resolvedAmount ? { amount: resolvedAmount } : {}),
+          ...(memberType ? { memberType } : {}),
           paidAt,
           paymentMethod: paymentMethod || 'cash',
           approvedBy: user.uid,

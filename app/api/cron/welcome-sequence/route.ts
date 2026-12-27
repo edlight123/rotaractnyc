@@ -22,7 +22,7 @@ import {
   duesNudgeEmail,
   oneWeekCheckInEmail,
 } from '@/lib/email/templates';
-import { SITE } from '@/lib/constants';
+import { quoteDues } from '@/lib/utils/dues';
 import type { Member } from '@/types';
 
 // ── Constants ──────────────────────────────────────────────────────────────
@@ -92,6 +92,9 @@ export async function GET(request: Request) {
       (doc) => ({ id: doc.id, ...doc.data() }) as Member,
     );
 
+    const cycleSnap = await adminDb.collection('duesCycles').where('isActive', '==', true).limit(1).get();
+    const activeCycle = cycleSnap.docs[0]?.data() ?? null;
+
     for (const member of members) {
       const days = daysSince(member.joinedAt);
 
@@ -130,7 +133,7 @@ export async function GET(request: Request) {
           const duesSnap = await adminDb
             .collection('memberDues')
             .where('memberId', '==', member.id)
-            .where('status', 'in', ['PAID', 'WAIVED'])
+            .where('status', 'in', ['PAID', 'PAID_OFFLINE', 'WAIVED'])
             .limit(1)
             .get();
 
@@ -141,10 +144,7 @@ export async function GET(request: Request) {
           } else if (await alreadySent(member.id, 'dues_nudge')) {
             summary.skipped++;
           } else {
-            const amount =
-              member.memberType === 'student'
-                ? SITE.dues.student
-                : SITE.dues.professional;
+            const { amount } = quoteDues(member, activeCycle);
 
             const email = duesNudgeEmail(member.displayName, formatAmount(amount));
             const result = await sendEmail({

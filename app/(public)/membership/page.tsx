@@ -139,7 +139,8 @@ export default function MembershipPage() {
           </div>
 
           <p className="text-sm text-gray-600 dark:text-gray-400 mt-6">
-            The Rotary year runs July 1 – June 30. Dues can be paid online or in person.
+            The Rotary year runs from July 1 to June 30. If you join between January and June, you pay half
+            for your first year: $45 for professionals or $35 for students. Dues can be paid online or in person.
           </p>
         </div>
       </section>

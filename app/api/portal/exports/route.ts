@@ -1,3 +1,4 @@
+import { dedupeDues } from '@/lib/utils/dues';
 import { NextRequest } from 'next/server';
 import { adminAuth, adminDb } from '@/lib/firebase/admin';
 import { rateLimit, getRateLimitKey, rateLimitResponse } from '@/lib/rateLimit';
@@ -121,8 +122,7 @@ async function exportDues(): Promise<string> {
     'Member Name', 'Email', 'Cycle', 'Amount', 'Status', 'Paid At', 'Payment Method',
   ];
 
-  const rows = duesSnapshot.docs.map((doc) => {
-    const d = doc.data();
+  const rows = dedupeDues<any>(duesSnapshot.docs.map((doc) => doc.data())).map((d) => {
     const member = memberMap.get(d.memberId) || { displayName: '', email: '' };
     return [
       safeField(member.displayName),

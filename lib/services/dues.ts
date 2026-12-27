@@ -2,6 +2,7 @@
  * Dues cycle & payment operations (server-side).
  */
 import { adminDb } from '@/lib/firebase/admin';
+import { pickDuesRecord } from '@/lib/utils/dues';
 import type { DuesCycle, MemberDues, DuesPaymentStatus } from '@/types';
 
 const CYCLES = 'duesCycles';
@@ -40,11 +41,15 @@ export async function getMemberDues(memberId: string, cycleId?: string): Promise
     .collection(MEMBER_DUES)
     .where('memberId', '==', memberId);
   if (cycleId) q = q.where('cycleId', '==', cycleId);
-  q = q.orderBy('createdAt', 'desc').limit(1);
 
+  // Sorted here, not in the query: Firestore leaves out documents that lack
+  // the orderBy field, which hid the records created by dues reminders and
+  // made every payment add a second one.
   const snap = await q.get();
-  if (snap.empty) return null;
-  return { id: snap.docs[0].id, ...snap.docs[0].data() } as MemberDues;
+  const records = snap.docs
+    .map((d) => ({ id: d.id, ...d.data() }) as MemberDues)
+    .sort((x, y) => String(y.createdAt ?? '').localeCompare(String(x.createdAt ?? '')));
+  return (cycleId ? pickDuesRecord(records) : records[0]) ?? null;
 }
 
 export async function getAllDuesForCycle(cycleId: string): Promise<MemberDues[]> {
@@ -69,6 +74,7 @@ export async function recordDuesPayment(data: {
     await adminDb.collection(MEMBER_DUES).doc(existing.id).update({
       status: data.status,
       amount: data.amount,
+      memberType: data.memberType,
       paidAt: new Date().toISOString(),
       stripePaymentId: data.stripePaymentId || null,
     });

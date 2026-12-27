@@ -1,3 +1,4 @@
+import { dedupeDues } from '@/lib/utils/dues';
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { adminAuth, adminDb } from '@/lib/firebase/admin';
@@ -110,12 +111,12 @@ export async function GET(request: NextRequest) {
           : 0;
 
     // ── Dues ─────────────────────────────────────────────────────────────
+    const duesRecords = dedupeDues<any>(duesSnap.docs.map((d) => d.data()));
     let totalPaid = 0;
     let totalUnpaid = 0;
     let totalRevenue = 0;
 
-    for (const doc of duesSnap.docs) {
-      const d = doc.data();
+    for (const d of duesRecords) {
       const status = d.status as string;
       if (status === 'PAID' || status === 'PAID_OFFLINE' || status === 'WAIVED') {
         totalPaid++;
@@ -233,8 +234,7 @@ export async function GET(request: NextRequest) {
 
     const cycleMap = new Map<string, { paid: number; total: number }>();
 
-    for (const doc of duesSnap.docs) {
-      const d = doc.data();
+    for (const d of duesRecords) {
       const cycleId = (d.cycleId ?? 'Unknown') as string;
       const cycleName = cycleNameMap.get(cycleId) ?? cycleId;
       if (!cycleMap.has(cycleName)) {

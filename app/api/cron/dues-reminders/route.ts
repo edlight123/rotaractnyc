@@ -11,7 +11,7 @@ import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebase/admin';
 import { sendEmail } from '@/lib/email/send';
 import { duesReminderEmail } from '@/lib/email/templates';
-import { SITE } from '@/lib/constants';
+import { isDuesSettled, pickDuesRecord, quoteDues } from '@/lib/utils/dues';
 import { getCurrentRotaryYear } from '@/lib/utils/rotaryYear';
 import type { Member, DuesPaymentStatus } from '@/types';
 
@@ -53,6 +53,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ sent: 0, skipped: 0, errors: 0, message: 'No active dues cycle' });
     }
     const activeCycleId = cycleSnap.docs[0].id;
+    const activeCycle = cycleSnap.docs[0].data();
 
     // 1. Fetch all active members
     const membersSnap = await adminDb
@@ -73,16 +74,19 @@ export async function GET(request: Request) {
           .collection('memberDues')
           .where('memberId', '==', member.id)
           .where('cycleId', '==', activeCycleId)
-          .limit(1)
           .get();
 
-        const duesDoc = duesSnap.docs[0];
-        const duesData = duesDoc?.data() as
-          | { status: DuesPaymentStatus; amount?: number; lastDuesReminder?: string; reminderCount?: number }
-          | undefined;
+        const duesData = pickDuesRecord(
+          duesSnap.docs.map((doc) => ({ ...doc.data(), ref: doc.ref })) as {
+            ref: FirebaseFirestore.DocumentReference;
+            status: DuesPaymentStatus;
+            lastDuesReminder?: string;
+            reminderCount?: number;
+          }[],
+        );
 
         // Skip members who have already paid / been waived
-        if (duesData && duesData.status !== 'UNPAID') {
+        if (duesData && isDuesSettled(duesData.status)) {
           skipped++;
           continue;
         }
@@ -97,11 +101,7 @@ export async function GET(request: Request) {
         }
 
         // Determine the amount owed
-        const amount =
-          duesData?.amount ??
-          (member.memberType === 'student'
-            ? SITE.dues.student
-            : SITE.dues.professional);
+        const { amount } = quoteDues(member, activeCycle);
 
         // Build & send the email
         const email = duesReminderEmail(
@@ -126,8 +126,8 @@ export async function GET(request: Request) {
         const now = new Date().toISOString();
         const reminderCount = (duesData?.reminderCount ?? 0) + 1;
 
-        if (duesDoc) {
-          await duesDoc.ref.update({
+        if (duesData) {
+          await duesData.ref.update({
             lastDuesReminder: now,
             reminderCount,
           });
@@ -137,12 +137,11 @@ export async function GET(request: Request) {
             memberId: member.id,
             cycleId: activeCycleId,
             status: 'UNPAID' as DuesPaymentStatus,
-            amount:
-              member.memberType === 'student'
-                ? SITE.dues.student
-                : SITE.dues.professional,
+            memberType: member.memberType ?? 'professional',
+            amount,
             lastDuesReminder: now,
             reminderCount,
+            createdAt: now,
           });
         }
 

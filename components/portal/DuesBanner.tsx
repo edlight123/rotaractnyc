@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { SITE } from '@/lib/constants';
 import { formatCurrency } from '@/lib/utils/format';
 import type { DuesPaymentStatus } from '@/types';
 
@@ -9,14 +8,15 @@ interface DuesBannerProps {
   status: DuesPaymentStatus;
   cycleName?: string;
   memberType?: 'professional' | 'student';
+  /** What this member owes, in cents. */
+  amount: number;
   className?: string;
 }
 
-export default function DuesBanner({ status, cycleName = '2025-2026', memberType, className }: DuesBannerProps) {
+export default function DuesBanner({ status, cycleName = '2025-2026', memberType, amount, className }: DuesBannerProps) {
   if (status === 'PAID' || status === 'PAID_OFFLINE' || status === 'WAIVED') return null;
 
   const resolvedType = memberType || 'professional';
-  const amount = resolvedType === 'student' ? SITE.dues.student : SITE.dues.professional;
 
   return (
     <section
