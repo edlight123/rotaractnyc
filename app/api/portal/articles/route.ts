@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { adminAuth, adminDb, serializeDoc } from '@/lib/firebase/admin';
 import { cookies } from 'next/headers';
+import { revalidatePath } from 'next/cache';
 import { rateLimit, getRateLimitKey, rateLimitResponse } from '@/lib/rateLimit';
 import { notifyNewArticle } from '@/lib/notifications';
 import { CLUB_BYLINE } from '@/lib/constants';
@@ -8,6 +9,15 @@ import { CLUB_BYLINE } from '@/lib/constants';
 export const dynamic = 'force-dynamic';
 
 // ─── Helpers ───
+
+/** Public story pages are saved copies, so refresh them as soon as a story changes. */
+function refreshPublicStories(...slugs: Array<string | undefined>) {
+  revalidatePath('/');
+  revalidatePath('/news');
+  for (const slug of Array.from(new Set(slugs))) {
+    if (slug) revalidatePath(`/news/${slug}`);
+  }
+}
 
 /**
  * Contributor model:
@@ -144,6 +154,7 @@ export async function POST(request: NextRequest) {
     };
 
     const docRef = await adminDb.collection('articles').add(articleData);
+    refreshPublicStories(articleData.slug);
 
     // If published on creation, push-notify members (best-effort, non-blocking).
     if (articleData.isPublished) {
@@ -248,6 +259,7 @@ export async function PUT(request: NextRequest) {
     }
 
     await docRef.update(updates);
+    refreshPublicStories(existing.slug, updates.slug);
 
     // Push-notify members the first time an article goes from draft → published.
     if (updates.isPublished === true && !wasPublished) {
@@ -306,6 +318,7 @@ export async function DELETE(request: NextRequest) {
     }
 
     await docRef.delete();
+    refreshPublicStories(existingArticle.slug);
 
     return NextResponse.json({ success: true });
   } catch (err) {

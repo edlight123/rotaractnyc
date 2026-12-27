@@ -17,6 +17,15 @@ import ArticleLikeButton from '@/components/public/ArticleLikeButton';
 
 export const revalidate = 300;
 
+/**
+ * Without this, Next.js renders the page from the database on every visit and
+ * `revalidate` has no effect. An empty list means: build each page on its first
+ * visit, then serve the saved copy until it is due for a refresh.
+ */
+export function generateStaticParams() {
+  return [];
+}
+
 const prose =
   'prose prose-lg leading-relaxed dark:prose-invert prose-headings:font-display prose-a:text-cranberry dark:prose-a:text-cranberry-300 prose-img:rounded-2xl prose-h2:mt-0 prose-h2:text-balance lg:prose-h2:text-4xl';
 const trim = '[&>:first-child]:mt-0 [&>:last-child]:mb-0';

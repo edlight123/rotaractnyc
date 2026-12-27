@@ -12,17 +12,11 @@ export const metadata: Metadata = generateMeta({
   path: '/events',
 });
 
-export default async function EventsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ host?: string }>;
-}) {
-  const [events, { host }] = await Promise.all([getPublicEvents(), searchParams]);
-  // ?host= makes a filtered view shareable and is the target of the weekly
-  // digest's "See all N community & partner events" link. Resolved here rather
-  // than in the client component so the cards stay in the server HTML.
-  const initialHost =
-    host === 'rotaract' || host === 'rotary' || host === 'community' ? host : 'all';
+export default async function EventsPage() {
+  // Do not read searchParams here: that makes Next.js rebuild the page from the
+  // database on every visit, and leaves no saved copy to show in an outage.
+  // EventsFilter picks up ?host= in the browser instead.
+  const events = await getPublicEvents();
 
   return (
     <>
@@ -35,7 +29,7 @@ export default async function EventsPage({
 
       <section className="bg-white pb-24 pt-10 dark:bg-gray-950">
         <div className="container-page">
-          <EventsFilter events={events} initialHost={initialHost} />
+          <EventsFilter events={events} />
         </div>
       </section>
     </>
