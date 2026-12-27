@@ -51,6 +51,8 @@ export interface Member {
   isSystemAccount?: boolean;
   invitedAt?: string;
   joinedAt: string;
+  /** When a pending member became active. Written by the server only. */
+  approvedAt?: string;
   alumniSince?: string;            // ISO date when member became alumni
   updatedAt?: string;
 }

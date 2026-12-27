@@ -106,6 +106,7 @@ export async function POST(request: Request) {
             displayName: decoded.name || inviteData.displayName || '',
             photoURL: decoded.picture || inviteData.photoURL || '',
             status: statusAfterSignIn(inviteData.status),
+            ...(inviteData.status === 'pending' ? { approvedAt: new Date().toISOString() } : {}),
             updatedAt: new Date().toISOString(),
           };
           if (inviteData.onboardingComplete === undefined) {
@@ -133,6 +134,7 @@ export async function POST(request: Request) {
             email: verifiedEmail,
             role: inviteData.role || 'member',
             status: statusAfterSignIn(inviteData.status),
+            ...(inviteData.status === 'pending' ? { approvedAt: new Date().toISOString() } : {}),
             updatedAt: new Date().toISOString(),
           };
           // Strip undefineds (Firestore rejects them)

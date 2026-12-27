@@ -397,6 +397,10 @@ export async function PATCH(request: NextRequest) {
 
     if (status && ['pending', 'active', 'inactive', 'alumni'].includes(status)) {
       updates.status = status;
+      // The day someone becomes a member; decides full or half-year dues.
+      if (status === 'active' && memberDoc.data()?.status === 'pending') {
+        updates.approvedAt = updates.updatedAt;
+      }
     }
 
     // Role-change permissions:

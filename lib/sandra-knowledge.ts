@@ -40,7 +40,7 @@ MEMBERSHIP TYPES
 - Associate member: an active Rotaractor from another club who takes part in RCUN. Associates pay no RCUN dues (Rotary doesn't charge dues twice), so they pay the standard non-member rate for events and don't receive member perks or a vote. After three months they're expected to join a committee and participate. An Associate can become a full member anytime by paying dues.
 
 DUES & PAYMENTS
-- The club charges annual dues (a student rate and a professional rate). Amounts are set by the board each year — for the current amount, contact the Membership committee or see the membership page. Do NOT state a specific dollar figure unless the person already knows it.
+- The club charges annual dues (a student rate and a professional rate). People who join between January and June pay half for their first year. Amounts are set by the board each year — for the current amount, contact the Membership committee or see the membership page. Do NOT state a specific dollar figure unless the person already knows it.
 - Payments: Venmo @rotaract-attheunitednations, or via the website.
 `;
 

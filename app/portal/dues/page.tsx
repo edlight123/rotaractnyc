@@ -14,6 +14,7 @@ import Input from '@/components/ui/Input';
 import PageHeader from '@/components/portal/PageHeader';
 import { SITE } from '@/lib/constants';
 import { formatCurrency } from '@/lib/utils/format';
+import type { DuesQuote } from '@/lib/utils/dues';
 import type { DuesPaymentStatus, PaymentMethod } from '@/types';
 
 const STATUS_BADGES: Record<DuesPaymentStatus, { variant: 'green' | 'azure' | 'red' | 'gold'; label: string }> = {
@@ -42,6 +43,7 @@ interface MemberWithoutDues {
   memberEmail: string;
   memberType: string;
   status: 'UNPAID';
+  amount: number;
 }
 
 export default function DuesPage() {
@@ -56,6 +58,8 @@ export default function DuesPage() {
   const [duesStatus, setDuesStatus] = useState<DuesPaymentStatus>('UNPAID');
   const [cycleName, setCycleName] = useState('2025-2026');
   const [cycleAmounts, setCycleAmounts] = useState({ professional: SITE.dues.professional, student: SITE.dues.student });
+  // The server works out half-year rates from the member's join date.
+  const [quote, setQuote] = useState<Record<'professional' | 'student', DuesQuote> | null>(null);
   // No active cycle → payment is impossible; show a "not open yet" state instead of the pay UI.
   const [hasActiveCycle, setHasActiveCycle] = useState(false);
 
@@ -109,6 +113,7 @@ export default function DuesPage() {
             student: duesData.cycle.amountStudent ?? SITE.dues.student,
           });
         }
+        setQuote(duesData?.quote ?? null);
         setPaymentSettings(paySettings);
         setPaymentForm(paySettings);
       } catch { /* defaults */ } finally { setLoading(false); }
@@ -152,7 +157,9 @@ export default function DuesPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab, isTreasurer]);
 
-  const amount = selectedType === 'student' ? cycleAmounts.student : cycleAmounts.professional;
+  const fullAmount = selectedType === 'student' ? cycleAmounts.student : cycleAmounts.professional;
+  const amount = quote?.[selectedType].amount ?? fullAmount;
+  const isHalfYear = quote?.[selectedType].prorated ?? false;
 
   const handlePay = async () => {
     setPaying(true);
@@ -283,7 +290,7 @@ export default function DuesPage() {
       memberName: m.memberName,
       memberEmail: m.memberEmail,
       memberType: m.memberType as 'professional' | 'student',
-      amount: 0,
+      amount: m.amount,
       status: 'UNPAID' as DuesPaymentStatus,
       hasDuesRecord: false,
     })),
@@ -328,6 +335,11 @@ export default function DuesPage() {
                   </span>
                 )}
               </p>
+              {canPay && isHalfYear && (
+                <p className="mt-1.5 text-sm text-gray-600 dark:text-gray-400">
+                  Half of the full {formatCurrency(fullAmount)}, because you joined in the second half of the Rotary year.
+                </p>
+              )}
               {!canPay && <p className="mt-1.5 text-sm text-gray-600 dark:text-gray-400">{duesNote}</p>}
             </div>
             {canPay && (
@@ -358,6 +370,7 @@ export default function DuesPage() {
               <h2 className="font-display text-lg font-bold text-gray-900 dark:text-white">Good to know</h2>
               <ul className="mt-4 max-w-sm space-y-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
                 <li>The Rotary year runs from July 1 to June 30, with a 30-day grace period after it ends.</li>
+                <li>Members who join between January and June pay half for their first year.</li>
                 <li>Dues include your registration with Rotary International.</li>
                 <li>If paying is a problem, talk to the treasurer.</li>
               </ul>

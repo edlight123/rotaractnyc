@@ -9,6 +9,7 @@ import type { DuesPaymentStatus } from '@/types';
 interface DuesInfo {
   status: DuesPaymentStatus;
   cycleName: string;
+  /** What this member owes now, in cents; 0 until loaded. */
   amount: number;
   /** True only when an active dues cycle exists — no cycle means dues aren't collectable yet. */
   hasCycle: boolean;
@@ -38,14 +39,15 @@ export function useDues(): DuesInfo {
         setHasCycle(!!data?.cycle);
         if (data?.dues?.status) setStatus(data.dues.status);
         if (data?.cycle?.name) setCycleName(data.cycle.name);
-        if (data?.dues?.amount) setAmount(data.dues.amount);
+        const owed = data?.quote?.[member.memberType === 'student' ? 'student' : 'professional']?.amount;
+        setAmount(data?.dues?.status && data.dues.status !== 'UNPAID' ? data.dues.amount ?? 0 : owed ?? 0);
       } catch {
         // Default to UNPAID
       } finally {
         setLoading(false);
       }
     })();
-  }, [member?.id]);
+  }, [member?.id, member?.memberType]);
 
   return { status, cycleName, amount, hasCycle, loading };
 }

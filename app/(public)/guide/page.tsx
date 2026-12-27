@@ -63,7 +63,7 @@ const portalSections = [
   {
     title: 'Dues & Billing',
     description: 'View your dues status for the current cycle. Pay online via Stripe, or submit proof of an offline payment (Zelle, Venmo, CashApp).',
-    tips: ['Professional members pay $90 a year and students pay $70. The Rotary year runs July 1 to June 30.', 'A banner will appear at the top of the portal if dues are unpaid.'],
+    tips: ['Professional members pay $90 a year and students pay $70. The Rotary year runs July 1 to June 30.', 'If you join between January and June, you pay half for your first year.', 'A banner will appear at the top of the portal if dues are unpaid.'],
   },
   {
     title: 'Articles',

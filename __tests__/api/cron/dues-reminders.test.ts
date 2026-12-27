@@ -173,6 +173,20 @@ describe('GET /api/cron/dues-reminders', () => {
     );
   });
 
+  it('does not remind someone who paid but still has an unpaid copy', async () => {
+    const data = (adminDb as any).__mockData;
+    data.duesCycles = [{ _id: 'cycle-1', _data: { isActive: true, startDate: '2025-07-01' } }];
+    data.members = [{ _id: 'user-1', _data: { status: 'active', email: 'alice@example.com', displayName: 'Alice Test' } }];
+    data.memberDues = [
+      { _id: 'dues-1', _data: { memberId: 'user-1', cycleId: 'cycle-1', status: 'UNPAID', amount: 9000 } },
+      { _id: 'dues-2', _data: { memberId: 'user-1', cycleId: 'cycle-1', status: 'PAID', amount: 9000 } },
+    ];
+
+    const res = await GET(makeRequest({ authorization: 'Bearer cron-test-secret' }));
+    expect(await res.json()).toMatchObject({ sent: 0, skipped: 1 });
+    expect(mockSendEmail).not.toHaveBeenCalled();
+  });
+
   it('skips members whose dues are already paid', async () => {
     const data = (adminDb as any).__mockData;
     data.duesCycles = [

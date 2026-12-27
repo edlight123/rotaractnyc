@@ -220,7 +220,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const router = useRouter();
   const { user, member, signOut, loading } = useAuth();
-  const { status: duesStatus, hasCycle: duesCycleOpen, cycleName: duesCycleName } = useDues();
+  const { status: duesStatus, hasCycle: duesCycleOpen, cycleName: duesCycleName, amount: duesAmount } = useDues();
   const unread = useUnreadCounts(!!member);
   const isAdmin = member?.role === 'board' || member?.role === 'president' || member?.role === 'treasurer';
   const { data: pendingMembers } = usePendingMembers(!!member && isAdmin);
@@ -549,7 +549,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
               the full main area and looking mismatched. */}
           <div className="max-w-5xl mx-auto">
             {/* On the dashboard only, so it doesn't push every other page down. Needs an open cycle: otherwise payment is impossible. */}
-            {pathname === '/portal' && duesStatus === 'UNPAID' && duesCycleOpen && <div className="mb-5"><DuesBanner status={duesStatus} cycleName={duesCycleName} memberType={member?.memberType} /></div>}
+            {pathname === '/portal' && duesStatus === 'UNPAID' && duesCycleOpen && duesAmount > 0 && <div className="mb-5"><DuesBanner amount={duesAmount} status={duesStatus} cycleName={duesCycleName} memberType={member?.memberType} /></div>}
             {pathname === '/portal' && <AnnouncementBanner />}
             {children}
           </div>
