@@ -6,6 +6,7 @@ let mockRole = 'president';
 const mockUpdate = jest.fn();
 const draft = { title: 'T', slug: 't', isPublished: false, author: { id: 'u1', name: 'A Writer', photoURL: 'x' } };
 
+jest.mock('next/cache', () => ({ revalidatePath: jest.fn() }));
 jest.mock('next/headers', () => ({ cookies: async () => ({ get: () => ({ value: 'session' }) }) }));
 jest.mock('@/lib/notifications', () => ({ notifyNewArticle: jest.fn() }));
 jest.mock('@/lib/rateLimit', () => ({

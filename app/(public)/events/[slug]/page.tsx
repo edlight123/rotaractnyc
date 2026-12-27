@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -19,6 +20,15 @@ import EventDonateSection from '@/components/public/EventDonateSection';
 import TicketScarcity from '@/components/public/TicketScarcity';
 
 export const revalidate = 120; // 2 min — event details change more frequently
+
+/**
+ * Without this, Next.js renders the page from the database on every visit and
+ * `revalidate` has no effect. An empty list means: build each page on its first
+ * visit, then serve the saved copy until it is due for a refresh.
+ */
+export function generateStaticParams() {
+  return [];
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -442,6 +452,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               if (allTiersSoldOrExpired || eventFull) return null;
               return (
                 <>
+                  <Suspense fallback={null}>
                   <GuestRsvpForm
                     eventId={event.id}
                     eventSlug={event.slug}
@@ -453,6 +464,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
                     earlyBirdDeadline={event.pricing?.earlyBirdDeadline}
                     tiers={event.pricing?.tiers}
                   />
+                  </Suspense>
 
                   {/* Member login link */}
                   <div className="mt-4 text-center">

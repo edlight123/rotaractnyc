@@ -1,7 +1,8 @@
 'use client';
 
 /**
- * useUnreadCounts — polls /api/portal/unread-counts on a 30s interval.
+ * useUnreadCounts — refreshes /api/portal/unread-counts every 5 minutes
+ * while the tab is visible, and when the member comes back to it.
  *
  * Used by the mobile bottom-nav and the desktop sidebar to render unread
  * badges on Messages and Announcements. Also calls navigator.setAppBadge()
@@ -15,7 +16,10 @@ interface Counts {
   announcements: number;
 }
 
-const POLL_MS = 30_000;
+// Every refresh costs database reads for every open tab, so keep this slow and
+// skip it entirely while the tab is in the background.
+const POLL_MS = 5 * 60_000;
+const MIN_GAP_MS = 60_000;
 
 export function useUnreadCounts(enabled: boolean = true): Counts {
   const [counts, setCounts] = useState<Counts>({ messages: 0, announcements: 0 });
@@ -23,9 +27,12 @@ export function useUnreadCounts(enabled: boolean = true): Counts {
   useEffect(() => {
     if (!enabled) return;
     let cancelled = false;
-    let timer: ReturnType<typeof setInterval> | null = null;
+    let lastFetch = 0;
 
     async function fetchCounts() {
+      if (document.visibilityState === 'hidden') return;
+      if (Date.now() - lastFetch < MIN_GAP_MS) return;
+      lastFetch = Date.now();
       try {
         const res = await fetch('/api/portal/unread-counts', { credentials: 'include' });
         if (!res.ok || cancelled) return;
@@ -52,7 +59,7 @@ export function useUnreadCounts(enabled: boolean = true): Counts {
     }
 
     fetchCounts();
-    timer = setInterval(fetchCounts, POLL_MS);
+    const timer = setInterval(fetchCounts, POLL_MS);
 
     // Refetch when tab regains focus
     const onFocus = () => fetchCounts();
@@ -60,7 +67,7 @@ export function useUnreadCounts(enabled: boolean = true): Counts {
 
     return () => {
       cancelled = true;
-      if (timer) clearInterval(timer);
+      clearInterval(timer);
       window.removeEventListener('focus', onFocus);
     };
   }, [enabled]);

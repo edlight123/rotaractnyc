@@ -108,7 +108,9 @@ export default function AnnouncementsPage() {
 
   useEffect(() => {
     fetchAnnouncements();
-    const interval = setInterval(fetchAnnouncements, 60_000);
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') fetchAnnouncements();
+    }, 5 * 60_000);
     return () => clearInterval(interval);
   }, [fetchAnnouncements]);
 

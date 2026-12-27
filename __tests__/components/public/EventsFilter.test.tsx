@@ -27,6 +27,8 @@ function evt(over: Partial<RotaractEvent>): RotaractEvent {
 }
 
 describe('EventsFilter host chips', () => {
+  afterEach(() => window.history.replaceState(null, '', '/'));
+
   const events = [
     evt({ id: 'a', title: 'Our Supper', slug: 'our-supper', host: 'rotaract' }),
     evt({ id: 'b', title: 'District Conference', slug: 'district', host: 'rotary', hostName: 'District 7230' }),
@@ -47,21 +49,24 @@ describe('EventsFilter host chips', () => {
     expect(screen.getByRole('heading', { name: 'Hunger Project Gala' })).toBeInTheDocument();
   });
 
-  it('seeds the filter from initialHost="community"', () => {
-    render(<EventsFilter events={events} initialHost="community" />);
+  it('seeds the filter from ?host=community', () => {
+    window.history.replaceState(null, '', '/events?host=community');
+    render(<EventsFilter events={events} />);
     expect(screen.getByRole('heading', { name: 'Hunger Project Gala' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Our Supper' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'District Conference' })).not.toBeInTheDocument();
   });
 
-  it('shows everything when initialHost is omitted', () => {
+  it('ignores an unknown ?host= value', () => {
+    window.history.replaceState(null, '', '/events?host=nonsense');
     render(<EventsFilter events={events} />);
     expect(screen.getByRole('heading', { name: 'Our Supper' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'District Conference' })).toBeInTheDocument();
   });
 
   it('treats an event with no host as a Rotaract event', () => {
-    render(<EventsFilter events={[evt({ id: 'z', title: 'Legacy Event', slug: 'legacy' })]} initialHost="rotaract" />);
+    window.history.replaceState(null, '', '/events?host=rotaract');
+    render(<EventsFilter events={[evt({ id: 'z', title: 'Legacy Event', slug: 'legacy' })]} />);
     expect(screen.getByRole('heading', { name: 'Legacy Event' })).toBeInTheDocument();
   });
 

@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
  *  - announcements created since the user's last visit (lastSeenAnnouncementsAt
  *    on the member doc; falls back to 0 if never set)
  *
- * Designed to be called frequently (every ~30 s on the dashboard); kept fast
+ * Designed to be called frequently (every 5 minutes per open tab); kept fast
  * by capping reads at 50 per collection.
  */
 export async function GET() {

@@ -22,6 +22,23 @@ import type {
 } from '@/types';
 import { IMPACT_STATS } from '@/lib/constants';
 
+/**
+ * What to do when the database cannot be read (outage, daily quota used up).
+ *
+ * At runtime we rethrow: Next.js then keeps serving the last good copy of the
+ * page. Returning placeholders or null here would replace that copy with
+ * sample content or a "not found" page, which is what visitors saw when the
+ * free Firestore quota ran out in December 2026.
+ *
+ * During a build there is no earlier copy, so the fallback keeps the build
+ * from failing.
+ */
+function onReadFailure<T>(name: string, error: unknown, fallback: T): T {
+  console.error(`${name} error:`, error);
+  if (process.env.NEXT_PHASE === 'phase-production-build') return fallback;
+  throw error;
+}
+
 // ---- Events ----
 
 /**
@@ -78,8 +95,7 @@ export async function getPublicEvents(): Promise<RotaractEvent[]> {
     // into the RSC payload, so a field merely not rendered is still shipped.
     return redactEventsForPublic(collapseRecurringSeries(events));
   } catch (e) {
-    console.error('getPublicEvents error:', e);
-    return defaultEvents;
+    return onReadFailure('getPublicEvents', e, defaultEvents);
   }
 }
 
@@ -100,9 +116,9 @@ export async function getEventBySlug(slug: string): Promise<RotaractEvent | null
     // fallback
     const fallback = defaultEvents.find((e) => e.slug === slug);
     return fallback ? redactEventForPublic(fallback) : null;
-  } catch {
-    const fallback = defaultEvents.find((e) => e.slug === slug);
-    return fallback ? redactEventForPublic(fallback) : null;
+  } catch (e) {
+    const fallback = defaultEvents.find((event) => event.slug === slug);
+    return onReadFailure('getEventBySlug', e, fallback ? redactEventForPublic(fallback) : null);
   }
 }
 
@@ -119,8 +135,7 @@ export async function getPublishedArticles(): Promise<Article[]> {
     if (snap.empty) return defaultArticles;
     return snap.docs.map((d) => serializeDoc({ id: d.id, ...d.data() }) as Article);
   } catch (e) {
-    console.error('getPublishedArticles error:', e);
-    return defaultArticles;
+    return onReadFailure('getPublishedArticles', e, defaultArticles);
   }
 }
 
@@ -137,8 +152,8 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
       return serializeDoc({ id: snap.docs[0].id, ...snap.docs[0].data() }) as Article;
     }
     return defaultArticles.find((a) => a.slug === slug) ?? null;
-  } catch {
-    return defaultArticles.find((a) => a.slug === slug) ?? null;
+  } catch (e) {
+    return onReadFailure('getArticleBySlug', e, defaultArticles.find((a) => a.slug === slug) ?? null);
   }
 }
 
@@ -190,8 +205,7 @@ export async function getBoardMembers(): Promise<BoardMember[]> {
         return (a.name || '').localeCompare(b.name || '');
       });
   } catch (e) {
-    console.error('getBoardMembers error:', e);
-    return defaultBoard;
+    return onReadFailure('getBoardMembers', e, defaultBoard);
   }
 }
 
@@ -218,8 +232,7 @@ export async function getPastBoards(): Promise<PastBoard[]> {
       .filter((b) => b.members.length > 0)
       .sort((a, b) => b.year.localeCompare(a.year));
   } catch (e) {
-    console.error('getPastBoards error:', e);
-    return [];
+    return onReadFailure('getPastBoards', e, []);
   }
 }
 
@@ -236,8 +249,7 @@ export async function getGalleryImages(): Promise<GalleryImage[]> {
     if (snap.empty) return defaultGallery;
     return snap.docs.map((d) => serializeDoc({ id: d.id, ...d.data() }) as GalleryImage);
   } catch (e) {
-    console.error('getGalleryImages error:', e);
-    return defaultGallery;
+    return onReadFailure('getGalleryImages', e, defaultGallery);
   }
 }
 
@@ -267,8 +279,7 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
     // Tier 2: auto-populate from album photos (2 per album, most liked first)
     return await getHeroPhotosFromAlbums();
   } catch (e) {
-    console.error('getHeroSlides error:', e);
-    return [];
+    return onReadFailure('getHeroSlides', e, []);
   }
 }
 
@@ -362,8 +373,7 @@ async function getHeroPhotosFromAlbums(perAlbum = 2): Promise<HeroSlide[]> {
 
     return picks;
   } catch (e) {
-    console.error('getHeroPhotosFromAlbums error:', e);
-    return [];
+    return onReadFailure('getHeroPhotosFromAlbums', e, []);
   }
 }
 
@@ -380,8 +390,7 @@ export async function getPublicAlbums(): Promise<PhotoAlbum[]> {
     if (snap.empty) return [];
     return snap.docs.map((d) => serializeDoc({ id: d.id, ...d.data() }) as PhotoAlbum);
   } catch (e) {
-    console.error('getPublicAlbums error:', e);
-    return [];
+    return onReadFailure('getPublicAlbums', e, []);
   }
 }
 
@@ -395,8 +404,8 @@ export async function getAlbumBySlug(slug: string): Promise<PhotoAlbum | null> {
 
     if (snap.empty) return null;
     return serializeDoc({ id: snap.docs[0].id, ...snap.docs[0].data() }) as PhotoAlbum;
-  } catch {
-    return null;
+  } catch (e) {
+    return onReadFailure('getAlbumBySlug', e, null);
   }
 }
 
@@ -412,8 +421,7 @@ export async function getAlbumPhotos(albumId: string, limit?: number): Promise<G
     const snap = await query.get();
     return snap.docs.map((d) => serializeDoc({ id: d.id, ...d.data() }) as GalleryImage);
   } catch (e) {
-    console.error('getAlbumPhotos error:', e);
-    return [];
+    return onReadFailure('getAlbumPhotos', e, []);
   }
 }
 
@@ -467,8 +475,8 @@ export async function getCarouselPhotos(limit = 10): Promise<GalleryImage[]> {
         .limit(limit)
         .get();
       return snap.docs.map((d) => serializeDoc({ id: d.id, ...d.data() }) as GalleryImage);
-    } catch {
-      return [];
+    } catch (fallbackError) {
+      return onReadFailure('getCarouselPhotos fallback', fallbackError, []);
     }
   }
 }
@@ -488,8 +496,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
     if (snap.empty) return [];
     return snap.docs.map((d) => serializeDoc({ id: d.id, ...d.data() }) as Testimonial);
   } catch (e) {
-    console.error('getTestimonials error:', e);
-    return [];
+    return onReadFailure('getTestimonials', e, []);
   }
 }
 
@@ -506,8 +513,7 @@ export async function getImpactStats(): Promise<ImpactStat[]> {
     }
     return [...IMPACT_STATS];
   } catch (e) {
-    console.error('getImpactStats error:', e);
-    return [...IMPACT_STATS];
+    return onReadFailure('getImpactStats', e, [...IMPACT_STATS]);
   }
 }
 

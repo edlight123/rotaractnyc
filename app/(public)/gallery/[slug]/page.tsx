@@ -10,6 +10,15 @@ import AlbumPreviewGrid from '@/components/public/AlbumPreviewGrid';
 
 export const revalidate = 300;
 
+/**
+ * Without this, Next.js renders the page from the database on every visit and
+ * `revalidate` has no effect. An empty list means: build each page on its first
+ * visit, then serve the saved copy until it is due for a refresh.
+ */
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const album = await getAlbumBySlug(slug);
