@@ -18,7 +18,7 @@ describe('coverImage', () => {
 });
 
 describe('boardPortrait', () => {
-  const club = '/media/board/portraits/amado-suarez.jpg';
+  const club = '/media/board/portraits/amado-suarez-2026.jpg';
 
   it('replaces an empty photo or a Google avatar with the club headshot', () => {
     expect(boardPortrait({ name: 'Amado Suarez' })).toEqual({ src: club });

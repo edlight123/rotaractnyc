@@ -7,21 +7,21 @@ import type { BoardMember } from '@/types';
  * A photo the member uploads in the portal always wins over these.
  */
 const PORTRAITS: Record<string, string> = {
-  'amado suarez': '/media/board/portraits/amado-suarez.jpg',
+  'amado suarez': '/media/board/portraits/amado-suarez-2026.jpg',
   'audrey zvinavashe': '/media/board/2025-2026/audrey-zvinavashe.jpg',
   'caro zamora': '/media/board/2025-2026/caro-zamora.jpg',
   'carolina zamora': '/media/board/2025-2026/caro-zamora.jpg',
   'christina wellington': '/media/board/portraits/christina-wellington.jpg',
   'christina wellington hamid': '/media/board/portraits/christina-wellington.jpg',
-  'derin ozgul': '/media/board/2026-2027/derin-ozgul.jpg',
-  'harrison evans': '/media/board/2026-2027/harrison-evans.jpg',
-  'harrison tudor evans': '/media/board/2026-2027/harrison-evans.jpg',
+  'derin ozgul': '/media/board/portraits/derin-ozgul-2026.jpg',
+  'harrison evans': '/media/board/portraits/harrison-evans-2026.jpg',
+  'harrison tudor evans': '/media/board/portraits/harrison-evans-2026.jpg',
   'kirk persaud': '/media/board/2025-2026/kirk-persaud.jpg',
   'marina mackinnon': '/media/board/2025-2026/marina-mackinnon.jpg',
-  'miriam sophia zapata': '/media/board/portraits/miriam-sophia-zapata.jpg',
-  'nicolo carparelli': '/media/board/portraits/nicolo-carparelli.jpg',
+  'miriam sophia zapata': '/media/board/portraits/miriam-sophia-zapata-2026.jpg',
+  'nicolo carparelli': '/media/board/portraits/nicolo-carparelli-2026.jpg',
   'philipp immler': '/media/board/portraits/philipp-immler.jpg',
-  'ted jacquet': '/media/board/2026-2027/ted-jacquet.jpg',
+  'ted jacquet': '/media/board/portraits/ted-jacquet-2026.jpg',
 };
 
 /** "Nicolò  Carparelli" and "nicolo carparelli" are the same person. */
