@@ -14,6 +14,27 @@ function getAdminAllowlist(): string[] {
     .filter(Boolean);
 }
 
+/**
+ * The rules let a signed-in user create one member doc, keyed by their own
+ * uid, so nothing on a uid-keyed doc proves an invitation. Real invites are
+ * written by the board API under a 20-character Firestore auto-id; Firebase
+ * Auth uids are never that length and can't be chosen by the user.
+ */
+function isServerCreatedInvite(id: string, data: Record<string, any> | undefined): boolean {
+  return /^[A-Za-z0-9]{20}$/.test(id) && !!data?.invitedAt;
+}
+
+/** The only fields carried over from a record the user may have written. */
+const SELF_EDITABLE = [
+  'firstName', 'lastName', 'displayName', 'photoURL', 'phone', 'birthday',
+  'bio', 'occupation', 'employer', 'linkedIn', 'interests', 'onboardingComplete',
+];
+
+/** Signing in completes a pending invite. It never revives alumni or inactive members. */
+function statusAfterSignIn(status: string | undefined): string {
+  return !status || status === 'pending' ? 'active' : status;
+}
+
 // POST: Create session cookie
 export async function POST(request: Request) {
   const rateLimitResult = await rateLimit(getRateLimitKey(request, 'portal-auth'), { max: 10, windowSec: 60 });
@@ -39,7 +60,10 @@ export async function POST(request: Request) {
     // Auto-approve admin-allowlisted emails
     let autoApproved = false;
     const email = decoded.email?.toLowerCase() || '';
-    if (email && getAdminAllowlist().includes(email)) {
+    // An unverified address proves nothing: anyone can sign up with a password
+    // under someone else's email. Only a verified one may unlock membership.
+    const verifiedEmail = decoded.email_verified ? email : '';
+    if (verifiedEmail && getAdminAllowlist().includes(verifiedEmail)) {
       try {
         const memberRef = adminDb.collection('members').doc(decoded.uid);
         const snap = await memberRef.get();
@@ -55,7 +79,7 @@ export async function POST(request: Request) {
 
     // Auto-approve invited members (they were pre-added by board)
     let migratedFromInvite = false;
-    if (!autoApproved && email) {
+    if (!autoApproved && verifiedEmail) {
       try {
         const memberRef = adminDb.collection('members').doc(decoded.uid);
         const snap = await memberRef.get();
@@ -67,11 +91,11 @@ export async function POST(request: Request) {
         // those docs, so this must happen server-side via the Admin SDK.
         const inviteQuery = await adminDb
           .collection('members')
-          .where('email', '==', email)
-          .limit(5)
+          .where('email', '==', verifiedEmail)
+          .limit(20)
           .get();
         const invitedDoc = inviteQuery.docs.find(
-          (d) => d.id !== decoded.uid && d.data()?.invitedAt,
+          (d) => d.id !== decoded.uid && isServerCreatedInvite(d.id, d.data()),
         );
 
         if (!snap.exists && invitedDoc) {
@@ -81,7 +105,7 @@ export async function POST(request: Request) {
             ...inviteData,
             displayName: decoded.name || inviteData.displayName || '',
             photoURL: decoded.picture || inviteData.photoURL || '',
-            status: 'active',
+            status: statusAfterSignIn(inviteData.status),
             updatedAt: new Date().toISOString(),
           };
           if (inviteData.onboardingComplete === undefined) {
@@ -92,7 +116,7 @@ export async function POST(request: Request) {
           autoApproved = true;
           migratedFromInvite = true;
           console.info(`Auto-migrated invited member: ${email}`);
-        } else if (snap.exists && invitedDoc) {
+        } else if (snap.data()?.status === 'pending' && invitedDoc) {
           // Self-created pending doc already exists alongside an invited
           // doc (e.g. user signed in before a previous version of this
           // route handled the migration). Merge the invite's role / title
@@ -100,33 +124,24 @@ export async function POST(request: Request) {
           // orphan.
           const existing = snap.data() || {};
           const inviteData = invitedDoc.data() || {};
+          const own = Object.fromEntries(
+            SELF_EDITABLE.filter((k) => existing[k] !== undefined).map((k) => [k, existing[k]]),
+          );
           const merged: Record<string, any> = {
             ...inviteData,
-            ...existing,
-            role: inviteData.role || existing.role || 'member',
-            boardTitle: inviteData.boardTitle || existing.boardTitle,
-            committee: inviteData.committee || existing.committee,
-            memberType: inviteData.memberType || existing.memberType,
-            invitedAt: inviteData.invitedAt || existing.invitedAt,
-            status: 'active',
+            ...own,
+            email: verifiedEmail,
+            role: inviteData.role || 'member',
+            status: statusAfterSignIn(inviteData.status),
             updatedAt: new Date().toISOString(),
           };
           // Strip undefineds (Firestore rejects them)
           Object.keys(merged).forEach((k) => merged[k] === undefined && delete merged[k]);
-          await memberRef.set(merged, { merge: true });
+          await memberRef.set(merged);
           await invitedDoc.ref.delete();
           autoApproved = true;
           migratedFromInvite = true;
           console.info(`Auto-merged invited member onto existing uid doc: ${email}`);
-        } else if (snap.exists) {
-          // No invited doc — just flip pending → active if this user was
-          // previously invited under their own uid.
-          const data = snap.data();
-          if (data?.status === 'pending' && data?.invitedAt) {
-            await memberRef.update({ status: 'active' });
-            autoApproved = true;
-            console.info(`Auto-approved invited member: ${email}`);
-          }
         }
       } catch (e) {
         console.warn('Invited member auto-approve check failed (non-blocking):', e);

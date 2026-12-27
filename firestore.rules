@@ -69,9 +69,15 @@ service cloud.firestore {
       // Active members can read the full directory; any signed-in user can read their own doc
       allow read: if isMember() || isOwner(memberId);
 
-      // A signed-in user can create their own pending profile (auto-created on first Google Sign-In)
+      // A signed-in user can create their own pending profile, as a plain
+      // member and without the fields that only the board or server may set.
       allow create: if isOwner(memberId)
-                    && request.resource.data.status == 'pending';
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.get('role', 'member') == 'member'
+                    && request.resource.data.email == request.auth.token.email
+                    && !request.resource.data.keys()
+                        .hasAny(['invitedAt', 'boardTitle', 'orgEmail', 'personalEmail',
+                                 'provisioning', 'roleEmail']);
 
       // Members can update their own profile, but not the fields that decide
       // who they are or what they can reach.
@@ -84,7 +90,8 @@ service cloud.firestore {
       // as are `personalEmail` and the `provisioning` block beside it.
       allow update: if isOwner(memberId)
                     && !request.resource.data.diff(resource.data).affectedKeys()
-                        .hasAny(['role', 'status', 'orgEmail', 'personalEmail', 'provisioning']);
+                        .hasAny(['role', 'status', 'orgEmail', 'personalEmail', 'provisioning',
+                                 'invitedAt', 'boardTitle', 'roleEmail', 'email']);
 
       // Board+ can update any member (role changes, approval, etc.)
       allow update: if isBoard();
