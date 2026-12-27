@@ -18,21 +18,43 @@ async function getVerifiedUser(sessionCookie: string) {
     uid: decoded.uid,
     displayName: decoded.name || memberData?.displayName || '',
     role: memberData?.role as string | undefined,
+    status: memberData?.status as string | undefined,
   };
 }
 
-// GET — public read, latest 20 announcements
+// GET: latest 20 announcements the signed-in member is allowed to see
 export async function GET() {
+  const cookieStore = await cookies();
+  const sessionCookie = cookieStore.get('rotaract_portal_session')?.value;
+  if (!sessionCookie) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  let user: Awaited<ReturnType<typeof getVerifiedUser>>;
   try {
+    user = await getVerifiedUser(sessionCookie);
+  } catch {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  const isActive = user.status === 'active';
+  const isBoard = isActive && !!user.role && BOARD_ROLES.includes(user.role);
+
+  try {
+    // Filter before cutting to 20, so hidden posts don't crowd out visible ones.
     const snapshot = await adminDb
       .collection('announcements')
       .orderBy('createdAt', 'desc')
-      .limit(20)
+      .limit(100)
       .get();
 
-    const announcements = snapshot.docs.map((doc) =>
-      serializeDoc({ id: doc.id, ...doc.data() })
-    );
+    const announcements = snapshot.docs
+      .filter((doc) => {
+        const audience = doc.data().audience ?? 'all';
+        if (audience === 'all') return true;
+        return audience === 'members' ? isActive : isBoard;
+      })
+      .slice(0, 20)
+      .map((doc) => serializeDoc({ id: doc.id, ...doc.data() }));
 
     return NextResponse.json(announcements);
   } catch (error) {
