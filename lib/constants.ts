@@ -39,7 +39,7 @@ export const SITE = {
   // neither address has to be hunted down page by page if it changes.
   membershipEmail: 'membership@rotaractnyc.org',
   address: '216 East 45th Street, New York, NY 10017',
-  meetingSchedule: 'Every 2nd & 4th Thursday, 7:00–8:00 PM',
+  meetingSchedule: 'Monthly, location to be announced',
   ageRange: '18–35',
   sponsor: 'The Rotary Club of New York',
   motto: 'Service Above Self',
@@ -74,7 +74,6 @@ export const IMPACT_STATS = [
   { value: '5,000+', label: 'Service Hours' },
   { value: '100+', label: 'Community Members' },
   { value: '$50K+', label: 'Raised for Charity (All-Time)' },
-  { value: '15+', label: 'Global Partners' },
 ];
 
 // ── Reusable numeric constants ──────────────────────────────────────────────

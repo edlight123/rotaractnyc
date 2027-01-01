@@ -44,7 +44,7 @@ const pillars = [
 ];
 
 const joinSteps = [
-  { title: 'Come as a guest', description: `Drop in on a meeting, ${SITE.meetingSchedule.charAt(0).toLowerCase()}${SITE.meetingSchedule.slice(1)}. No invitation needed.` },
+  { title: 'Come as a guest', description: 'Drop in on one of our monthly meetings. No invitation needed.' },
   { title: 'Get to know us', description: 'Come to a few meetings and events, and have a short orientation.' },
   { title: 'Become a member', description: 'Apply, pay your annual dues and be welcomed in at an induction.' },
 ];
@@ -145,7 +145,7 @@ export default async function HomePage() {
 
       {/* Impact */}
       <section aria-label="Impact statistics" className="bg-cranberry text-white">
-        <dl className="container-page grid grid-cols-2 gap-x-6 gap-y-6 py-8 lg:grid-cols-4">
+        <dl className={`container-page grid grid-cols-2 gap-x-6 gap-y-6 py-8 ${impactStats.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           {impactStats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end">
               <dt className="text-sm text-white/85">{stat.label}</dt>

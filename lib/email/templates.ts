@@ -455,9 +455,9 @@ export function welcomeEmail(name: string): { subject: string; html: string; tex
           </td>
         </tr>
       </table>
-      ${muted(`We meet <strong>${SITE.meetingSchedule}</strong> at ${SITE.address}. We hope to see you soon!`)}
+      ${muted(`Our meetings: <strong>${SITE.meetingSchedule}</strong>. We hope to see you soon!`)}
     `, `You're now a member of ${SITE.name}!`),
-    text: `Welcome to the club, ${name}!\n\nWe're thrilled to have you as a member of the ${SITE.name}.\n\nGet started:\n- Complete your member profile: ${SITE.url}/portal/profile\n- Pay your annual dues: ${SITE.url}/portal/dues\n- Browse upcoming events: ${SITE.url}/portal/events\n- Explore the member directory: ${SITE.url}/portal/directory\n\nWe meet ${SITE.meetingSchedule} at ${SITE.address}. We hope to see you soon!\n\n--\n${SITE.name}\n${SITE.address}`,
+    text: `Welcome to the club, ${name}!\n\nWe're thrilled to have you as a member of the ${SITE.name}.\n\nGet started:\n- Complete your member profile: ${SITE.url}/portal/profile\n- Pay your annual dues: ${SITE.url}/portal/dues\n- Browse upcoming events: ${SITE.url}/portal/events\n- Explore the member directory: ${SITE.url}/portal/directory\n\nOur meetings: ${SITE.meetingSchedule}. We hope to see you soon!\n\n--\n${SITE.name}\n${SITE.address}`,
   };
 }
 
@@ -773,9 +773,9 @@ export function oneWeekCheckInEmail(name: string): { subject: string; html: stri
           <td style="padding-left: 8px;">${ctaButton('Member Directory', `${SITE.url}/portal/directory`, true)}</td>
         </tr>
       </table>
-      ${muted(`We meet <strong>${SITE.meetingSchedule}</strong> — we'd love to see you there!`)}
+      ${muted(`Our meetings: <strong>${SITE.meetingSchedule}</strong>. We'd love to see you there!`)}
     `, `Tips for making the most of your first week with Rotaract NYC`),
-    text: `How are you settling in, ${name}?\n\nIt's been a week since you joined ${SITE.name}!\n\n- Attend an upcoming event: ${SITE.url}/portal/events\n- Browse the member directory: ${SITE.url}/portal/directory\n\nWe meet ${SITE.meetingSchedule} — we'd love to see you there!\n\n--\n${SITE.name}\n${SITE.address}`,
+    text: `How are you settling in, ${name}?\n\nIt's been a week since you joined ${SITE.name}!\n\n- Attend an upcoming event: ${SITE.url}/portal/events\n- Browse the member directory: ${SITE.url}/portal/directory\n\nOur meetings: ${SITE.meetingSchedule}. We'd love to see you there!\n\n--\n${SITE.name}\n${SITE.address}`,
   };
 }
 
