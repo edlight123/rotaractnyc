@@ -31,7 +31,7 @@ export default async function NewsPage() {
             <>
               <StoryCard article={lead} featured />
               {rest.length > 0 && (
-                <div className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-8 grid gap-x-6 gap-y-5 sm:mt-16 sm:gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
                   {rest.map((article) => (
                     <StoryCard key={article.id} article={article} />
                   ))}

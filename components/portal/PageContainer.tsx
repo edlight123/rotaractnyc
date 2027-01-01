@@ -34,7 +34,7 @@ export default function PageContainer({
   className,
 }: PageContainerProps) {
   return (
-    <div className={cn(widths[width], 'mx-auto space-y-6', animate && 'page-enter', className)}>
+    <div className={cn(widths[width], 'mx-auto space-y-5 sm:space-y-6', animate && 'page-enter', className)}>
       {children}
     </div>
   );

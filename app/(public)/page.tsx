@@ -123,15 +123,15 @@ export default async function HomePage() {
       <section aria-label="Hero" className="relative flex min-h-[100svh] items-end overflow-hidden bg-gray-950">
         <HeroSlideshow slides={heroSlides} />
 
-        <div className="container-page relative z-10 grid w-full gap-10 pb-24 pt-32 sm:pb-10 lg:grid-cols-[1fr_300px] lg:items-end lg:gap-16 lg:pb-16">
+        <div className="container-page relative z-10 grid w-full gap-7 pb-10 pt-28 sm:gap-10 sm:pt-32 lg:grid-cols-[1fr_300px] lg:items-end lg:gap-16 lg:pb-16">
           <div className="max-w-2xl">
             <h1 className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-white text-balance sm:text-6xl lg:text-7xl">
               Meet good people. Do good in New York.
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">
+            <p className="mt-4 max-w-xl sm:mt-6 text-lg text-white/90 sm:text-xl">
               We&apos;re the {SITE.name}: young professionals who serve the city, grow together and become friends.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 flex flex-wrap gap-3 sm:mt-8">
               <Link href="/membership" className="btn-lg btn-gold">Join the club</Link>
               <Link href="/events" className="btn-lg bg-white/15 text-white backdrop-blur-sm hover:bg-white/25 focus-visible:ring-white">
                 See events
@@ -145,12 +145,12 @@ export default async function HomePage() {
 
       {/* Impact */}
       <section aria-label="Impact statistics" className="bg-cranberry text-white">
-        <dl className={`container-page grid grid-cols-2 gap-x-6 gap-y-6 py-8 ${impactStats.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+        <dl className={`container-page grid gap-x-4 gap-y-5 py-6 sm:gap-6 sm:py-8 ${impactStats.length === 3 ? 'grid-cols-3' : 'grid-cols-2 lg:grid-cols-4'}`}>
           {impactStats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end">
               <dt className="text-sm text-white/85">{stat.label}</dt>
               {/* The value is typed by hand in Site Settings; tolerate a doubled currency sign. */}
-              <dd className="font-display text-3xl font-extrabold tabular-nums sm:text-4xl">{stat.value.replace(/^\$+/, '$')}</dd>
+              <dd className="font-display text-2xl font-extrabold tabular-nums sm:text-4xl">{stat.value.replace(/^\$+/, '$')}</dd>
             </div>
           ))}
         </dl>
@@ -166,9 +166,10 @@ export default async function HomePage() {
               </h2>
               <Link href="/events" className="shrink-0 py-2 font-semibold text-brand hover:underline">All events</Link>
             </div>
-            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+            {/* One event alone would leave the rest of the row empty, so it takes the full width. */}
+            <div className={alsoComing.length === 1 ? 'mt-5 sm:mt-8' : 'mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:mt-8 sm:gap-y-8 lg:grid-cols-4 lg:gap-x-6'}>
               {(alsoComing.length > 0 ? alsoComing : recentEvents).map((event) => (
-                <EventPoster key={event.id} event={event} past={alsoComing.length === 0} />
+                <EventPoster key={event.id} event={event} past={alsoComing.length === 0} featured={alsoComing.length === 1} />
               ))}
             </div>
           </div>
@@ -181,14 +182,16 @@ export default async function HomePage() {
           <h2 id="pillars-heading" className="max-w-xl text-3xl font-display font-bold text-gray-900 dark:text-white sm:text-4xl">
             What you&apos;ll do here
           </h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-6 lg:gap-8">
+          <div className="mt-5 grid gap-5 sm:mt-10 sm:gap-10 md:grid-cols-3 md:gap-6 lg:gap-8">
             {pillars.map((pillar) => (
-              <div key={pillar.title}>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-200 dark:bg-gray-800">
+              <div key={pillar.title} className="max-sm:grid max-sm:grid-cols-[7.5rem_1fr] max-sm:gap-4">
+                <div className="relative aspect-square self-start overflow-hidden rounded-2xl bg-gray-200 dark:bg-gray-800 sm:aspect-[4/3]">
                   <Image src={pillar.image} alt={pillar.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                 </div>
-                <h3 className="mt-5 text-xl font-display font-bold text-gray-900 dark:text-white">{pillar.title}</h3>
-                <p className="mt-2 leading-relaxed text-gray-600 dark:text-gray-400">{pillar.description}</p>
+                <div>
+                  <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white sm:mt-5 sm:text-xl">{pillar.title}</h3>
+                  <p className="mt-1 text-gray-600 dark:text-gray-400 max-sm:text-sm sm:mt-2 sm:leading-relaxed">{pillar.description}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -207,11 +210,11 @@ export default async function HomePage() {
       {/* ── Community Favourites / Photo Gallery ── */}
       <section className="section-padding bg-gray-50 dark:bg-gray-900">
         <div className="container-page">
-          <div className="mb-10">
+          <div className="mb-5 sm:mb-10">
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-gray-900 dark:text-white">
               {hasLikes ? 'Photos members love' : 'Life at Rotaract NYC'}
             </h2>
-            <p className="text-gray-600 dark:text-gray-400 mt-3 max-w-xl">
+            <p className="text-gray-600 dark:text-gray-400 mt-2 sm:mt-3 max-w-xl">
               {hasLikes
                 ? 'The top-liked photos voted by our members'
                 : 'Snapshots from our events, service projects, and fellowship activities'}
@@ -235,12 +238,12 @@ export default async function HomePage() {
       {recentArticles.length > 0 && (
         <section aria-labelledby="news-heading" className="section-padding bg-white dark:bg-gray-950">
           <div className="container-page">
-            <div className="flex items-center justify-between mb-10">
+            <div className="flex items-center justify-between mb-4 sm:mb-10">
               <h2 id="news-heading" className="text-3xl sm:text-4xl font-display font-bold text-gray-900 dark:text-white">News and stories</h2>
               <Link href="/news" className="shrink-0 py-2 font-semibold text-brand hover:underline">All news</Link>
             </div>
 
-            <div className="grid gap-x-6 gap-y-10 md:grid-cols-3">
+            <div className="grid gap-x-6 gap-y-5 sm:gap-y-10 md:grid-cols-3">
               {recentArticles.map((article) => (
                 <StoryCard key={article.id} article={article} />
               ))}
@@ -253,19 +256,21 @@ export default async function HomePage() {
 
       {/* How to join. The footer carries the "Become a member" button right below. */}
       <section aria-labelledby="join-heading" className="section-padding bg-white dark:bg-gray-950">
-        <div className="container-page grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+        <div className="container-page grid gap-6 sm:gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <div>
             <h2 id="join-heading" className="text-3xl font-display font-bold text-gray-900 dark:text-white sm:text-4xl">How to join</h2>
-            <p className="mt-4 text-gray-600 dark:text-gray-400">
+            <p className="mt-2 text-gray-600 dark:text-gray-400 sm:mt-4">
               Questions first? <Link href="/contact" className="font-semibold text-brand hover:underline">Write to us</Link>.
             </p>
           </div>
-          <ol className="grid gap-8 sm:grid-cols-3 sm:gap-6">
+          <ol className="grid gap-5 sm:grid-cols-3 sm:gap-6">
             {joinSteps.map((step, i) => (
-              <li key={step.title}>
+              <li key={step.title} className="max-sm:grid max-sm:grid-cols-[2rem_1fr] max-sm:gap-x-3">
                 <span aria-hidden="true" className="font-display text-4xl font-extrabold text-brand">{i + 1}</span>
-                <h3 className="mt-2 text-lg font-display font-bold text-gray-900 dark:text-white">{step.title}</h3>
-                <p className="mt-1 leading-relaxed text-gray-600 dark:text-gray-400">{step.description}</p>
+                <div>
+                  <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white sm:mt-2">{step.title}</h3>
+                  <p className="mt-1 leading-relaxed text-gray-600 dark:text-gray-400">{step.description}</p>
+                </div>
               </li>
             ))}
           </ol>

@@ -62,7 +62,7 @@ export default function PageHeader({
           </button>
         ))}
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3 sm:flex-nowrap">
         <div className="flex items-start gap-3 min-w-0">
           {icon && (
             <div className="shrink-0 mt-0.5 w-10 h-10 rounded-xl bg-cranberry-50 dark:bg-cranberry-900/20 text-cranberry dark:text-cranberry-400 flex items-center justify-center">

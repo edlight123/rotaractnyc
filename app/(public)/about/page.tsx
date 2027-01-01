@@ -42,7 +42,7 @@ export default async function AboutPage() {
       />
 
       <section className="section-padding bg-white dark:bg-gray-950">
-        <div className="container-page grid gap-8 lg:grid-cols-2 lg:gap-16">
+        <div className="container-page grid gap-5 sm:gap-8 lg:grid-cols-2 lg:gap-16">
           <h2 className="font-display text-3xl font-bold leading-tight text-gray-900 text-balance dark:text-white sm:text-4xl">
             A club of young professionals who show up for the city and for each other
           </h2>
@@ -61,7 +61,7 @@ export default async function AboutPage() {
             </p>
           </div>
         </div>
-        <div className="container-page mt-14 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+        <div className="container-page mt-8 grid sm:mt-14 grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
           {photos.map((photo, i) => (
             <div key={photo.src} className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-gray-100 dark:bg-gray-800 ${i === 0 ? 'col-span-2 md:col-span-1' : ''}`}>
               <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
@@ -71,25 +71,25 @@ export default async function AboutPage() {
       </section>
 
       <section aria-label="Impact statistics" className="bg-cranberry text-white">
-        <dl className={`container-page grid grid-cols-2 gap-6 py-10 ${impactStats.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+        <dl className={`container-page grid gap-4 py-6 sm:gap-6 sm:py-10 ${impactStats.length === 3 ? 'grid-cols-3' : 'grid-cols-2 lg:grid-cols-4'}`}>
           {impactStats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end">
               <dt className="text-sm text-white/85">{stat.label}</dt>
-              <dd className="font-display text-3xl font-extrabold tabular-nums sm:text-4xl">{stat.value.replace(/^\$+/, '$')}</dd>
+              <dd className="font-display text-2xl font-extrabold tabular-nums sm:text-4xl">{stat.value.replace(/^\$+/, '$')}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       <section className="section-padding bg-white dark:bg-gray-950">
-        <div className="container-page grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+        <div className="container-page grid gap-6 sm:gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
           <div>
             <h2 className="font-display text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl">What we work on</h2>
-            <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+            <p className="mt-2 text-lg sm:mt-4 text-gray-600 dark:text-gray-400">
               Our projects follow Rotary&apos;s seven areas of focus, shared by clubs around the world.
             </p>
           </div>
-          <ul className="space-y-3 font-display text-xl font-bold text-gray-900 dark:text-white sm:text-2xl">
+          <ul className="space-y-2 font-display text-lg sm:space-y-3 font-bold text-gray-900 dark:text-white sm:text-2xl">
             {focusAreas.map((area) => (
               <li key={area}>{area}</li>
             ))}

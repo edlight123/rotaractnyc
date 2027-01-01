@@ -58,16 +58,18 @@ export default function MembershipPage() {
       {/* Membership Path */}
       <section className="section-padding bg-white dark:bg-gray-950">
         <div className="container-page">
-          <div className="max-w-2xl mb-10">
+          <div className="max-w-2xl mb-5 sm:mb-10">
             <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white">How to join</h2>
           </div>
 
-          <ol className="grid md:grid-cols-3 gap-8">
+          <ol className="grid md:grid-cols-3 gap-5 sm:gap-8">
             {phases.map((phase) => (
-              <li key={phase.step}>
+              <li key={phase.step} className="max-sm:grid max-sm:grid-cols-[2rem_1fr] max-sm:gap-x-3">
                 <span aria-hidden="true" className="block font-display text-4xl font-extrabold text-brand mb-2">{phase.step}</span>
-                <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white mb-2">{phase.title}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{phase.description}</p>
+                <div>
+                  <h3 className="text-lg font-display font-bold text-gray-900 dark:text-white mb-1 sm:mb-2">{phase.title}</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{phase.description}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -89,7 +91,7 @@ export default function MembershipPage() {
               250,000+ young leaders. Inductions happen throughout the year, so there&apos;s always a next one
               to look forward to.
             </p>
-            <p className="mt-6 text-sm text-gray-600 dark:text-gray-400">
+            <p className="mt-4 sm:mt-6 text-sm text-gray-600 dark:text-gray-400">
               New members: send a short bio (who you are, your background, and why you want to join) to{' '}
               <a href={`mailto:${SITE.membershipEmail}`} className="text-brand font-medium hover:underline">
                 {SITE.membershipEmail}
@@ -103,14 +105,14 @@ export default function MembershipPage() {
       {/* Benefits */}
       <section className="section-padding bg-gray-50 dark:bg-gray-900/50">
         <div className="container-page">
-          <div className="max-w-2xl mb-10">
+          <div className="max-w-2xl mb-5 sm:mb-10">
             <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white">What you get</h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5 sm:gap-y-10">
             {benefits.map((benefit) => (
               <div key={benefit.title}>
-                <h3 className="font-display font-bold text-gray-900 dark:text-white mb-2">{benefit.title}</h3>
+                <h3 className="font-display font-bold text-gray-900 dark:text-white mb-1 sm:mb-2">{benefit.title}</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400">{benefit.description}</p>
               </div>
             ))}
@@ -121,16 +123,16 @@ export default function MembershipPage() {
       {/* Dues */}
       <section className="section-padding bg-white dark:bg-gray-950">
         <div className="container-page">
-          <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white mb-10">Annual dues</h2>
+          <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white mb-5 sm:mb-10">Annual dues</h2>
 
-          <div className="grid sm:grid-cols-2 gap-6 max-w-3xl">
-            <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-8">
+          <div className="grid grid-cols-2 gap-3 sm:gap-6 max-w-3xl">
+            <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-4 sm:p-8">
               <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">Professional</p>
               <p className="text-4xl font-display font-bold text-gray-900 dark:text-white">$90</p>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">per Rotary year</p>
               <p className="text-xs text-gray-600 dark:text-gray-400 mt-4">Dues stay with the club. They fund our service, events &amp; operations</p>
             </div>
-            <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-8">
+            <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-4 sm:p-8">
               <p className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">Student</p>
               <p className="text-4xl font-display font-bold text-gray-900 dark:text-white">$70</p>
               <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">per Rotary year</p>
@@ -138,7 +140,7 @@ export default function MembershipPage() {
             </div>
           </div>
 
-          <p className="text-sm text-gray-600 dark:text-gray-400 mt-6">
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-4 sm:mt-6">
             The Rotary year runs from July 1 to June 30. If you join between January and June, you pay half
             for your first year: $45 for professionals or $35 for students. Dues can be paid online or in person.
           </p>
@@ -158,7 +160,7 @@ export default function MembershipPage() {
               don&apos;t vote on club matters or hold office, and after their first three months are expected to
               join a committee and get involved like everyone else.
             </p>
-            <p className="mt-6 text-sm text-gray-600 dark:text-gray-400">
+            <p className="mt-4 sm:mt-6 text-sm text-gray-600 dark:text-gray-400">
               Want the full benefits, perks, and a vote? Become a <strong>full member</strong> anytime by paying
               annual dues. Questions?{' '}
               <a href={`mailto:${SITE.membershipEmail}`} className="text-brand font-medium hover:underline">
@@ -173,7 +175,7 @@ export default function MembershipPage() {
       <section id="interest" className="section-padding bg-gray-50 dark:bg-gray-900/50">
         <div className="container-page">
           <div className="max-w-xl">
-            <div className="mb-10">
+            <div className="mb-5 sm:mb-10">
               <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white mb-3">
                 Let us know you&apos;re coming
               </h2>

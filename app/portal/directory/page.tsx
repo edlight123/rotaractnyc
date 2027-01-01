@@ -414,16 +414,18 @@ export default function DirectoryPage() {
               value={search}
               onChange={setSearch}
               placeholder="Search members…  (press /)"
-              className="w-full sm:max-w-xs"
+              className="max-sm:-order-2 max-sm:min-w-0 max-sm:flex-1 max-sm:basis-[55%] sm:w-full sm:max-w-xs"
             />
-            <Tabs
-              tabs={tabs}
-              activeTab={activeTab}
-              onChange={(id) => {
-                setActiveTab(id as DirectoryTab);
-                setAlumniYearFilter('all');
-              }}
-            />
+            <div className="w-full sm:w-auto">
+              <Tabs
+                tabs={tabs}
+                activeTab={activeTab}
+                onChange={(id) => {
+                  setActiveTab(id as DirectoryTab);
+                  setAlumniYearFilter('all');
+                }}
+              />
+            </div>
             <FilterSelect
               label="Filter by committee"
               value={committeeFilter}

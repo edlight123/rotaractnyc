@@ -142,7 +142,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
       {/* Hero. Same column as the details below, so everything shares one left edge. */}
       <section
         className={`relative flex items-end text-white ${
-          heroImage ? 'min-h-[420px] bg-gray-950 sm:min-h-[500px]' : 'bg-cranberry'
+          heroImage ? 'min-h-[320px] bg-gray-950 sm:min-h-[500px]' : 'bg-cranberry'
         }`}
       >
         {heroImage && (
@@ -152,15 +152,15 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
           </div>
         )}
 
-        <div className="container-page relative z-10 w-full pb-10 pt-32 sm:pb-12 sm:pt-36">
+        <div className="container-page relative z-10 w-full pb-7 pt-24 sm:pb-12 sm:pt-36">
           <div className="mx-auto max-w-3xl">
             <Link href="/events" className="inline-flex items-center gap-1.5 text-sm font-medium text-white/90 transition-colors hover:text-white">
               <ArrowLeft aria-hidden="true" className="h-4 w-4" />
               Back to Events
             </Link>
-            <h1 className="mt-4 break-words font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl">{event.title}</h1>
+            <h1 className="mt-3 sm:mt-4 break-words font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl">{event.title}</h1>
             {priceLine && <p className="mt-3 text-base font-medium text-white/90">{priceLine}</p>}
-            <div className="mt-6">
+            <div className="mt-4 sm:mt-6">
               <PublicEventActions event={event} />
             </div>
           </div>
@@ -171,13 +171,13 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
       <section className="section-padding bg-white dark:bg-gray-950">
         <div className="container-page">
           <div className="max-w-3xl mx-auto">
-            <div className="grid sm:grid-cols-2 gap-6 mb-10">
-              <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-5">
+            <div className="grid grid-cols-2 gap-3 mb-6 sm:gap-6 sm:mb-10">
+              <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 sm:p-5">
                 <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Date & Time</p>
                 <p className="font-semibold text-gray-900 dark:text-white">{formatDate(event.date)}</p>
                 <p className="text-sm text-gray-600 dark:text-gray-400">{event.time}{event.endTime ? ` – ${event.endTime}` : ''}</p>
               </div>
-              <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-5">
+              <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 sm:p-5">
                 <p className="text-xs font-semibold text-gray-500 uppercase mb-1">Location</p>
                 {(event as any).venueHidden ? (
                   <>
@@ -420,7 +420,7 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
               // The host runs registration — link out and show nothing of ours.
               if (external) {
                 return (
-                  <div className="rounded-2xl bg-azure-50 dark:bg-azure-900/10 p-8 text-center">
+                  <div className="mt-8 rounded-2xl bg-azure-50 dark:bg-azure-900/10 p-6 text-center sm:p-8">
                     <p className="text-sm text-gray-600 dark:text-gray-400">
                       Hosted by{' '}
                       <span className="font-semibold text-gray-900 dark:text-white">{hostLabel}</span>.

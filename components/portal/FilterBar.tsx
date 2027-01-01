@@ -8,7 +8,9 @@ import type { ReactNode, SelectHTMLAttributes } from 'react';
  * FilterBar — standard collection toolbar layout.
  *
  * Left side holds controls (search, tabs, selects); `trailing` is pushed to
- * the right (typically a <ViewToggle>). Wraps gracefully on small screens.
+ * the right (typically a <ViewToggle>). On phones the search box and the view
+ * toggle share the first row and the selects share the last, so the list
+ * starts near the top of the screen.
  */
 interface FilterBarProps {
   children: ReactNode;
@@ -18,9 +20,9 @@ interface FilterBarProps {
 
 export default function FilterBar({ children, trailing, className }: FilterBarProps) {
   return (
-    <div className={cn('flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center', className)}>
+    <div className={cn('flex flex-wrap items-center gap-2 sm:gap-3', className)}>
       {children}
-      {trailing && <div className="sm:ml-auto flex items-center gap-3">{trailing}</div>}
+      {trailing && <div className="max-sm:-order-1 sm:ml-auto flex items-center gap-3">{trailing}</div>}
     </div>
   );
 }
@@ -57,7 +59,7 @@ export function FilterSelect({
 }: FilterSelectProps) {
   const active = value !== options[0]?.value;
   return (
-    <div className={cn('relative inline-flex items-center', className)}>
+    <div className={cn('relative inline-flex items-center max-sm:min-w-0 max-sm:flex-1 max-sm:basis-[30%]', className)}>
       {icon && (
         <span
           aria-hidden="true"

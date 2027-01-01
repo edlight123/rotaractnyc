@@ -286,17 +286,19 @@ export default function PortalEventsPage() {
             value={search}
             onChange={setSearch}
             placeholder="Search events…"
-            className="w-full sm:max-w-xs"
+            className="max-sm:-order-2 max-sm:min-w-0 max-sm:flex-1 max-sm:basis-[55%] sm:w-full sm:max-w-xs"
           />
           {!isCalendar && (
-            <Tabs
-              tabs={[
-                { id: 'upcoming', label: 'Upcoming' },
-                { id: 'past', label: 'Past' },
-              ]}
-              activeTab={activeTab}
-              onChange={setActiveTab}
-            />
+            <div className="w-full sm:w-auto">
+              <Tabs
+                tabs={[
+                  { id: 'upcoming', label: 'Upcoming' },
+                  { id: 'past', label: 'Past' },
+                ]}
+                activeTab={activeTab}
+                onChange={setActiveTab}
+              />
+            </div>
           )}
           <FilterSelect
             label="Filter by type"
