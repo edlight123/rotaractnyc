@@ -10,7 +10,7 @@ export const defaultEvents: RotaractEvent[] = [
     date: '2026-02-26T19:00:00',
     time: '7:00 PM',
     endTime: '8:00 PM',
-    location: '216 East 45th Street, New York, NY 10017',
+    location: 'Location to be announced',
     type: 'free',
     imageURL: '',
     tags: ['meeting', 'general'],

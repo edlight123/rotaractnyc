@@ -134,7 +134,7 @@ export default function Footer() {
                 <dd className="mt-0.5 text-gray-300">{SITE.meetingSchedule}</dd>
               </div>
               <div>
-                <dt className="text-gray-400">Address</dt>
+                <dt className="text-gray-400">Mailing address</dt>
                 <dd className="mt-0.5 text-gray-300">{SITE.address}</dd>
               </div>
               <div>

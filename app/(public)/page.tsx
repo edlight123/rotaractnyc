@@ -98,10 +98,10 @@ export default async function HomePage() {
             email: SITE.email,
             address: {
               '@type': 'PostalAddress',
-              streetAddress: '216 East 45th Street',
+              streetAddress: 'PO Box 1500, 115 E 34th Street',
               addressLocality: 'New York',
               addressRegion: 'NY',
-              postalCode: '10017',
+              postalCode: '10016',
               addressCountry: 'US',
             },
             sameAs: [
