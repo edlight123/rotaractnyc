@@ -38,9 +38,9 @@ export default function FAQPage() {
       <section className="section-padding bg-white dark:bg-gray-950">
         <div className="container-page max-w-3xl">
           {categories.map((category) => (
-            <div key={category} className="mb-10">
-              <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-4">{category}</h2>
-              <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl px-6">
+            <div key={category} className="mb-6 last:mb-0 sm:mb-10 sm:last:mb-10">
+              <h2 className="text-xl font-display font-bold text-gray-900 dark:text-white mb-2 sm:mb-4">{category}</h2>
+              <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl px-4 sm:px-6">
                 <Accordion
                   items={defaultFAQ
                     .filter((f) => f.category === category)

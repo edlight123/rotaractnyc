@@ -174,11 +174,11 @@ export default function EventsFilter({ events }: EventsFilterProps) {
       </div>
 
       {timeTab === 'upcoming' && shown.length === 1 ? (
-        <div className="mt-8">
+        <div className="mt-6 sm:mt-8">
           <EventPoster event={shown[0]} featured />
         </div>
       ) : shown.length > 0 ? (
-        <div className={cn(GRID, 'mt-8')}>
+        <div className={cn(GRID, 'mt-6 sm:mt-8')}>
           {shown.map((event) => (
             <EventPoster key={event.id} event={event} past={timeTab === 'past'} />
           ))}
@@ -201,7 +201,7 @@ export default function EventsFilter({ events }: EventsFilterProps) {
       )}
 
       {recent.length > 0 && (
-        <div className="mt-20">
+        <div className="mt-12 sm:mt-20">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white">Recent events</h2>
             <button type="button" onClick={() => { setTimeTab('past'); window.scrollTo({ top: 0 }); }} className="min-h-[40px] text-sm font-semibold text-brand hover:underline">

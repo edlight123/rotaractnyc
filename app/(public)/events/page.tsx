@@ -27,7 +27,7 @@ export default async function EventsPage() {
         imagePosition="50% 45%"
       />
 
-      <section className="bg-white pb-24 pt-10 dark:bg-gray-950">
+      <section className="bg-white pb-12 pt-6 sm:pb-24 sm:pt-10 dark:bg-gray-950">
         <div className="container-page">
           <EventsFilter events={events} />
         </div>

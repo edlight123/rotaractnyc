@@ -44,12 +44,12 @@ function LinkColumn({ title, links }: { title: string; links: { label: string; h
   return (
     <nav aria-label={title}>
       <h2 className="text-sm font-semibold text-white">{title}</h2>
-      <ul className="mt-4 space-y-2.5">
+      <ul className="mt-2 sm:mt-4 sm:space-y-2.5">
         {links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
-              className="text-sm text-gray-400 hover:text-white focus-visible:text-white transition-colors"
+              className="block py-1.5 text-sm text-gray-400 hover:text-white sm:inline sm:py-0 focus-visible:text-white transition-colors"
             >
               {link.label}
             </Link>
@@ -65,8 +65,8 @@ export default function Footer() {
     <footer className="bg-gray-950 text-gray-300" role="contentinfo">
       {/* Invitation */}
       <div className="bg-cranberry">
-        <div className="container-page py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 text-white">
-          <p className="font-display text-lg font-bold">
+        <div className="container-page py-5 flex items-center justify-between gap-4 sm:py-8 text-white">
+          <p className="font-display font-bold leading-snug sm:text-lg">
             There is a place for you in this club.
           </p>
           <Link
@@ -78,11 +78,11 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="container-page py-14 lg:py-16">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+      <div className="container-page py-8 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Club identity. The motto is the one loud thing down here — it is
               the club's actual name for itself, not decoration. */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 md:col-span-1 lg:col-span-4">
             <Image
               src="/rotaract-logo.png"
               alt={SITE.name}
@@ -90,13 +90,14 @@ export default function Footer() {
               height={60}
               className="h-11 w-auto brightness-0 invert"
             />
-            <p className="mt-5 max-w-[34ch] text-sm leading-relaxed text-gray-400">
+            <p className="mt-3 max-w-[44ch] sm:mt-5 sm:max-w-[34ch] text-sm leading-relaxed text-gray-400">
               Young professionals and emerging leaders in New York City, working in service,
               leadership, and global fellowship.
             </p>
-            <p className="mt-6 font-display text-base font-bold text-gold">{SITE.motto}</p>
+            <div className="mt-2 flex items-center justify-between gap-4 sm:mt-6 sm:block">
+            <p className="font-display text-base font-bold text-gold">{SITE.motto}</p>
 
-            <ul className="mt-6 -ml-2.5 flex items-center gap-1">
+            <ul className="-mr-2.5 flex items-center gap-1 sm:-ml-2.5 sm:mr-0 sm:mt-6">
               {socials.map((social) => (
                 <li key={social.label}>
                   <a
@@ -113,6 +114,7 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+            </div>
           </div>
 
           <div className="lg:col-span-2">
@@ -126,9 +128,9 @@ export default function Footer() {
           {/* Standing details — a definition list, because that is the shape
               of the information. Meeting time leads: it is the question a
               prospective member actually arrives with. */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 md:col-span-1 lg:col-span-4">
             <h2 className="text-sm font-semibold text-white">Find us</h2>
-            <dl className="mt-4 space-y-3.5 text-sm">
+            <dl className="mt-3 space-y-2.5 text-sm sm:mt-4 sm:space-y-3.5">
               <div>
                 <dt className="text-gray-400">We meet</dt>
                 <dd className="mt-0.5 text-gray-300">{SITE.meetingSchedule}</dd>
@@ -164,7 +166,7 @@ export default function Footer() {
         </div>
 
         {/* Newsletter, on the same band rather than floating above it. */}
-        <div className="mt-14 border-t border-gray-800/80 pt-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-8 border-t border-gray-800/80 pt-6 flex flex-col gap-4 sm:mt-14 sm:gap-5 sm:pt-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="font-display text-base font-bold text-white">
               Hear what the club is up to
@@ -178,7 +180,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-gray-800/80">
-        <div className="container-page py-6 flex flex-col gap-3 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-page py-4 flex flex-col gap-2 sm:gap-3 sm:py-6 text-xs text-gray-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.name}. Chartered by{' '}
             <span className="text-gray-400">{SITE.sponsor}</span>.

@@ -37,7 +37,7 @@ function MemberCard({ member }: { member: Awaited<ReturnType<typeof getBoardMemb
           initials
         )}
       </div>
-      <h2 className="mt-4 font-display text-lg font-bold leading-tight text-gray-900 dark:text-white">{member.name}</h2>
+      <h2 className="mt-3 font-display text-lg font-bold leading-tight text-gray-900 dark:text-white">{member.name}</h2>
       <p className="mt-1 text-gray-600 dark:text-gray-400">{member.title}</p>
       {member.linkedIn && member.linkedIn !== '#' && (
         <a
@@ -58,7 +58,7 @@ function PastBoard({ board }: { board: Awaited<ReturnType<typeof getPastBoards>>
   return (
     <div>
       <h3 className="font-display text-lg font-bold text-gray-900 dark:text-white">{board.year}</h3>
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-3 space-y-2.5 sm:mt-4 sm:space-y-3">
         {board.members.map((m, i) => (
           <li key={`${m.name}-${i}`} className="flex items-center gap-3">
             <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-200 text-xs font-bold text-gray-700 dark:bg-gray-800 dark:text-gray-300">
@@ -95,7 +95,7 @@ export default async function LeadershipPage() {
         <div className="container-page">
 
           {/* Current board — photo-first cards in a uniform grid */}
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-y-10 sm:gap-x-6 lg:grid-cols-4">
             {board.map((member) => (
               <MemberCard key={member.id} member={member} />
             ))}
@@ -103,18 +103,18 @@ export default async function LeadershipPage() {
 
           {/* Past boards: recent years open, the archive one tap away */}
           {pastBoards.length > 0 && (
-            <div className="mt-24">
+            <div className="mt-12 sm:mt-24">
               <h2 className="text-3xl font-display font-bold text-gray-900 dark:text-white sm:text-4xl">Past boards</h2>
               <p className="mt-2 text-gray-600 dark:text-gray-400">
                 The leaders who guided the club in previous Rotary years.
               </p>
-              <div className="mt-10 grid items-start gap-10 md:grid-cols-2">
+              <div className="mt-6 grid items-start gap-8 sm:mt-10 sm:gap-10 md:grid-cols-2">
                 {pastBoards.slice(0, 2).map((pb) => (
                   <PastBoard key={pb.year} board={pb} />
                 ))}
               </div>
               {pastBoards.length > 2 && (
-                <details className="group mt-10">
+                <details className="group mt-5 sm:mt-10">
                   <summary className="flex min-h-[48px] cursor-pointer list-none items-center gap-2 font-semibold text-brand [&::-webkit-details-marker]:hidden">
                     Earlier boards, back to {pastBoards[pastBoards.length - 1].year}
                     <svg aria-hidden="true" className="h-4 w-4 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">

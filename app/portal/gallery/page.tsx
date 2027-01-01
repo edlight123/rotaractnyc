@@ -37,7 +37,7 @@ export default function PortalGalleryPage() {
   }
 
   return (
-    <div className="container-page py-8">
+    <div className="container-page max-sm:px-0 sm:py-8">
       <div className="flex items-center justify-between mb-5">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight font-display text-gray-900 dark:text-white">
@@ -57,7 +57,7 @@ export default function PortalGalleryPage() {
           </p>
         </div>
       ) : (
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {albums.map((album: any, i: number) => (
             <Link
               key={album.id}
@@ -79,19 +79,19 @@ export default function PortalGalleryPage() {
                   >
                   </div>
                 )}
-                <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-full">
                   {album.photoCount || 0} photo{(album.photoCount || 0) !== 1 ? 's' : ''}
                 </div>
               </div>
-              <div className="p-5">
-                <h3 className="font-display font-bold text-gray-900 dark:text-white group-hover:text-cranberry transition-colors text-lg">
+              <div className="p-3 sm:p-5">
+                <h3 className="font-display font-bold text-gray-900 dark:text-white group-hover:text-cranberry transition-colors leading-snug sm:text-lg">
                   {album.title}
                 </h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
                   {formatDate(album.date)}
                 </p>
                 {album.description && (
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-2 line-clamp-2">
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 max-sm:hidden">
                     {album.description}
                   </p>
                 )}

@@ -51,9 +51,9 @@ export default async function ContactPage() {
       />
 
       <section className="section-padding bg-white dark:bg-gray-950">
-        <div className="container-page grid gap-14 lg:grid-cols-[3fr_2fr] lg:gap-20">
+        <div className="container-page grid gap-9 sm:gap-14 lg:grid-cols-[3fr_2fr] lg:gap-20">
           <ContactForm />
-          <dl className="space-y-8 lg:pt-1">
+          <dl className="space-y-5 sm:space-y-8 lg:pt-1">
             <Detail label="Email">
               <a href={`mailto:${SITE.email}`} className={linkClass}>{SITE.email}</a>
             </Detail>

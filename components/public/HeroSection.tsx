@@ -15,9 +15,9 @@ interface HeroSectionProps {
 
 /** Top padding always clears the fixed 72px navbar. */
 const sizes = {
-  sm: 'pt-28 pb-10 sm:pt-32 sm:pb-12',
-  md: 'pt-32 pb-14 sm:pt-36 sm:pb-16',
-  lg: 'pt-36 pb-20 sm:pt-44 sm:pb-24',
+  sm: 'pt-24 pb-7 sm:pt-32 sm:pb-12',
+  md: 'pt-24 pb-9 sm:pt-36 sm:pb-16',
+  lg: 'pt-28 pb-12 sm:pt-44 sm:pb-24',
 };
 
 export default function HeroSection({ title, subtitle, children, className, size = 'md', image, imagePosition }: HeroSectionProps) {
@@ -26,7 +26,7 @@ export default function HeroSection({ title, subtitle, children, className, size
       className={cn(
         'text-white',
         image
-          ? 'relative flex min-h-[380px] items-end overflow-hidden bg-gray-950 pb-10 pt-32 sm:min-h-[460px] sm:pb-14 lg:min-h-[520px]'
+          ? 'relative flex min-h-[290px] items-end overflow-hidden bg-gray-950 pb-7 pt-24 sm:min-h-[460px] sm:pb-14 sm:pt-32 lg:min-h-[520px]'
           : ['bg-cranberry', sizes[size]],
         className,
       )}
@@ -40,8 +40,8 @@ export default function HeroSection({ title, subtitle, children, className, size
       )}
       <div className="container-page relative w-full">
         <h1 className="max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">{title}</h1>
-        {subtitle && <p className="mt-4 max-w-2xl text-lg text-white/90">{subtitle}</p>}
-        {children && <div className="mt-8">{children}</div>}
+        {subtitle && <p className="mt-3 max-w-2xl sm:mt-4 text-lg text-white/90">{subtitle}</p>}
+        {children && <div className="mt-5 sm:mt-8">{children}</div>}
       </div>
     </section>
   );

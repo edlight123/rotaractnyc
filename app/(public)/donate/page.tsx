@@ -23,7 +23,7 @@ export default function DonatePage() {
       />
 
       <section className="section-padding bg-white dark:bg-gray-950">
-        <div className="container-page grid gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
+        <div className="container-page grid gap-8 sm:gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <Suspense fallback={<p className="py-12 text-gray-600 dark:text-gray-400">Loading…</p>}>
             <DonateForm bare />
           </Suspense>
