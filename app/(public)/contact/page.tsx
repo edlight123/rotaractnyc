@@ -58,7 +58,7 @@ export default async function ContactPage() {
               <a href={`mailto:${SITE.email}`} className={linkClass}>{SITE.email}</a>
             </Detail>
             <Detail label="Meetings">{SITE.meetingSchedule}</Detail>
-            <Detail label="Address">{SITE.address}</Detail>
+            <Detail label="Mailing address">{SITE.address}</Detail>
             <Detail label="WhatsApp community">
               Our open community chat. Anyone is welcome, member or not.
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={`mt-1 block w-fit ${linkClass}`}>Join the community</a>

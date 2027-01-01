@@ -16,7 +16,7 @@ jest.mock('@/lib/constants', () => ({
     domain: 'rotaractnyc.org',
     url: 'https://rotaractnyc.org',
     email: 'info@rotaractnyc.org',
-    address: '216 East 45th Street, New York, NY 10017',
+    address: 'PO Box 1500, 115 E 34th Street, New York, NY 10016',
     meetingSchedule: 'Every 2nd & 4th Thursday, 7:00–8:00 PM',
     motto: 'Service Above Self',
     description: 'Test description',
@@ -63,7 +63,7 @@ function assertBaseStructure(html: string) {
   expect(html).toContain('rotaract-logo-white.png'); // header logo (white variant)
   expect(html).toContain('Service Above Self');     // motto
   expect(html).toContain('rotaractnyc.org');        // footer domain
-  expect(html).toContain('216 East 45th Street');   // footer address
+  expect(html).toContain('PO Box 1500');   // footer address
   expect(html).toContain('Instagram');              // social links
   expect(html).toContain('LinkedIn');
 }

@@ -38,7 +38,8 @@ export const SITE = {
   // Kept separate so joining reaches the people who handle joining, and so
   // neither address has to be hunted down page by page if it changes.
   membershipEmail: 'membership@rotaractnyc.org',
-  address: '216 East 45th Street, New York, NY 10017',
+  // Mailing address only. The club does not meet here.
+  address: 'PO Box 1500, 115 E 34th Street, New York, NY 10016',
   meetingSchedule: 'Monthly, location to be announced',
   ageRange: '18–35',
   sponsor: 'The Rotary Club of New York',
