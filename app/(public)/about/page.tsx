@@ -52,8 +52,7 @@ export default async function AboutPage() {
               adults, and most new members join in the {SITE.ageRange} range.
             </p>
             <p>
-              We meet {SITE.meetingSchedule.charAt(0).toLowerCase()}
-              {SITE.meetingSchedule.slice(1)}, near the United Nations headquarters. Our members come from many countries,
+              We meet every month, and our next location will be announced soon. Our members come from many countries,
               industries and walks of life.
             </p>
             <p className="flex flex-wrap gap-x-6 gap-y-2 text-base font-semibold">
@@ -72,7 +71,7 @@ export default async function AboutPage() {
       </section>
 
       <section aria-label="Impact statistics" className="bg-cranberry text-white">
-        <dl className="container-page grid grid-cols-2 gap-6 py-10 lg:grid-cols-4">
+        <dl className={`container-page grid grid-cols-2 gap-6 py-10 ${impactStats.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
           {impactStats.map((stat) => (
             <div key={stat.label} className="flex flex-col-reverse justify-end">
               <dt className="text-sm text-white/85">{stat.label}</dt>

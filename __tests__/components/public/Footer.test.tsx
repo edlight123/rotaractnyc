@@ -120,7 +120,7 @@ describe('Footer component', () => {
   });
 
   it('states the meeting time, which is the question people arrive with', () => {
-    expect(screen.getByText(/2nd & 4th Thursday/i)).toBeInTheDocument();
+    expect(screen.getByText(/Monthly, location to be announced/i)).toBeInTheDocument();
   });
 
   it('renders the sponsor name', () => {
